@@ -1,0 +1,69 @@
+name: Daily CWS Analytics Collection
+
+on:
+  schedule:
+    # 06:00 IST (UTC+05:30) = 00:30 UTC daily
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run public data collector
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
+          PLACES_API_KEY: ${{ secrets.PLACES_API_KEY }}
+          PLACE_ID: ${{ secrets.PLACE_ID }}
+        run: python collect.py
+
+      - name: Check website & SSL health alerts
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          python - << 'EOF'
+          import json, os, urllib.request
+          data = json.load(open("docs/data.json", encoding="utf-8"))
+          alerts = data.get("alerts") or []
+          for a in alerts:
+              level = "error" if a.get("severity") == "critical" else "warning"
+              print(f"::{level}::{a.get('message')}")
+          hook = os.getenv("SLACK_WEBHOOK_URL")
+          if hook and alerts:
+              lines = "\n".join(f"• [{a['severity'].upper()}] {a['message']}" for a in alerts)
+              req = urllib.request.Request(
+                  hook,
+                  data=json.dumps({"text": f"*CWS Communication Dashboard Alerts*\n{lines}"}).encode(),
+                  headers={"Content-Type": "application/json"},
+              )
+              urllib.request.urlopen(req, timeout=10)
+          EOF
+
+      - name: Commit and push updated data snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json docs/history.json
+          if git diff --staged --quiet; then
+            echo "No changes to data.json or history.json"
+          else
+            git commit -m "chore: daily analytics update ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi

@@ -1,0 +1,1475 @@
+{
+  "organization": "Centre for Wildlife Studies (CWS)",
+  "location": "Bengaluru, India",
+  "last_refreshed": "2026-12-15T16:00:17.737016Z",
+  "collection_date_ist": "2026-12-15",
+  "current_month": "2026-12",
+  "current_month_label": "December 2026",
+  "collection_status": {
+    "youtube": "ok",
+    "instagram": "ok",
+    "linkedin": "ok",
+    "google_reviews": "unavailable",
+    "media_mentions": "ok",
+    "seo": "ok",
+    "performance": "unavailable"
+  },
+  "alerts": [
+    {
+      "severity": "warning",
+      "code": "ssl_expiry",
+      "message": "SSL certificate expires in 37 days — schedule renewal."
+    },
+    {
+      "severity": "warning",
+      "code": "broken_links",
+      "message": "1 broken link(s) detected on homepage."
+    },
+    {
+      "severity": "warning",
+      "code": "missing_h1",
+      "message": "Homepage is missing a primary <h1> heading."
+    },
+    {
+      "severity": "warning",
+      "code": "low_alt_coverage",
+      "message": "Homepage image alt text coverage is low (33.3%)."
+    }
+  ],
+  "overall": {
+    "active_platforms": [
+      "youtube",
+      "instagram",
+      "linkedin"
+    ],
+    "combined_followers": 96940,
+    "platform_audience_distribution": [
+      {
+        "platform": "youtube",
+        "label": "YouTube",
+        "followers": 2570,
+        "share_pct": 2.7
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "followers": 39252,
+        "share_pct": 40.5
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "followers": 55118,
+        "share_pct": 56.9
+      }
+    ],
+    "total_published_posts": 170,
+    "total_likes": 1787,
+    "total_comments": 54,
+    "total_views": 3583,
+    "total_interactions": 1841,
+    "avg_engagement_rate": 0.25,
+    "avg_interactions_per_post": 61.37,
+    "platform_engagement_comparison": [
+      {
+        "platform": "youtube",
+        "label": "YouTube",
+        "followers": 2570,
+        "engagement_rate": 0.34,
+        "avg_interactions": 8.7,
+        "total_interactions": 87
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "followers": 39252,
+        "engagement_rate": 0.3,
+        "avg_interactions": 119.1,
+        "total_interactions": 1191
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "followers": 55118,
+        "engagement_rate": 0.1,
+        "avg_interactions": 56.3,
+        "total_interactions": 563
+      }
+    ]
+  },
+  "overall_monthly": {
+    "active_platforms": [
+      "youtube",
+      "instagram",
+      "linkedin"
+    ],
+    "combined_followers": 96940,
+    "platform_audience_distribution": [
+      {
+        "platform": "youtube",
+        "label": "YouTube",
+        "followers": 2570,
+        "share_pct": 2.7
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "followers": 39252,
+        "share_pct": 40.5
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "followers": 55118,
+        "share_pct": 56.9
+      }
+    ],
+    "total_published_posts": 170,
+    "total_likes": 2449,
+    "total_comments": 64,
+    "total_interactions": 2513,
+    "avg_engagement_rate": 0.21,
+    "avg_interactions_per_post": 89.09,
+    "platform_engagement_comparison": [
+      {
+        "platform": "youtube",
+        "label": "YouTube",
+        "followers": 2570
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "followers": 39252,
+        "engagement_rate": 0.31,
+        "avg_interactions": 121.88,
+        "total_interactions": 1950
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "followers": 55118,
+        "engagement_rate": 0.1,
+        "avg_interactions": 56.3,
+        "total_interactions": 563
+      }
+    ]
+  },
+  "sources": {
+    "youtube": {
+      "platform": "youtube",
+      "label": "YouTube",
+      "profile_url": "https://www.youtube.com/@cwsindia",
+      "handle": "@cwsindia",
+      "channel_title": "Centre for Wildlife Studies",
+      "source_mode": "public_rss",
+      "followers": 2570,
+      "total_posts": 170,
+      "recent_posts_count": 10,
+      "recent_posts": [
+        {
+          "id": "kGLrkReoCDc",
+          "title": "These Walls Shelter More Than History",
+          "url": "https://www.youtube.com/watch?v=kGLrkReoCDc",
+          "thumbnail_url": "https://i4.ytimg.com/vi/kGLrkReoCDc/hqdefault.jpg",
+          "published_at": "2026-11-10T10:17:11+00:00",
+          "content_type": "video",
+          "likes": 7,
+          "views": 195,
+          "interactions": 7,
+          "topic": "General Conservation"
+        },
+        {
+          "id": "eIK4tX5JxKw",
+          "title": "This Video Will Change Your Mind About Bats in 30 Seconds | BatScapes",
+          "url": "https://www.youtube.com/watch?v=eIK4tX5JxKw",
+          "thumbnail_url": "https://i2.ytimg.com/vi/eIK4tX5JxKw/hqdefault.jpg",
+          "published_at": "2026-10-31T10:54:31+00:00",
+          "content_type": "video",
+          "likes": 14,
+          "views": 240,
+          "interactions": 14,
+          "topic": "Species & Habitats"
+        },
+        {
+          "id": "FcMz0e6EZ-o",
+          "title": "Yashaswi is studying the far-reaching implications of tourism on wildlife and indigenous communities",
+          "url": "https://www.youtube.com/watch?v=FcMz0e6EZ-o",
+          "thumbnail_url": "https://i3.ytimg.com/vi/FcMz0e6EZ-o/hqdefault.jpg",
+          "published_at": "2026-10-24T02:46:43+00:00",
+          "content_type": "video",
+          "likes": 5,
+          "views": 333,
+          "interactions": 5,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "egp544tsP4k",
+          "title": "Kavya Pandey is documenting women leadership, and their role in decisions surrounding conservation!",
+          "url": "https://www.youtube.com/watch?v=egp544tsP4k",
+          "thumbnail_url": "https://i2.ytimg.com/vi/egp544tsP4k/hqdefault.jpg",
+          "published_at": "2026-10-21T05:14:41+00:00",
+          "content_type": "video",
+          "likes": 5,
+          "views": 102,
+          "interactions": 5,
+          "topic": "Community & Careers"
+        },
+        {
+          "id": "ho2LoCZPxUY",
+          "title": "Aditya Banerjee is using oral traditions, archives, and camera traps to study hunting traditions",
+          "url": "https://www.youtube.com/watch?v=ho2LoCZPxUY",
+          "thumbnail_url": "https://i1.ytimg.com/vi/ho2LoCZPxUY/hqdefault.jpg",
+          "published_at": "2026-10-21T05:14:39+00:00",
+          "content_type": "video",
+          "likes": 14,
+          "views": 229,
+          "interactions": 14,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "4kHQPKjLQMU",
+          "title": "Deep Gogoi is studying the unwritten rules that govern wildlife in Arunachal Pradesh",
+          "url": "https://www.youtube.com/watch?v=4kHQPKjLQMU",
+          "thumbnail_url": "https://i1.ytimg.com/vi/4kHQPKjLQMU/hqdefault.jpg",
+          "published_at": "2026-10-19T05:56:50+00:00",
+          "content_type": "video",
+          "likes": 7,
+          "views": 1727,
+          "interactions": 7,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "KthOL6WrzCE",
+          "title": "Arjun Menon is uncovering the secrets of bat coexistence through caves, climate, and sound!",
+          "url": "https://www.youtube.com/watch?v=KthOL6WrzCE",
+          "thumbnail_url": "https://i4.ytimg.com/vi/KthOL6WrzCE/hqdefault.jpg",
+          "published_at": "2026-10-16T12:54:15+00:00",
+          "content_type": "video",
+          "likes": 5,
+          "views": 247,
+          "interactions": 5,
+          "topic": "Species & Habitats"
+        },
+        {
+          "id": "Qf0fubGf4uU",
+          "title": "Aishwarya Laghate is studying vultures diets at carcass dumping sites in Madhya Pradesh!",
+          "url": "https://www.youtube.com/watch?v=Qf0fubGf4uU",
+          "thumbnail_url": "https://i2.ytimg.com/vi/Qf0fubGf4uU/hqdefault.jpg",
+          "published_at": "2026-10-14T11:47:18+00:00",
+          "content_type": "video",
+          "likes": 20,
+          "views": 251,
+          "interactions": 20,
+          "topic": "Species & Habitats"
+        },
+        {
+          "id": "OedhLbol4jk",
+          "title": "Nikita Yardi is tracing the ecological impacts of land-use changes in India’s grasslands!",
+          "url": "https://www.youtube.com/watch?v=OedhLbol4jk",
+          "thumbnail_url": "https://i4.ytimg.com/vi/OedhLbol4jk/hqdefault.jpg",
+          "published_at": "2026-10-12T06:46:45+00:00",
+          "content_type": "video",
+          "likes": 0,
+          "views": 95,
+          "interactions": 0,
+          "topic": "Species & Habitats"
+        },
+        {
+          "id": "2MhixO9cKs0",
+          "title": "Aishwarya Anilkumar is using community interviews to study ways to manage human-elephant conflict!",
+          "url": "https://www.youtube.com/watch?v=2MhixO9cKs0",
+          "thumbnail_url": "https://i3.ytimg.com/vi/2MhixO9cKs0/hqdefault.jpg",
+          "published_at": "2026-10-12T04:26:53+00:00",
+          "content_type": "video",
+          "likes": 10,
+          "views": 164,
+          "interactions": 10,
+          "topic": "Tigers & Large Mammals"
+        }
+      ],
+      "total_likes": 87,
+      "avg_likes": 8.7,
+      "total_views": 3583,
+      "avg_views": 358.3,
+      "total_interactions": 87,
+      "avg_interactions": 8.7,
+      "engagement_rate": 0.34,
+      "posting_frequency": 2.39,
+      "best_post": {
+        "id": "Qf0fubGf4uU",
+        "title": "Aishwarya Laghate is studying vultures diets at carcass dumping sites in Madhya Pradesh!",
+        "url": "https://www.youtube.com/watch?v=Qf0fubGf4uU",
+        "thumbnail_url": "https://i2.ytimg.com/vi/Qf0fubGf4uU/hqdefault.jpg",
+        "published_at": "2026-10-14T11:47:18+00:00",
+        "content_type": "video",
+        "likes": 20,
+        "views": 251,
+        "interactions": 20,
+        "topic": "Species & Habitats"
+      },
+      "lowest_post": {
+        "id": "OedhLbol4jk",
+        "title": "Nikita Yardi is tracing the ecological impacts of land-use changes in India’s grasslands!",
+        "url": "https://www.youtube.com/watch?v=OedhLbol4jk",
+        "thumbnail_url": "https://i4.ytimg.com/vi/OedhLbol4jk/hqdefault.jpg",
+        "published_at": "2026-10-12T06:46:45+00:00",
+        "content_type": "video",
+        "likes": 0,
+        "views": 95,
+        "interactions": 0,
+        "topic": "Species & Habitats"
+      },
+      "content_type_distribution": {
+        "video": 10
+      },
+      "topic_distribution": [
+        {
+          "topic": "Tigers & Large Mammals",
+          "posts_count": 1,
+          "total_interactions": 10,
+          "avg_interactions": 10.0
+        },
+        {
+          "topic": "Species & Habitats",
+          "posts_count": 4,
+          "total_interactions": 39,
+          "avg_interactions": 9.8
+        },
+        {
+          "topic": "Research & Policy",
+          "posts_count": 3,
+          "total_interactions": 26,
+          "avg_interactions": 8.7
+        },
+        {
+          "topic": "General Conservation",
+          "posts_count": 1,
+          "total_interactions": 7,
+          "avg_interactions": 7.0
+        },
+        {
+          "topic": "Community & Careers",
+          "posts_count": 1,
+          "total_interactions": 5,
+          "avg_interactions": 5.0
+        }
+      ],
+      "collected_at": "2026-12-15T16:00:17.737016Z",
+      "stale": false,
+      "monthly": {
+        "platform": "youtube",
+        "label": "YouTube",
+        "profile_url": "https://www.youtube.com/@cwsindia",
+        "handle": "@cwsindia",
+        "channel_title": "Centre for Wildlife Studies",
+        "source_mode": "public_rss",
+        "month": "2026-12",
+        "month_label": "December 2026",
+        "followers": 2570,
+        "total_posts": 170,
+        "recent_posts_count": 0,
+        "recent_posts": []
+      }
+    },
+    "instagram": {
+      "platform": "instagram",
+      "label": "Instagram",
+      "profile_url": "https://www.instagram.com/cwsindia/",
+      "handle": "@cwsindia",
+      "followers": 39252,
+      "following": 673,
+      "recent_posts_count": 10,
+      "recent_posts": [
+        {
+          "id": "Dg93rkiF9jT",
+          "title": "A recent study found that 1,614 primates were listed for sale across Facebook, Instagram, …",
+          "url": "https://www.instagram.com/p/Dg93rkiF9jT/",
+          "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/958141147_18356306275287633_2519241780984805872_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjYzOTk2NjYwNTg1OTI3OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=IBw3Q0ll-ckQ7kNvwGOyohK&_nc_oc=AdorEnXLtKOMPdcyxfhhSupCoIPzuEjXoroclOE2ggNr1nZ4XiAIooRYWtN99dgJlGQ&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=c-YXnYI9isqpKNEC5FQZsg&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUvjvyb4849QOeMAF9Lw8XD_v0yDsdO26wTemCkLBrObQ&oe=6B273946",
+          "published_at": "2026-12-15T10:59:53Z",
+          "content_type": "image",
+          "likes": 29,
+          "comments": 0,
+          "interactions": 29,
+          "topic": "Wildlife Trade & Crime"
+        },
+        {
+          "id": "Dg1jnfhDH4n",
+          "title": "In a review published in Frontline on 1st December 2026, wildlife biologist and conservati…",
+          "url": "https://www.instagram.com/p/Dg1jnfhDH4n/",
+          "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/958777782_18355675252287633_6594882900355635301_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MDMwMDA4NTQxNzU3MzkyNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=DbjUp7GUK64Q7kNvwFeW2Tn&_nc_oc=Adr7o8elPLmH0ywHGNA2NgkMeeETD4lZOnqIS26_7CfSZhOfC7yHiL2Ubs71CtivfUo&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=I_V27tk7iG3jRd83MPBIXg&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQU4_vopJmjHsLcCJmovSM13ZZITXY1aZEeyQScboywJLA&oe=6B271E62",
+          "published_at": "2026-12-12T05:30:37Z",
+          "content_type": "image",
+          "likes": 22,
+          "comments": 1,
+          "interactions": 23,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "Dgzp1anjCQN",
+          "title": "This International Mountain Day, the theme ‘Mountain Pastoralists: Sustaining Rangelands, …",
+          "url": "https://www.instagram.com/p/Dgzp1anjCQN/",
+          "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/954186823_18355447189287633_7313955778453929384_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTc2NDQ0ODA0MjAxNTQzMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=1uOTU_K9QasQ7kNvwHNxOdo&_nc_oc=Adp8RamVs7SmkHOgJ44mjNTsbp2ReqGIOmWZc8tniiR3izrOuY4vqTwUb8S6NdlA4Vg&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=rKPnSD8O72VjHzm9RNn7AQ&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWHtMiJO5K9wy2uqB_AObVYl-cp32SIyAQSFefsucLXig&oe=6B2732ED",
+          "published_at": "2026-12-11T11:46:26Z",
+          "content_type": "image",
+          "likes": 121,
+          "comments": 0,
+          "interactions": 121,
+          "topic": "Species & Habitats"
+        },
+        {
+          "id": "DgxE6oHHd3_",
+          "title": "Dr. Rohit Chakravarty (Principal Scientist & Faculty at CWS) participated in the 8th Aruna…",
+          "url": "https://www.instagram.com/p/DgxE6oHHd3_/",
+          "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/952287916_18355248682287633_5424319792537674871_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTAzOTE2MDk2NzU1MjUxMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=Xkyo9wHWb6QQ7kNvwHtlkE_&_nc_oc=AdofzAA96g-J8x7vxpFRCxRWmFovmXVzGSSlssEN0cdwxRFSwoMN7fkC4Fn4AnZSJc0&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=C4ScWIzrTajUYCDLpzjIag&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVWajDtvry8mB_ljpxqkA-c66nuR_f52XS8OzBl-5UeUA&oe=6B273860",
+          "published_at": "2026-12-10T11:45:12Z",
+          "content_type": "image",
+          "likes": 208,
+          "comments": 0,
+          "interactions": 208,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "DgubBK5l-q1",
+          "title": "During a Wild Shaale session at GHSS Pappayanaickerpatti, Tamil Nadu, in October 2026, stu…",
+          "url": "https://www.instagram.com/p/DgubBK5l-q1/",
+          "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/948829985_18355089568287633_579018619819759765_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODI5MTk0MjczMTYwNjcwOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=yx89XU3XYCAQ7kNvwFXxlrL&_nc_oc=AdprH_JMWIdtHNgMhRTaKnGRN8nwu9oRtzZg-fsmRIk-I7RXQVVFwuTM8cCfHfZn4ks&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=NF0DnaM_isyb40_onB0zmg&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVDemjHTndOVsAVnWYBNtUvjwPvY7opyxX1IxvhWT6pRw&oe=6B2722DD",
+          "published_at": "2026-12-09T11:00:36Z",
+          "content_type": "image",
+          "likes": 29,
+          "comments": 0,
+          "interactions": 29,
+          "topic": "Wild Shaale & Education"
+        },
+        {
+          "id": "Dgty36JD_Jj",
+          "title": "What would diplomacy look like if it extended beyond human interests to include the wider …",
+          "url": "https://www.instagram.com/p/Dgty36JD_Jj/",
+          "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/952349608_18513781468097148_6175655545996950779_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODExNTMwOTk4MTczNjk4NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=NjnFBG9B0PkQ7kNvwG8NQZu&_nc_oc=AdrXe0x4l0GvDtzu7-WaSRk3GCfJit7zOz19uosRHVQswCjeC84IdVqFZPC-DoUIqUU&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=syQeGVOg6VCrBiyxuas-GA&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVUKnPVJTX73pZKWGd_gIdYYRl24YazyaFFK44GPmfPXQ&oe=6B27493C",
+          "published_at": "2026-12-09T05:09:40Z",
+          "content_type": "image",
+          "likes": 211,
+          "comments": 4,
+          "interactions": 215,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "Dgtg6inhZMp",
+          "title": "In this conversation, bat researcher @paintedbat explains why he chose the Himalayas for h…",
+          "url": "https://www.instagram.com/p/Dgtg6inhZMp/",
+          "thumbnail_url": "https://instagram.fblr22-1.fna.fbcdn.net/v/t51.82787-15/945985181_1972681093707431_6941051205540652343_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODAzNjQwMDQ2NDIzNzM1MzE5NzI2ODEwOTAzNzQwOTg%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjExNzkuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLl9BIn0%3D&_nc_ohc=HanU1Ud1QEgQ7kNvwFHkpeS&_nc_oc=Adp9NnLqjysXLzC4b2oOHqEnk4359snqZjrtF6YRoScwHFRjs2aO9wWQLF6kVHaR3aU&_nc_zt=23&_nc_ht=instagram.fblr22-1.fna&_nc_gid=ZwomXTljEqLW0wlovIZasQ&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQW8KLN3nlLH5yv_mefduTE62nOx7q-Gvv9-m3BQeXxqZg&oe=6B2751A5",
+          "published_at": "2026-12-09T02:36:57Z",
+          "content_type": "video",
+          "likes": 211,
+          "comments": 1,
+          "interactions": 212,
+          "topic": "Species & Habitats"
+        },
+        {
+          "id": "Dgrq-u_HKcm",
+          "title": "Yashaswi Rao (Doctoral Fellow at CWS) was featured in an article by The Better India publi…",
+          "url": "https://www.instagram.com/p/Dgrq-u_HKcm/",
+          "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/952361459_18354929830287633_8947097048270815146_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzUxNzcxOTEzNDUxMjkzNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=Ry3zJkH4y38Q7kNvwEFRyJi&_nc_oc=AdoO9rq8VCx553bJNq3C8c_YyzlQOVDXI1pEVcJdQwXCCSfsfXzvRrg6jx6e4mNeNdg&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=Fndyvr0mBvLSvLtcDzKlxg&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUU2QX4YAZDMC4_QA9dVJ-7W-ui-3cdlrXAuhwj7Iy0xQ&oe=6B272460",
+          "published_at": "2026-12-08T09:22:22Z",
+          "content_type": "image",
+          "likes": 77,
+          "comments": 0,
+          "interactions": 77,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "DgpYb0Nl4a7",
+          "title": "Sahil Pimpale and Kaustubh Srikanth (Senior Program Managers at CWS), participated in the …",
+          "url": "https://www.instagram.com/p/DgpYb0Nl4a7/",
+          "thumbnail_url": "https://instagram.fblr22-2.fna.fbcdn.net/v/t51.82787-15/946013714_18354826585287633_3879561655070401802_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Njg3MzIwNDc3Mzg0ODc2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=lJuDVcDgypYQ7kNvwGAYVtx&_nc_oc=AdonetDnCQtI2Uqu4wqhkBs0llTW_794bxmz9IhmXO01xQIilVpzh-52Q0kuPikvkg0&_nc_zt=23&_nc_ht=instagram.fblr22-2.fna&_nc_gid=m7VKBLpd3Ziw4JKE8BVjPQ&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVbG6K-L2sYdbR9jbgD1miGpbfBDk4BByAijC5T1LRCKA&oe=6B2740C8",
+          "published_at": "2026-12-07T12:01:49Z",
+          "content_type": "image",
+          "likes": 78,
+          "comments": 0,
+          "interactions": 78,
+          "topic": "General Conservation"
+        },
+        {
+          "id": "Dgo9I0Zl5Mw",
+          "title": "Kavya Pandey (Doctoral Fellow at CWS) gave a talk on “Women, Forest and Leadership: Ecolog…",
+          "url": "https://www.instagram.com/p/Dgo9I0Zl5Mw/",
+          "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/948745800_18354811339287633_1093590416482455674_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Njc1MzE1MjA0OTMyMDc1Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=u3bQiydpzSoQ7kNvwFYbxVz&_nc_oc=Adox20lB8nc6-IaQQv3HMOwbH7LrQ3h2s07CNXUU50SgHCVYWsh0Ggy6O59Hce47FqI&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=cGKKPZxv_uDWB9gU1J8DYQ&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVx4O10CLdstZ4PD27yLqezCAp-U5Ryarq4X4OAy6-y2w&oe=6B27212A",
+          "published_at": "2026-12-07T08:03:20Z",
+          "content_type": "image",
+          "likes": 173,
+          "comments": 26,
+          "interactions": 199,
+          "topic": "Species & Habitats"
+        }
+      ],
+      "total_likes": 1159,
+      "avg_likes": 115.9,
+      "total_comments": 32,
+      "avg_comments": 3.2,
+      "total_interactions": 1191,
+      "avg_interactions": 119.1,
+      "engagement_rate": 0.3,
+      "posting_frequency": 8.62,
+      "best_post": {
+        "id": "Dgty36JD_Jj",
+        "title": "What would diplomacy look like if it extended beyond human interests to include the wider …",
+        "url": "https://www.instagram.com/p/Dgty36JD_Jj/",
+        "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/952349608_18513781468097148_6175655545996950779_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODExNTMwOTk4MTczNjk4NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=NjnFBG9B0PkQ7kNvwG8NQZu&_nc_oc=AdrXe0x4l0GvDtzu7-WaSRk3GCfJit7zOz19uosRHVQswCjeC84IdVqFZPC-DoUIqUU&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=syQeGVOg6VCrBiyxuas-GA&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVUKnPVJTX73pZKWGd_gIdYYRl24YazyaFFK44GPmfPXQ&oe=6B27493C",
+        "published_at": "2026-12-09T05:09:40Z",
+        "content_type": "image",
+        "likes": 211,
+        "comments": 4,
+        "interactions": 215,
+        "topic": "Research & Policy"
+      },
+      "lowest_post": {
+        "id": "Dg1jnfhDH4n",
+        "title": "In a review published in Frontline on 1st December 2026, wildlife biologist and conservati…",
+        "url": "https://www.instagram.com/p/Dg1jnfhDH4n/",
+        "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/958777782_18355675252287633_6594882900355635301_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MDMwMDA4NTQxNzU3MzkyNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=DbjUp7GUK64Q7kNvwFeW2Tn&_nc_oc=Adr7o8elPLmH0ywHGNA2NgkMeeETD4lZOnqIS26_7CfSZhOfC7yHiL2Ubs71CtivfUo&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=I_V27tk7iG3jRd83MPBIXg&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQU4_vopJmjHsLcCJmovSM13ZZITXY1aZEeyQScboywJLA&oe=6B271E62",
+        "published_at": "2026-12-12T05:30:37Z",
+        "content_type": "image",
+        "likes": 22,
+        "comments": 1,
+        "interactions": 23,
+        "topic": "Research & Policy"
+      },
+      "content_type_distribution": {
+        "image": 9,
+        "video": 1
+      },
+      "topic_distribution": [
+        {
+          "topic": "Species & Habitats",
+          "posts_count": 3,
+          "total_interactions": 532,
+          "avg_interactions": 177.3
+        },
+        {
+          "topic": "Research & Policy",
+          "posts_count": 4,
+          "total_interactions": 523,
+          "avg_interactions": 130.8
+        },
+        {
+          "topic": "General Conservation",
+          "posts_count": 1,
+          "total_interactions": 78,
+          "avg_interactions": 78.0
+        },
+        {
+          "topic": "Wildlife Trade & Crime",
+          "posts_count": 1,
+          "total_interactions": 29,
+          "avg_interactions": 29.0
+        },
+        {
+          "topic": "Wild Shaale & Education",
+          "posts_count": 1,
+          "total_interactions": 29,
+          "avg_interactions": 29.0
+        }
+      ],
+      "collected_at": "2026-12-15T16:00:17.737016Z",
+      "stale": false,
+      "monthly": {
+        "platform": "instagram",
+        "label": "Instagram",
+        "profile_url": "https://www.instagram.com/cwsindia/",
+        "handle": "@cwsindia",
+        "month": "2026-12",
+        "month_label": "December 2026",
+        "followers": 39252,
+        "following": 673,
+        "recent_posts_count": 16,
+        "recent_posts": [
+          {
+            "id": "Dg93rkiF9jT",
+            "title": "A recent study found that 1,614 primates were listed for sale across Facebook, Instagram, …",
+            "url": "https://www.instagram.com/p/Dg93rkiF9jT/",
+            "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/958141147_18356306275287633_2519241780984805872_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjYzOTk2NjYwNTg1OTI3OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=IBw3Q0ll-ckQ7kNvwGOyohK&_nc_oc=AdorEnXLtKOMPdcyxfhhSupCoIPzuEjXoroclOE2ggNr1nZ4XiAIooRYWtN99dgJlGQ&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=c-YXnYI9isqpKNEC5FQZsg&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUvjvyb4849QOeMAF9Lw8XD_v0yDsdO26wTemCkLBrObQ&oe=6B273946",
+            "published_at": "2026-12-15T10:59:53Z",
+            "content_type": "image",
+            "likes": 29,
+            "comments": 0,
+            "interactions": 29,
+            "topic": "Wildlife Trade & Crime"
+          },
+          {
+            "id": "Dg1jnfhDH4n",
+            "title": "In a review published in Frontline on 1st December 2026, wildlife biologist and conservati…",
+            "url": "https://www.instagram.com/p/Dg1jnfhDH4n/",
+            "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/958777782_18355675252287633_6594882900355635301_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MDMwMDA4NTQxNzU3MzkyNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=DbjUp7GUK64Q7kNvwFeW2Tn&_nc_oc=Adr7o8elPLmH0ywHGNA2NgkMeeETD4lZOnqIS26_7CfSZhOfC7yHiL2Ubs71CtivfUo&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=I_V27tk7iG3jRd83MPBIXg&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQU4_vopJmjHsLcCJmovSM13ZZITXY1aZEeyQScboywJLA&oe=6B271E62",
+            "published_at": "2026-12-12T05:30:37Z",
+            "content_type": "image",
+            "likes": 22,
+            "comments": 1,
+            "interactions": 23,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "Dgzp1anjCQN",
+            "title": "This International Mountain Day, the theme ‘Mountain Pastoralists: Sustaining Rangelands, …",
+            "url": "https://www.instagram.com/p/Dgzp1anjCQN/",
+            "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/954186823_18355447189287633_7313955778453929384_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTc2NDQ0ODA0MjAxNTQzMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=1uOTU_K9QasQ7kNvwHNxOdo&_nc_oc=Adp8RamVs7SmkHOgJ44mjNTsbp2ReqGIOmWZc8tniiR3izrOuY4vqTwUb8S6NdlA4Vg&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=rKPnSD8O72VjHzm9RNn7AQ&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWHtMiJO5K9wy2uqB_AObVYl-cp32SIyAQSFefsucLXig&oe=6B2732ED",
+            "published_at": "2026-12-11T11:46:26Z",
+            "content_type": "image",
+            "likes": 121,
+            "comments": 0,
+            "interactions": 121,
+            "topic": "Species & Habitats"
+          },
+          {
+            "id": "DgxE6oHHd3_",
+            "title": "Dr. Rohit Chakravarty (Principal Scientist & Faculty at CWS) participated in the 8th Aruna…",
+            "url": "https://www.instagram.com/p/DgxE6oHHd3_/",
+            "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/952287916_18355248682287633_5424319792537674871_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTAzOTE2MDk2NzU1MjUxMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=Xkyo9wHWb6QQ7kNvwHtlkE_&_nc_oc=AdofzAA96g-J8x7vxpFRCxRWmFovmXVzGSSlssEN0cdwxRFSwoMN7fkC4Fn4AnZSJc0&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=C4ScWIzrTajUYCDLpzjIag&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVWajDtvry8mB_ljpxqkA-c66nuR_f52XS8OzBl-5UeUA&oe=6B273860",
+            "published_at": "2026-12-10T11:45:12Z",
+            "content_type": "image",
+            "likes": 208,
+            "comments": 0,
+            "interactions": 208,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "DgubBK5l-q1",
+            "title": "During a Wild Shaale session at GHSS Pappayanaickerpatti, Tamil Nadu, in October 2026, stu…",
+            "url": "https://www.instagram.com/p/DgubBK5l-q1/",
+            "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/948829985_18355089568287633_579018619819759765_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODI5MTk0MjczMTYwNjcwOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=yx89XU3XYCAQ7kNvwFXxlrL&_nc_oc=AdprH_JMWIdtHNgMhRTaKnGRN8nwu9oRtzZg-fsmRIk-I7RXQVVFwuTM8cCfHfZn4ks&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=NF0DnaM_isyb40_onB0zmg&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVDemjHTndOVsAVnWYBNtUvjwPvY7opyxX1IxvhWT6pRw&oe=6B2722DD",
+            "published_at": "2026-12-09T11:00:36Z",
+            "content_type": "image",
+            "likes": 29,
+            "comments": 0,
+            "interactions": 29,
+            "topic": "Wild Shaale & Education"
+          },
+          {
+            "id": "Dgty36JD_Jj",
+            "title": "What would diplomacy look like if it extended beyond human interests to include the wider …",
+            "url": "https://www.instagram.com/p/Dgty36JD_Jj/",
+            "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/952349608_18513781468097148_6175655545996950779_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODExNTMwOTk4MTczNjk4NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=NjnFBG9B0PkQ7kNvwG8NQZu&_nc_oc=AdrXe0x4l0GvDtzu7-WaSRk3GCfJit7zOz19uosRHVQswCjeC84IdVqFZPC-DoUIqUU&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=syQeGVOg6VCrBiyxuas-GA&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVUKnPVJTX73pZKWGd_gIdYYRl24YazyaFFK44GPmfPXQ&oe=6B27493C",
+            "published_at": "2026-12-09T05:09:40Z",
+            "content_type": "image",
+            "likes": 211,
+            "comments": 4,
+            "interactions": 215,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "Dgtg6inhZMp",
+            "title": "In this conversation, bat researcher @paintedbat explains why he chose the Himalayas for h…",
+            "url": "https://www.instagram.com/p/Dgtg6inhZMp/",
+            "thumbnail_url": "https://instagram.fblr22-1.fna.fbcdn.net/v/t51.82787-15/945985181_1972681093707431_6941051205540652343_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODAzNjQwMDQ2NDIzNzM1MzE5NzI2ODEwOTAzNzQwOTg%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjExNzkuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLl9BIn0%3D&_nc_ohc=HanU1Ud1QEgQ7kNvwFHkpeS&_nc_oc=Adp9NnLqjysXLzC4b2oOHqEnk4359snqZjrtF6YRoScwHFRjs2aO9wWQLF6kVHaR3aU&_nc_zt=23&_nc_ht=instagram.fblr22-1.fna&_nc_gid=ZwomXTljEqLW0wlovIZasQ&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQW8KLN3nlLH5yv_mefduTE62nOx7q-Gvv9-m3BQeXxqZg&oe=6B2751A5",
+            "published_at": "2026-12-09T02:36:57Z",
+            "content_type": "video",
+            "likes": 211,
+            "comments": 1,
+            "interactions": 212,
+            "topic": "Species & Habitats"
+          },
+          {
+            "id": "Dgrq-u_HKcm",
+            "title": "Yashaswi Rao (Doctoral Fellow at CWS) was featured in an article by The Better India publi…",
+            "url": "https://www.instagram.com/p/Dgrq-u_HKcm/",
+            "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/952361459_18354929830287633_8947097048270815146_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzUxNzcxOTEzNDUxMjkzNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=Ry3zJkH4y38Q7kNvwEFRyJi&_nc_oc=AdoO9rq8VCx553bJNq3C8c_YyzlQOVDXI1pEVcJdQwXCCSfsfXzvRrg6jx6e4mNeNdg&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=Fndyvr0mBvLSvLtcDzKlxg&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUU2QX4YAZDMC4_QA9dVJ-7W-ui-3cdlrXAuhwj7Iy0xQ&oe=6B272460",
+            "published_at": "2026-12-08T09:22:22Z",
+            "content_type": "image",
+            "likes": 77,
+            "comments": 0,
+            "interactions": 77,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "DgpYb0Nl4a7",
+            "title": "Sahil Pimpale and Kaustubh Srikanth (Senior Program Managers at CWS), participated in the …",
+            "url": "https://www.instagram.com/p/DgpYb0Nl4a7/",
+            "thumbnail_url": "https://instagram.fblr22-2.fna.fbcdn.net/v/t51.82787-15/946013714_18354826585287633_3879561655070401802_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Njg3MzIwNDc3Mzg0ODc2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=lJuDVcDgypYQ7kNvwGAYVtx&_nc_oc=AdonetDnCQtI2Uqu4wqhkBs0llTW_794bxmz9IhmXO01xQIilVpzh-52Q0kuPikvkg0&_nc_zt=23&_nc_ht=instagram.fblr22-2.fna&_nc_gid=m7VKBLpd3Ziw4JKE8BVjPQ&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVbG6K-L2sYdbR9jbgD1miGpbfBDk4BByAijC5T1LRCKA&oe=6B2740C8",
+            "published_at": "2026-12-07T12:01:49Z",
+            "content_type": "image",
+            "likes": 78,
+            "comments": 0,
+            "interactions": 78,
+            "topic": "General Conservation"
+          },
+          {
+            "id": "Dgo9I0Zl5Mw",
+            "title": "Kavya Pandey (Doctoral Fellow at CWS) gave a talk on “Women, Forest and Leadership: Ecolog…",
+            "url": "https://www.instagram.com/p/Dgo9I0Zl5Mw/",
+            "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/948745800_18354811339287633_1093590416482455674_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Njc1MzE1MjA0OTMyMDc1Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=u3bQiydpzSoQ7kNvwFYbxVz&_nc_oc=Adox20lB8nc6-IaQQv3HMOwbH7LrQ3h2s07CNXUU50SgHCVYWsh0Ggy6O59Hce47FqI&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=cGKKPZxv_uDWB9gU1J8DYQ&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVx4O10CLdstZ4PD27yLqezCAp-U5Ryarq4X4OAy6-y2w&oe=6B27212A",
+            "published_at": "2026-12-07T08:03:20Z",
+            "content_type": "image",
+            "likes": 173,
+            "comments": 26,
+            "interactions": 199,
+            "topic": "Species & Habitats"
+          },
+          {
+            "id": "DgfFMWUjcnO",
+            "title": "A recent study shows how trees that attract birds and bees can actually double harvests of…",
+            "url": "https://www.instagram.com/p/DgfFMWUjcnO/",
+            "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/943391552_18354347206287633_8470099951692774364_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Mzk3MzY2OTQzMjQyMjA4Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=QnYna453l1cQ7kNvwFQhUzz&_nc_oc=Adp2QSEGLi9gplJfAoO2l0mNtV0F36SOylkLdRA-_Fmp9j-UUmCIGBnTr3OlUV-N0Uc&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=puVrZWBOenD33_1JKdcAyA&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVc0tv7cTouhcNCu_dZYXCJ7yo_x8RV9g1D4QhN8IWG5g&oe=6B27217E",
+            "published_at": "2026-12-03T12:01:28Z",
+            "content_type": "image",
+            "likes": 188,
+            "comments": 3,
+            "interactions": 191,
+            "topic": "Species & Habitats"
+          },
+          {
+            "id": "Dge-QjFDSv3",
+            "title": "Nakul Shokeen, Research Fellow at CWS, was invited by The Rewilders to deliver the ninth s…",
+            "url": "https://www.instagram.com/p/Dge-QjFDSv3/",
+            "thumbnail_url": "https://instagram.fblr22-1.fna.fbcdn.net/v/t51.82787-15/941443011_18354341311287633_738479379804304372_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Mzk0MzMzMTQ4NjMxMzQ2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=yY7TC501hHUQ7kNvwGxdtEC&_nc_oc=AdpR0VgQdMmWVFMEnYGnGrLVNMRsrjOYejlM0wA3GKmyr9ZkOxBxsjnPyfN0uTMTXsI&_nc_zt=23&_nc_ht=instagram.fblr22-1.fna&_nc_gid=r4pUwnzr_lNqmZFg-r6oWQ&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVRJ2I5BnV-Rtx6mJZMvD6hEyeofHJtoJlYEzWM3saucA&oe=6B272982",
+            "published_at": "2026-12-03T11:00:41Z",
+            "content_type": "image",
+            "likes": 96,
+            "comments": 1,
+            "interactions": 97,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "Dgeb5y-DZDJ",
+            "title": "The Better India quotes Kavya Pandey, Doctoral Fellow at CWS, in an article published on 2…",
+            "url": "https://www.instagram.com/p/Dgeb5y-DZDJ/",
+            "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/938479013_18354320656287633_572466955306644200_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Mzc5MjIzNDQxOTQyNTQ4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=pYGOeEILIOcQ7kNvwG-v1YI&_nc_oc=AdqPWD0dytx4Yl9rPgmgtHcDHPM8eC7qX1fr5VGXE9PUmlDK_9NwU_2Phl9MYMcYO4k&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=pYFFKtFA3YhsEc5sjxEFSQ&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUkSepdG9bxeUt2miVLkehXCmGjgCCeXAxfKypthfNOcw&oe=6B272108",
+            "published_at": "2026-12-03T06:00:30Z",
+            "content_type": "image",
+            "likes": 181,
+            "comments": 3,
+            "interactions": 184,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "Dgcc3MTiXPQ",
+            "title": "The Federal highlighted our Emeritus Director, Dr. K. Ullas Karanth's recent book, 'Tiger …",
+            "url": "https://www.instagram.com/p/Dgcc3MTiXPQ/",
+            "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/939559302_18354212206287633_2874698967562576814_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzIzMzUwMzU1ODA3MTI0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=tym0b3R2rRkQ7kNvwFcfTc1&_nc_oc=AdqN1E-kjfvc3JKXL4hwwJxiXpq9QytYCfsGHa9msdqVNP5LyW1wosUaoC3jf8kJwqY&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=fEWDugvzgyr2ZteEWKqDBQ&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQWF7VS3X5-9iGYIXP-OXzI__GPjEqVrEXFAaROzn76KYA&oe=6B2747AD",
+            "published_at": "2026-12-02T11:30:25Z",
+            "content_type": "image",
+            "likes": 56,
+            "comments": 0,
+            "interactions": 56,
+            "topic": "Tigers & Large Mammals"
+          },
+          {
+            "id": "DgaFzoBEdNn",
+            "title": "Our CEO, Dr. Krithi K. Karanth, was invited to the Principles in Practice: Education & Com…",
+            "url": "https://www.instagram.com/p/DgaFzoBEdNn/",
+            "thumbnail_url": "https://instagram.fblr22-1.fna.fbcdn.net/v/t51.82787-15/939516356_18354094063287633_8209838071889266461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjU2OTE1MzQxMTkyODkzNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=vHU1_EFj8VAQ7kNvwETL5yf&_nc_oc=Adp9R1eLzzCd8h0ddSDJT_Wg9LNMZ2XYZ6jkzJJttZopcHmyAu_7TWXKv1hDIR8W_9k&_nc_zt=23&_nc_ht=instagram.fblr22-1.fna&_nc_gid=Yvi7klLQjOpvBvylxkuuNQ&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQWI45z09T4NXzqMcDVSwgZrXGl1wc8Hib1CRwwAJ3ZBXw&oe=6B272CDE",
+            "published_at": "2026-12-01T13:30:27Z",
+            "content_type": "image",
+            "likes": 152,
+            "comments": 1,
+            "interactions": 153,
+            "topic": "Wild Shaale & Education"
+          },
+          {
+            "id": "DgZ01keFaWP",
+            "title": "Who needs a babysitter when you have a compost pile?  Meet the Nicobar megapode, a ground-…",
+            "url": "https://www.instagram.com/p/DgZ01keFaWP/",
+            "thumbnail_url": "https://instagram.fblr22-1.fna.fbcdn.net/v/t51.82787-15/935913916_18354077485287633_3935027418713905529_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ5NDUyMDI1MjAxNjAxNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=zdpEhSxHyYgQ7kNvwH61CKJ&_nc_oc=AdpSgyMRzJuHDicoUsEjPrhDkO42S-yp03I9RVGF_sSFb0LXyyvYh3lotibb-v22GrY&_nc_zt=23&_nc_ht=instagram.fblr22-1.fna&_nc_gid=YBhSqpJp60zVw3WiNeXPGw&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUydk0m4S97PnesKxYFplV2TcmWHJKBY-cVI1C4Wwiucw&oe=6B272482",
+            "published_at": "2026-12-01T11:02:10Z",
+            "content_type": "image",
+            "likes": 76,
+            "comments": 2,
+            "interactions": 78,
+            "topic": "General Conservation"
+          }
+        ],
+        "total_likes": 1908,
+        "avg_likes": 119.25,
+        "total_comments": 42,
+        "avg_comments": 2.62,
+        "total_interactions": 1950,
+        "avg_interactions": 121.88,
+        "engagement_rate": 0.31,
+        "posting_frequency": 8.0,
+        "best_post": {
+          "id": "Dgty36JD_Jj",
+          "title": "What would diplomacy look like if it extended beyond human interests to include the wider …",
+          "url": "https://www.instagram.com/p/Dgty36JD_Jj/",
+          "thumbnail_url": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.82787-15/952349608_18513781468097148_6175655545996950779_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODExNTMwOTk4MTczNjk4NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=NjnFBG9B0PkQ7kNvwG8NQZu&_nc_oc=AdrXe0x4l0GvDtzu7-WaSRk3GCfJit7zOz19uosRHVQswCjeC84IdVqFZPC-DoUIqUU&_nc_zt=23&_nc_ht=instagram.fblr2-3.fna&_nc_gid=syQeGVOg6VCrBiyxuas-GA&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVUKnPVJTX73pZKWGd_gIdYYRl24YazyaFFK44GPmfPXQ&oe=6B27493C",
+          "published_at": "2026-12-09T05:09:40Z",
+          "content_type": "image",
+          "likes": 211,
+          "comments": 4,
+          "interactions": 215,
+          "topic": "Research & Policy"
+        },
+        "lowest_post": {
+          "id": "Dg1jnfhDH4n",
+          "title": "In a review published in Frontline on 1st December 2026, wildlife biologist and conservati…",
+          "url": "https://www.instagram.com/p/Dg1jnfhDH4n/",
+          "thumbnail_url": "https://instagram.fblr2-2.fna.fbcdn.net/v/t51.82787-15/958777782_18355675252287633_6594882900355635301_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MDMwMDA4NTQxNzU3MzkyNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=DbjUp7GUK64Q7kNvwFeW2Tn&_nc_oc=Adr7o8elPLmH0ywHGNA2NgkMeeETD4lZOnqIS26_7CfSZhOfC7yHiL2Ubs71CtivfUo&_nc_zt=23&_nc_ht=instagram.fblr2-2.fna&_nc_gid=I_V27tk7iG3jRd83MPBIXg&_nc_ss=70789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQU4_vopJmjHsLcCJmovSM13ZZITXY1aZEeyQScboywJLA&oe=6B271E62",
+          "published_at": "2026-12-12T05:30:37Z",
+          "content_type": "image",
+          "likes": 22,
+          "comments": 1,
+          "interactions": 23,
+          "topic": "Research & Policy"
+        },
+        "content_type_distribution": {
+          "image": 15,
+          "video": 1
+        },
+        "topic_distribution": [
+          {
+            "topic": "Species & Habitats",
+            "posts_count": 4,
+            "total_interactions": 723,
+            "avg_interactions": 180.8
+          },
+          {
+            "topic": "Research & Policy",
+            "posts_count": 6,
+            "total_interactions": 804,
+            "avg_interactions": 134.0
+          },
+          {
+            "topic": "Wild Shaale & Education",
+            "posts_count": 2,
+            "total_interactions": 182,
+            "avg_interactions": 91.0
+          },
+          {
+            "topic": "General Conservation",
+            "posts_count": 2,
+            "total_interactions": 156,
+            "avg_interactions": 78.0
+          },
+          {
+            "topic": "Tigers & Large Mammals",
+            "posts_count": 1,
+            "total_interactions": 56,
+            "avg_interactions": 56.0
+          },
+          {
+            "topic": "Wildlife Trade & Crime",
+            "posts_count": 1,
+            "total_interactions": 29,
+            "avg_interactions": 29.0
+          }
+        ]
+      }
+    },
+    "linkedin": {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "profile_url": "https://www.linkedin.com/company/cwsindia/",
+      "handle": "cwsindia",
+      "followers": 55118,
+      "recent_posts_count": 10,
+      "recent_posts": [
+        {
+          "id": "7538558339010592768",
+          "title": "A recent study found that 1,614 primates were listed for sale across Facebook, Instagram, …",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538558339010592768/",
+          "published_at": "2026-12-15T10:59:27.661000Z",
+          "content_type": "text",
+          "likes": 9,
+          "comments": 0,
+          "interactions": 9,
+          "topic": "Wildlife Trade & Crime"
+        },
+        {
+          "id": "7537388412434231297",
+          "title": "In a review published in Frontline on 1st December 2026, wildlife biologist and conservati…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537388412434231297/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFzOoDIEjBzww/image-shrink_1280/B4EaJouwN3GkAc-/0/1797053416583?e=2147483647&v=beta&t=6spOTe0e3Vt2HZLJtD-eU78l7CNvYOX9x_Mny2izKOg",
+          "published_at": "2026-12-12T05:30:35.429000Z",
+          "content_type": "image",
+          "likes": 17,
+          "comments": 1,
+          "interactions": 18,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "7537120593192587264",
+          "title": "This International Mountain Day, the theme ‘Mountain Pastoralists: Sustaining Rangelands, …",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537120593192587264/",
+          "published_at": "2026-12-11T11:46:22.346000Z",
+          "content_type": "text",
+          "likes": 5,
+          "comments": 0,
+          "interactions": 5,
+          "topic": "Species & Habitats"
+        },
+        {
+          "id": "7537031228424822784",
+          "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537031228424822784/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQHq96BD9Ej4ng/image-shrink_1280/B4EZ9f60ZzKQAg-/0/1784020682658?e=2147483647&v=beta&t=AWB6PbGFaTlG2JoEiJs3nviy3AiPz0JUYCFfw_vkx_w",
+          "published_at": "2026-12-11T05:51:16.125000Z",
+          "content_type": "image",
+          "likes": 166,
+          "comments": 8,
+          "interactions": 174,
+          "topic": "Community & Careers"
+        },
+        {
+          "id": "7536757949696970753",
+          "title": "Dr. Rohit Chakravarty (Principal Scientist & Faculty at CWS) participated in the 8th Aruna…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536757949696970753/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFD-k48T1EkHA/image-shrink_1280/B4EaJfxW6hIAAg-/0/1796903104614?e=2147483647&v=beta&t=zWvmtURXLcQs9bDEiRF4vNb7TQ3V0MMTegxH1V0t6EQ",
+          "published_at": "2026-12-10T11:45:21.399000Z",
+          "content_type": "image",
+          "likes": 66,
+          "comments": 0,
+          "interactions": 66,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "7536680305349500928",
+          "title": "The Centre for Wildlife Studies is opening up its media list to journalists and reporters …",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536680305349500928/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQGc7NTDDk6MAw/image-shrink_1280/B4EZ_W1pTgJEAc-/0/1786015815131?e=2147483647&v=beta&t=rsg2KIRXPd3g_mi5Ui_yOUTzwOs-x1jKpDkS_UA8M0s",
+          "published_at": "2026-12-10T06:36:49.544000Z",
+          "content_type": "image",
+          "likes": 26,
+          "comments": 1,
+          "interactions": 27,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "7536384536776142848",
+          "title": "During a Wild Shaale session at GHSS Pappayanaickerpatti, Tamil Nadu, in October 2026, stu…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536384536776142848/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQH93XWtD6YMmA/image-shrink_1280/B4EaJadvOoG8AY-/0/1796814075270?e=2147483647&v=beta&t=r5BIhC7g6NVvt1_sC6pIzMPH6-mWIIUT7LNh-kIdd4A",
+          "published_at": "2026-12-09T11:01:32.821000Z",
+          "content_type": "image",
+          "likes": 11,
+          "comments": 0,
+          "interactions": 11,
+          "topic": "Wild Shaale & Education"
+        },
+        {
+          "id": "7536364295878647809",
+          "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536364295878647809/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQHq96BD9Ej4ng/image-shrink_1280/B4EZ9f60ZzKQAg-/0/1784020682658?e=2147483647&v=beta&t=AWB6PbGFaTlG2JoEiJs3nviy3AiPz0JUYCFfw_vkx_w",
+          "published_at": "2026-12-09T09:41:07.015000Z",
+          "content_type": "image",
+          "likes": 166,
+          "comments": 8,
+          "interactions": 174,
+          "topic": "Community & Careers"
+        },
+        {
+          "id": "7535997988280754176",
+          "title": "The Centre for Wildlife Studies is looking for a creative Media & Outreach Fellow to suppo…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535997988280754176/",
+          "published_at": "2026-12-08T09:25:32.478000Z",
+          "content_type": "text",
+          "likes": 55,
+          "comments": 4,
+          "interactions": 59,
+          "topic": "Research & Policy"
+        },
+        {
+          "id": "7535997218688815104",
+          "title": "Yashaswi Rao (Doctoral Fellow at CWS) was featured in an article by The Better India publi…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535997218688815104/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFrOVlrOubaqg/image-shrink_1280/B4EaJU9e1wIkAc-/0/1796721733383?e=2147483647&v=beta&t=jD5Pw2dlVckE0tqeP5SZZxEPm-zjBmiRYMri_Xz6kPI",
+          "published_at": "2026-12-08T09:22:28.993000Z",
+          "content_type": "image",
+          "likes": 20,
+          "comments": 0,
+          "interactions": 20,
+          "topic": "Research & Policy"
+        }
+      ],
+      "total_likes": 541,
+      "avg_likes": 54.1,
+      "total_comments": 22,
+      "avg_comments": 2.2,
+      "total_interactions": 563,
+      "avg_interactions": 56.3,
+      "engagement_rate": 0.1,
+      "posting_frequency": 9.9,
+      "best_post": {
+        "id": "7537031228424822784",
+        "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537031228424822784/",
+        "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQHq96BD9Ej4ng/image-shrink_1280/B4EZ9f60ZzKQAg-/0/1784020682658?e=2147483647&v=beta&t=AWB6PbGFaTlG2JoEiJs3nviy3AiPz0JUYCFfw_vkx_w",
+        "published_at": "2026-12-11T05:51:16.125000Z",
+        "content_type": "image",
+        "likes": 166,
+        "comments": 8,
+        "interactions": 174,
+        "topic": "Community & Careers"
+      },
+      "lowest_post": {
+        "id": "7537120593192587264",
+        "title": "This International Mountain Day, the theme ‘Mountain Pastoralists: Sustaining Rangelands, …",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537120593192587264/",
+        "published_at": "2026-12-11T11:46:22.346000Z",
+        "content_type": "text",
+        "likes": 5,
+        "comments": 0,
+        "interactions": 5,
+        "topic": "Species & Habitats"
+      },
+      "content_type_distribution": {
+        "text": 3,
+        "image": 7
+      },
+      "topic_distribution": [
+        {
+          "topic": "Community & Careers",
+          "posts_count": 2,
+          "total_interactions": 348,
+          "avg_interactions": 174.0
+        },
+        {
+          "topic": "Research & Policy",
+          "posts_count": 5,
+          "total_interactions": 190,
+          "avg_interactions": 38.0
+        },
+        {
+          "topic": "Wild Shaale & Education",
+          "posts_count": 1,
+          "total_interactions": 11,
+          "avg_interactions": 11.0
+        },
+        {
+          "topic": "Wildlife Trade & Crime",
+          "posts_count": 1,
+          "total_interactions": 9,
+          "avg_interactions": 9.0
+        },
+        {
+          "topic": "Species & Habitats",
+          "posts_count": 1,
+          "total_interactions": 5,
+          "avg_interactions": 5.0
+        }
+      ],
+      "collected_at": "2026-12-15T16:00:17.737016Z",
+      "stale": false,
+      "monthly": {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "profile_url": "https://www.linkedin.com/company/cwsindia/",
+        "handle": "cwsindia",
+        "month": "2026-12",
+        "month_label": "December 2026",
+        "followers": 55118,
+        "recent_posts_count": 10,
+        "recent_posts": [
+          {
+            "id": "7538558339010592768",
+            "title": "A recent study found that 1,614 primates were listed for sale across Facebook, Instagram, …",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538558339010592768/",
+            "published_at": "2026-12-15T10:59:27.661000Z",
+            "content_type": "text",
+            "likes": 9,
+            "comments": 0,
+            "interactions": 9,
+            "topic": "Wildlife Trade & Crime"
+          },
+          {
+            "id": "7537388412434231297",
+            "title": "In a review published in Frontline on 1st December 2026, wildlife biologist and conservati…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537388412434231297/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFzOoDIEjBzww/image-shrink_1280/B4EaJouwN3GkAc-/0/1797053416583?e=2147483647&v=beta&t=6spOTe0e3Vt2HZLJtD-eU78l7CNvYOX9x_Mny2izKOg",
+            "published_at": "2026-12-12T05:30:35.429000Z",
+            "content_type": "image",
+            "likes": 17,
+            "comments": 1,
+            "interactions": 18,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "7537120593192587264",
+            "title": "This International Mountain Day, the theme ‘Mountain Pastoralists: Sustaining Rangelands, …",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537120593192587264/",
+            "published_at": "2026-12-11T11:46:22.346000Z",
+            "content_type": "text",
+            "likes": 5,
+            "comments": 0,
+            "interactions": 5,
+            "topic": "Species & Habitats"
+          },
+          {
+            "id": "7537031228424822784",
+            "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537031228424822784/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQHq96BD9Ej4ng/image-shrink_1280/B4EZ9f60ZzKQAg-/0/1784020682658?e=2147483647&v=beta&t=AWB6PbGFaTlG2JoEiJs3nviy3AiPz0JUYCFfw_vkx_w",
+            "published_at": "2026-12-11T05:51:16.125000Z",
+            "content_type": "image",
+            "likes": 166,
+            "comments": 8,
+            "interactions": 174,
+            "topic": "Community & Careers"
+          },
+          {
+            "id": "7536757949696970753",
+            "title": "Dr. Rohit Chakravarty (Principal Scientist & Faculty at CWS) participated in the 8th Aruna…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536757949696970753/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFD-k48T1EkHA/image-shrink_1280/B4EaJfxW6hIAAg-/0/1796903104614?e=2147483647&v=beta&t=zWvmtURXLcQs9bDEiRF4vNb7TQ3V0MMTegxH1V0t6EQ",
+            "published_at": "2026-12-10T11:45:21.399000Z",
+            "content_type": "image",
+            "likes": 66,
+            "comments": 0,
+            "interactions": 66,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "7536680305349500928",
+            "title": "The Centre for Wildlife Studies is opening up its media list to journalists and reporters …",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536680305349500928/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQGc7NTDDk6MAw/image-shrink_1280/B4EZ_W1pTgJEAc-/0/1786015815131?e=2147483647&v=beta&t=rsg2KIRXPd3g_mi5Ui_yOUTzwOs-x1jKpDkS_UA8M0s",
+            "published_at": "2026-12-10T06:36:49.544000Z",
+            "content_type": "image",
+            "likes": 26,
+            "comments": 1,
+            "interactions": 27,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "7536384536776142848",
+            "title": "During a Wild Shaale session at GHSS Pappayanaickerpatti, Tamil Nadu, in October 2026, stu…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536384536776142848/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQH93XWtD6YMmA/image-shrink_1280/B4EaJadvOoG8AY-/0/1796814075270?e=2147483647&v=beta&t=r5BIhC7g6NVvt1_sC6pIzMPH6-mWIIUT7LNh-kIdd4A",
+            "published_at": "2026-12-09T11:01:32.821000Z",
+            "content_type": "image",
+            "likes": 11,
+            "comments": 0,
+            "interactions": 11,
+            "topic": "Wild Shaale & Education"
+          },
+          {
+            "id": "7536364295878647809",
+            "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536364295878647809/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQHq96BD9Ej4ng/image-shrink_1280/B4EZ9f60ZzKQAg-/0/1784020682658?e=2147483647&v=beta&t=AWB6PbGFaTlG2JoEiJs3nviy3AiPz0JUYCFfw_vkx_w",
+            "published_at": "2026-12-09T09:41:07.015000Z",
+            "content_type": "image",
+            "likes": 166,
+            "comments": 8,
+            "interactions": 174,
+            "topic": "Community & Careers"
+          },
+          {
+            "id": "7535997988280754176",
+            "title": "The Centre for Wildlife Studies is looking for a creative Media & Outreach Fellow to suppo…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535997988280754176/",
+            "published_at": "2026-12-08T09:25:32.478000Z",
+            "content_type": "text",
+            "likes": 55,
+            "comments": 4,
+            "interactions": 59,
+            "topic": "Research & Policy"
+          },
+          {
+            "id": "7535997218688815104",
+            "title": "Yashaswi Rao (Doctoral Fellow at CWS) was featured in an article by The Better India publi…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535997218688815104/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFrOVlrOubaqg/image-shrink_1280/B4EaJU9e1wIkAc-/0/1796721733383?e=2147483647&v=beta&t=jD5Pw2dlVckE0tqeP5SZZxEPm-zjBmiRYMri_Xz6kPI",
+            "published_at": "2026-12-08T09:22:28.993000Z",
+            "content_type": "image",
+            "likes": 20,
+            "comments": 0,
+            "interactions": 20,
+            "topic": "Research & Policy"
+          }
+        ],
+        "total_likes": 541,
+        "avg_likes": 54.1,
+        "total_comments": 22,
+        "avg_comments": 2.2,
+        "total_interactions": 563,
+        "avg_interactions": 56.3,
+        "engagement_rate": 0.1,
+        "posting_frequency": 9.9,
+        "best_post": {
+          "id": "7537031228424822784",
+          "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537031228424822784/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQHq96BD9Ej4ng/image-shrink_1280/B4EZ9f60ZzKQAg-/0/1784020682658?e=2147483647&v=beta&t=AWB6PbGFaTlG2JoEiJs3nviy3AiPz0JUYCFfw_vkx_w",
+          "published_at": "2026-12-11T05:51:16.125000Z",
+          "content_type": "image",
+          "likes": 166,
+          "comments": 8,
+          "interactions": 174,
+          "topic": "Community & Careers"
+        },
+        "lowest_post": {
+          "id": "7537120593192587264",
+          "title": "This International Mountain Day, the theme ‘Mountain Pastoralists: Sustaining Rangelands, …",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537120593192587264/",
+          "published_at": "2026-12-11T11:46:22.346000Z",
+          "content_type": "text",
+          "likes": 5,
+          "comments": 0,
+          "interactions": 5,
+          "topic": "Species & Habitats"
+        },
+        "content_type_distribution": {
+          "text": 3,
+          "image": 7
+        },
+        "topic_distribution": [
+          {
+            "topic": "Community & Careers",
+            "posts_count": 2,
+            "total_interactions": 348,
+            "avg_interactions": 174.0
+          },
+          {
+            "topic": "Research & Policy",
+            "posts_count": 5,
+            "total_interactions": 190,
+            "avg_interactions": 38.0
+          },
+          {
+            "topic": "Wild Shaale & Education",
+            "posts_count": 1,
+            "total_interactions": 11,
+            "avg_interactions": 11.0
+          },
+          {
+            "topic": "Wildlife Trade & Crime",
+            "posts_count": 1,
+            "total_interactions": 9,
+            "avg_interactions": 9.0
+          },
+          {
+            "topic": "Species & Habitats",
+            "posts_count": 1,
+            "total_interactions": 5,
+            "avg_interactions": 5.0
+          }
+        ]
+      }
+    },
+    "media_mentions": {
+      "query": "\"Centre for Wildlife Studies\"",
+      "total_mentions_found": 92,
+      "current_month_mentions": 0,
+      "unique_publishers_count": 16,
+      "top_publishers": [
+        {
+          "publisher": "The Hindu",
+          "count": 4
+        },
+        {
+          "publisher": "The New Indian Express",
+          "count": 2
+        },
+        {
+          "publisher": "The Times of India",
+          "count": 1
+        },
+        {
+          "publisher": "Deccan Herald",
+          "count": 1
+        },
+        {
+          "publisher": "Firstpost",
+          "count": 1
+        },
+        {
+          "publisher": "Mongabay India",
+          "count": 1
+        },
+        {
+          "publisher": "Deccan Chronicle",
+          "count": 1
+        },
+        {
+          "publisher": "France 24",
+          "count": 1
+        },
+        {
+          "publisher": "Udayavani",
+          "count": 1
+        },
+        {
+          "publisher": "IndiaWest",
+          "count": 1
+        }
+      ],
+      "mentions": [
+        {
+          "title": "Emotions not just information can drive biodiversity conservation - The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPMkh4TzJUNDZuNU9CUWtfbnZZQ2ROTTFrcGpVUUh4QmlNd0FLdXpsWm9UbjN2bGR5S2V0WjBTY0ZjcXN1Ymp4Q0pybGJIazNjaGZ5RXhfVVdEYzlvNlZrY0Y4WWVWWXY2ZVR2bVhPbnZsWWNtSHJWUWlKTXZhMWEzZy1DSS1SSkRiR0NnakJkRENDaF9iU3Y4WXgyYW1fS2xkOXlLdFE0MzNCYU9ReWJqMW5PRlEtSkNEc21jcnFiNndVdzRQYmVicFoxRVBrZ3RETmYyUERXc3RDQdIB3wFBVV95cUxPa3pNcXVIWXgzV2d5M3BibUM5Z2JvSExKbnNneGk1RTVESjhWajViWC1iblQ2SVA2WTU4SG1qTE5hMEZtWUItR3lPN0ZLS3p5cHVGTEtmUEoteHFFYkptcTR5dm50d3JnZVFiM1p6cllPN09WQ2s3WVRaVktCdGg2TXhucUpvTzBFSG9Ma3lBeFdrZnNCbUlQS2Z3MjJBaGN6dG4zd1ljUU1VOF9faVZQYW0wbE4tYUN0RWp6alYxVnEtZUtENHUyeklRNEtickNmTUQ5XzZLMFBuWldMT0VN?oc=5",
+          "publisher": "The Times of India",
+          "published_at": "2026-11-06T08:00:00Z"
+        },
+        {
+          "title": "Wildlife conservation also needs biology and social sciences, says Dr Ullas Karanth - Deccan Herald",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOUldyQzdmVkFQVzd5QV95TWJ3MExFU0c0UWc3cWpyanI2aFhwNlVUQldnWjhna240QllPTmRKRkVGeHRzX1J3XzVTbXhqbFUybUJNb1JWSElWcW96STZXNjZ4OFkzQ1NUNjhzOVBpZDBjYXVwTjhqVUN6N2hNdzY3MjBNMEEwcHQ2ZFhaM2ZPQm9Dd2JiMHQzdjAyWlAzeGkxUWRyWEpWZVlYRnJHUkRWT0dlWVJpTWlnT3FROEczV01oMzB0T3pFODBleVRxU19oUnpwbzlzSV9DdXdYQkE?oc=5",
+          "publisher": "Deccan Herald",
+          "published_at": "2026-11-05T08:00:00Z"
+        },
+        {
+          "title": "Centre for Wildlife Studies research reveals fire activity increased in Eastern Ghats and Central India, but decreased in Western Ghats. - The Hindu",
+          "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPOExfc0Z5UFJYYl9fSkVQQmVOaXhhSmVnRC0yX1p3Yl9zNDBFWHZoTFc4alZDWWxrc0hWNkdNbXRTYTVFZ2Z2WDh6T1pjTHpEUXFXdl9Yc0U5RGRZd1g0d18tUjJIN2hXMjVJOHJFVkJsbVh2MmMxLUxMSUt2RzRlT3VjQjMtZk54NHFUZWY1TTlxbDNoaFBCY3NXYzhxTGxYOVN0SVpRczU3Qk8xRnNNSnNTYnNWeGFVby1xaE5QbURsVDFfS21TOTR1QkFxWi1vYmxIeENsV2gxLVRkMDNiWWQ2bDBOQ2pPZS1YNUQ1NDNGVHM0Mmtic2RuMDdCWm9CUkhFRnY0b01CUk1iYzBkT3MwbkF3RkI0TExZVWppZkI4SGxJN2dJ0gGuAkFVX3lxTE9HYmVTeVluanNSa2Q1SkdPMUYtUUJ1YVVZRVZ6VFB0VEdxWk53RWJPTzJZQ1I3T25JVG1PQjJFVEhWMzRqU29fREE3UVVMQmFlRnBZNDNtbFM1R0VWOVluZHdtUlBuNjNpU3lHTmdxSkM4LXJ2bHJzYnBCd3pNXzJzRERtVUNQVHo5eE5sSzh3My1CWkFyRzhCSUpGUF90MkpwSUhnVXJqRm1GOWNaNHJURGRNLXI2R1dlZlBUenhBanpnOVZESzFrdnFRNTEtb1Z6VVNlWFEyZHAxUWZRVE1NVTh3cFg2QzJYTU5uNWxxZElNT2prN1ZGd0R3V1hOX2JSYzdtUDNqcXBJcjFPclk5S2lGRFFPR0tWbXowR2pmMFBqQno4SHExZS13QUh3?oc=5",
+          "publisher": "The Hindu",
+          "published_at": "2026-10-21T07:00:00Z"
+        },
+        {
+          "title": "Fire is rising in some of India’s wildlife reserves and falling in others - Firstpost",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQRm1nOGw0N0ctS09zSEprNWF0NEpoSVZyVEJiVDBsd3dIQVVSN0dZU0dpRzdlV251Z2FvdkZaNHRhN3Iyb3ZRVnE0U1QzUV9KQ2hzNGZmbUZKN1RteWlWWThEM3lLYTFQZFVRWWJYNjlVWnB1eDY4dlEwMjhvTGVBbzB2emI2eGNqTjRqdHRIMUtmQUNtZFdrdkRmYmg5VEJxT2x6M2F6cTRLTU1vZExzbmFGNTBJLXVmcmN6WjZEb9IBxAFBVV95cUxQMkhJQjNKVzhUalV5RnIySzR1ampxV25EY1A4WWxWdFYwTGZ6c25LcTBMM1pWTEtIVl9qUnNONTJoVUZYQWM5VjRRcS15MTRUQWFQQWxHZllkeWV4aTRRS05BWXczSnZFTGltWEJHNFo4MXBGTml5SkF4UVBmT1gyOEJyLVZnNldKSUE1TFZoOFpwNTVsYnBFS0RfSmpyUE1sRmNySmk2ek4xc0tySWRGdEdKNlZSYnQxTlBtbDZMMDcyWWpx?oc=5",
+          "publisher": "Firstpost",
+          "published_at": "2026-10-20T07:00:00Z"
+        },
+        {
+          "title": "Crime content on social media threatens wildlife safety - Mongabay India",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNGE5ZTI4OFNvRU1UMmNMTEFOUGtmMzk2TGJwaUx0elRXMUJxQ3R3WldMWUVVQVNMYkF2TTJrX2VNVEpicWFkR2k4Z3VzdG9BNXhkSEFEdHhyRERoaE5kTEpIbGhsREFfTU5SLUk5S2FnVkZTQnhlQkdzM1VIbWtiU1FBYmMyMkxyWnFocm5yMkFnaVNYcmc?oc=5",
+          "publisher": "Mongabay India",
+          "published_at": "2026-08-27T07:00:00Z"
+        },
+        {
+          "title": "AP Seeks Report on Suspicious Death of Tigers in NSTR - Deccan Chronicle",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNOUZNSmlrN1ZyZFhfM05VTGNlWmVmUjByZXJVRG1HY1JDOTBONFFVUUdSREJZbHFIVmtOTXVKdUxxendCY2w0S3hjeUxlQzJLOExsOE5vYmlxbGQ0aDBVM0NLam90MDMtc01Wb3dsQW1pMUVSX0RaWVhyWTd6WThrX25oOC1LdXozSS1lRzNJcWFKQnhxbzNuSGJ0cjlzSWRFTGg5UWRzUmN6VXlDcW9CeWs5RGtSWUpPenBIc0tlUTJRQdIBxwFBVV95cUxNVHdFTlJZanlJM0ZMWXRsQm1CVUcyTlRkcUNfRDJZWDN1QVRVNGdzdFdZOGVXSDNyb21KQ1BRcG9yb25aSlkyV0RXVTB1UTJmVF9ESjlyMjJLa1NuSlBXUGFmUmZZZVItU3RHZ0xmSzl5MmtWVEpGMzFSYVJkMWlxUkFMSHg2SFE2aGVFdlpvVWV6NHN2REY1d3BvQ2ZPVjNOMkpTVmhqc0pKZkJ3N0w2UkdTNGNxTFJIUTdGa3NkN3A2WkNVMmE0?oc=5",
+          "publisher": "Deccan Chronicle",
+          "published_at": "2026-08-04T07:00:00Z"
+        },
+        {
+          "title": "'My childhood passion is now a lifetime commitment': Wildlife conservationist Krithi Karanth - Perspective - France 24",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNM1labkRRRDdCdkE0WGpiT1ZNY2tfbWNQOFZpOFZwUVhSalRlMl9Sdkd5RThhdmpHbndRazRNR0Etb1ZwUUF2c0U2Wml4cmVYb1NxaVp0Wm5UR3NnRUhxZDdjYktzNW93VFN3NGUzUkk3UU83S3QtU0JrVmZ5bVh2Zm1MelB3VDJuQ255UzZKcmMxWXpmSlA1M3M5UFVVT2RRdkdIMzlNNDRMeE1mbWVtc1NDRk15UDlNNTFYX3VpMXVOX1YzSjVmNm1iOXdnWkVzWmkzbWVRR3JvbmZ0X3RPQg?oc=5",
+          "publisher": "France 24",
+          "published_at": "2026-07-10T07:00:00Z"
+        },
+        {
+          "title": "Krithi Karanth named 2026 Rolex National Geographic Explorer of the Year - The Hindu",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPdGlyaFJlbGNoSlBlaDlRWWFBQTVqQWYwZDh6VkRlQ2p4SkJnZ1IwejJEZUZNajc1TkV2b0hrRHRCWTlzVlplYUNmQTk3XzRBbmxxX1hJc2p5VUNaZXc0UGhua2VfWUozdkNDc3B3NUs3eldYOVZrVXdnQV94U0hSdU52bGZOYm5ncjN6Wk9vZTZyWmRodGxNUm5PMUdVYTBobnMtNkJETVJBVm9FVU9hNTlfVlpsWXcycy04Vy1YajJ6aGFZN0ZoY2dZQWdyakRZTTFjQXZB0gHcAUFVX3lxTFBjU3hYcFYxeERtalhUNmhfSmpvUXNDX1VJV3ZGZzJwbFVldC0zMDhjWERLVjFYVHdFYWdPVUk1NE9VWi1TZWJNQ3F5eGl0NjRnS0RMdnFuYk5WZG5HMC0yRkxKano3blY2THV2WEFEUkV3Y0pKQl9MaGtsZkkxaGlncHlFVU54cHlWMVRFdzFPTXV0MERzcjdoZU13d1lsc0w2Qkt5LUd2QkE0TWp0Vmd5S3BoWHRUSVI2UjZmdjVreE9mdHc1SVAzS2hWZnlTTUF1LXk5ckJpcjBFQWw?oc=5",
+          "publisher": "The Hindu",
+          "published_at": "2026-07-01T07:00:00Z"
+        },
+        {
+          "title": "A new field guide spotlights Delhi’s marvellous bat diversity - The Hindu",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMFFCZTNkNzVBcVMweFpkQV9XMWVYSkljNDlBTlYyTWZVbWVqV1d0c2xsT0w4eDdxTzZHc1ZNZDdzWVZzZ0hfRFMzQUNWY200Qnl0d3hvWDdWcjZLQWdDMmI4VkhXZm1yLU15LS1QMWJISVZJeEhMa1lwOG1VclJYb25FRHhhX3lNVFhvdGt4aXNybFVEcGs0SS0xUWdNeFA3aTZHZm9EeGplc01ieDhZdEpyTWJwbjFXb0xDMNIBwwFBVV95cUxPdnFuT1NwNk9rUUtvX21CSDhkY2hiTzBNNmluaE4tOFRTS1B0elhqWkNzSTA3bHJLRG5zaXgxTlV4ZU1tR0kyV1NQbms0N0s5bGllaWFja2FndnFtbkRISGpoMUVuMnFVR1c1aktGdnpfNXN1bU5sZVUyQWhnUndXeFRvSWtNcnVFQzdQc0pTY2dxc3FiMkZVcDBKc0xRY0FiU21tZzJkaTNlTGZiOXlOMHhXd0lVVENHQWl4dWs5cXpMQ2s?oc=5",
+          "publisher": "The Hindu",
+          "published_at": "2026-05-21T07:00:00Z"
+        },
+        {
+          "title": "Shivaram Karanth’s granddaughter Krithi receives international honour - Udayavani",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQY2NKVW1sR3V2MjRUdGFiZWlhTWswekRadk5UcUxmRWNVUTJzcklrOFdoMWtETVJYX2JmODRkMWFWNVE1MEFXNHZ3VGt3WEdXZThWdmdMNmc2NHk3SWtPUUhYNjloV2t2bS02SzhDeUFCT1luMFR1UUpBNlI1YnVmbmZfTDA5c2tfZXlxWkRLX3hvXzlZX3FQaHJEVFJtdExhdTdNcTdfeGw?oc=5",
+          "publisher": "Udayavani",
+          "published_at": "2026-05-09T07:00:00Z"
+        },
+        {
+          "title": "Krithi Karanth Named 2026 National Geographic Explorer Of The Year - IndiaWest",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOaFFiUE95RlFoYkhlR2huWFNJc2VCc0xwUGxDcVdfOExmb013QjU4c19fSnJKN1k3el81UkpMdG9Wd1lLS0JPVEk1b21CZWxGamEyS1p5LW1rLWlsTk8zZVd4em5ITmdwejMtQWxnaFFNTXZJRWxxd2tockpZSDh5OWJDX3pFa0pNRDZSZXAxT2NMSGM?oc=5",
+          "publisher": "IndiaWest",
+          "published_at": "2026-05-08T18:14:48Z"
+        },
+        {
+          "title": "Krithi Karanth Becomes The First Indian To Win A National Geographic Explorer Award - Homegrown",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQN0hMVXV1NWhmNTBFaUI2ZkRSVGdkUkFQbkhzOUVHOHBSdEd1Y3BQQUZFVUs2NXEtaTBETzFGWERCQ2JBYm9mZVU5THNrb0MtTHU2UlJQVy1SdkFFamxTX1VXdlh1bGFFd0lMZnhlUmxGUk10bEt1RXhhYUQyanRQWDVsSjdZSko3RXpockJFZUVNR0lXalNOYl9kMGFGSi1kQU9WUW5KSmZ0X1BuRmdOY1I5RVZQZ3RJQVl6SU9PM0Zyd9IBzwFBVV95cUxPRjliYWV0Z1dXM0FRbXJrMlhkMHhGLWQ0YWZGanYtTU1UZy04NVMyXzY1NlpubjZ4SkdFNlNsUTVOLVluY0JXcnlYODAwY0ROZjFrY2QzRzMzVGhhcGsyNlhvTUIwa3VWaDJvaVVBOXByTDE2WUQ4UThVdWd1T2dSMHZKN2FrMk04OG5tblIxS0c2UlRpWG1qWHNOaElvUFVVTEsxZnFrU3lVaUxGd0pwQWZKNGNjb210YnhrN05PdXdmeVBvR2lVZVRkZ3N3SzA?oc=5",
+          "publisher": "Homegrown",
+          "published_at": "2026-05-08T07:00:00Z"
+        },
+        {
+          "title": "Krithi K. Karanth named 2026 Explorer of the Year - The American Bazaar",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOY3A2Q083ekdncVdubWVhLS02MVlyS080Qkh3Umlka29VYk11dkIyNEY0dkN1WHd3bG54Tm8wa1AxdTAyeHNPZHROcDNVYmVuMndUNEJ1T25tMzM5R1Y3clNOdWRzTHFMbjJsVUUtU2J1RFRtRHRJZ3gyeEc3R0tZQVU1akdwdkpTTUZKOGVwUDdqUHI0bUxBU2RYa0ZuelBKM3c?oc=5",
+          "publisher": "The American Bazaar",
+          "published_at": "2026-05-08T07:00:00Z"
+        },
+        {
+          "title": "Dr. Krithi K. Karanth Named 2026 Rolex National Geographic Explorer of the Year - The CSR Universe",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdV9TaUZ0Zlo3OEd0OWxSV0tjSXFMOWlIbWotMWhUeFRUWjIzdTdqU3dtNmNmb3I4U2NsTU91aFB4LVJ5R2pIRDFPVWRQajMwZ2ZQV0hCMElhRmU2M182LXhfXzNoSHQ3dXM5NkpGczcxMko5UE5vSEk1NThWMGxuMG9lLTNod0kwMTVuOHdzNS14bTZ6cU1fWEZWeXVIT3c3am5HbVVfNUNBYjBiZm9iMDhkOA?oc=5",
+          "publisher": "The CSR Universe",
+          "published_at": "2026-05-07T07:00:00Z"
+        },
+        {
+          "title": "Conservationist Krithi Karanth named National Geographic Explorer of the Year - India Today",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNSWNkRWpnMGtPampKSFVmLTRreUNXcHVHdnVBQ19ubmFIR0JYQUZXLWVxTm9BbTZ6SUlwQl96bUhveGhhdXd4UWxHQzVBeW5iZms5djhZVkxWMkROUHFoajR2V2Fhb1MtMEpSZms4ODFadUpwSGlUSkpSWWMyQ25NSm8yR1JXdXZDX1ZHeUY0Uk93LV81VGttbTVPdzU5ZEFnSUZyaVlCYVZYMTVoUmVFRTBHUzdsTi00aXhTNTBkV0xnTWozaGQ1d0h6RGlsMXpKbFd0MmVnaGNXNjd3ZUJGLdIB5gFBVV95cUxOeE02VENjMkUxaHV2SkRtb0VlblFhQktVNE5OU2ZQbThvTVJQQzV6TTFmR1c5WGkycGZnQkxFRlJvOUMtWnYzNWJhV2VXaTJ0WjVNc1B1N295Wkl6MkF4YWxPb2ZQblFUeVYweWZMbDlPdDhEMmUzMExfcTFEbVpvQ2VwelVLQjVmRXFDWGc3WU5iVEpIbjJUTzk1ZGVhemtmaHpTRmVYU1JVcVliZjR0ZVVHRktoS3RGT1psRDZZZzV3eEd4cGs4bTB4WXdTeWhZUTFNWjl4TUFncWFtMGswYTZyTnpEUQ?oc=5",
+          "publisher": "India Today",
+          "published_at": "2026-05-06T07:00:00Z"
+        },
+        {
+          "title": "What’s really keeping tigers out of Kawal? - The New Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOLVZXampFMFhBb3A5bk9nYkhVNTc0Q2pQQjJvY1R2TTQ2Z3pmN2RkWG95Q2ZMM3Q0V3BOODQ0OHRnQnBIRjMzOXRsLVZ5cDBpUFJ4SXlNd1BvS1BPbzZyN193Uk5jZnQ4b01FRWQyRl9ZR0xhZUhVcDA5Y08tblptWEtLd3BrRWoyaWN5UVpUaWJOMlpRbUdjUjFjQ1Nwb0pzZ3FZeNIBsgFBVV95cUxNODRiS1FuR2RkXzRyZHpxa1JzaGtZMS1IN0JJcjVvRXpFYkpZT2IyZFZHekxCZ09mUnhFMmFtQ002MDEtTGpWbTFsbm5oTFVJUzlYNGFkZ1pWZVU0ekRCazVxOWRlOG9vLTQ4Ny1vLTZ2UXpMVm1zNGdMM1daR0ZxSmlfWUxLa0l5bmRlMnVoTklXa0pOYjAwODMxMTNHTWVPNWF1RnJ6VXRJbjhzcXU5YjBn?oc=5",
+          "publisher": "The New Indian Express",
+          "published_at": "2026-05-05T07:00:00Z"
+        },
+        {
+          "title": "There is a lot more buzzing about honeybees - The New Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTVlxT1g0cFMxa1hhMTl1cGltTFJxY0c4OE1PV2FjT1ZXdjlxcHZlcnBFQUQ4ODFPWkxPdzVOdGcyTjJnM0ZFUWVXWlI0UEFWb1JBUVM2S1ltd0lHcWQ2bGFBS0hOa2VYWHZRUUwwUkExWmpmSjBkQURkRlJ5VU5SYlMySFJVbEdyQXYtUGh5S08zbVRTRDBBQkEta9IBqAFBVV95cUxQLTBKVks0R0ZZZXJqbDJZd0h5QkcwLW1PNzRDdzljRjQ1QUkxY1FiNEtORllzU3hmSk1mRENYZEI2aGN4RjUxYm5VdEZZTkRUWmZlR0pHMnJ2Yy1ibG5Rb0JrMlRDU21fWU56Z2NHaXMxZGdvMHNfeVhLUkt5cUtHbm9JdXBqeHkwRlJSU0lQUzZTU3ZHRV9oYzNrc2hLenR5UHAzWlFnSnU?oc=5",
+          "publisher": "The New Indian Express",
+          "published_at": "2026-05-01T07:00:00Z"
+        },
+        {
+          "title": "Dr Krithi K Karanth Is Redefining Conservation Across People, Policy, And The Wild - Travel and Leisure Asia",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE84QXRXejlLbFpXYjh6SzdhdjQ5NHYwRHpSSkJzeUVEM041ZExMMTl4RmoxNXY5MUZ3c3E0RU1fdXdMeTJOeUhQWW9SQVlKVktNaTZEbWdmVDBDSm42eDM3QUVUZzc3WUxJclF0dDZseGxkU2wxZDkzcTl3cENTd9IBgwFBVV95cUxPdklER1FLUHhNbE55N0pkMTVzTDZ2cnVkZzVVclB5bVpBamtPWGw2ZDloYkVTV0h6anFQR2RaVVVVMndSWEVuR3pjNVJzWmJFOFJJMGxSN2RXNFB2eU16ZXdNVWJxdHZDU0hLR3NuS2pocjdiaHhBbGU2cUVfeGUzMFROTQ?oc=5",
+          "publisher": "Travel and Leisure Asia",
+          "published_at": "2026-04-30T07:00:00Z"
+        },
+        {
+          "title": "Column | Krithi Karanth’s rules of co-existence - The Hindu",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPN3hvbi1DekxLUUN5NkZwZll2d0pjOEt1a2J2SG9JOHByWFg4OERHalk1dmwyUDJQZzYwemNZWHQ0Nzl0VUw5VUVCaHVKS1dmVVJ2WFROS0NHUWEwMkZEVDd5YXNIOWlFa0ZjbnhCV2Etc243MkFwbk5DNkNiYzdpNXhTVTZ0eEllX0loaFNYNVZpd1hkMThxN2prbVFsZG5XX1NWcG80MG9xVS1hSlZXYThIcUNuS0QwUGQ2T0hERk53cWhIQ2xiSnJR0gHQAUFVX3lxTE9XdWVpbFk4NHBxQzFBMV9sR28waGYtSDBGbHFtYVJQVkpZcUl2aXR6eWhyMjBpOW90Q0tfZ1A5R1dyRnBKUjdEZGx6RGdKS0tQZ3VKX3NOQmloNWlNV1hQbTVZVmhaZVB3QVlVTmJHalU0SDNHd2JZRDN0TWtRVTYwUlFDY09xQmdrczBjaVFXSWw2aElNNVlYdkpna3R1WVdHcXl2SXdXUVJCVGdWNWxMb0xzai02bXgzSkZNNlN1R0F2MmJHeERTQ0QtejJxeEQ?oc=5",
+          "publisher": "The Hindu",
+          "published_at": "2026-04-03T07:00:00Z"
+        },
+        {
+          "title": "Dr. Krithi K. Karanth of CWS Awarded 2026 Esmond B. Martin Prize by the Royal Geographical Society - education21.in",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNaWJBTzZyRW1DaWQ5bFNXdmdiaEh6TWE3bDRYU2FBeDBscWRiUGlHd0daaDljdE5QanN4MzZ3bFFQS0FJeTdtNWQyMXFwM1lmNC1teGVPeUJ6M096ZHRVZEZNTVVlUGYxRl95bG5kX3VLb2NBNHRVclRvUDZLM2JEOTV5Z3ptM2FSMWYtcmxkRGlIS3pBMVMzQ0JScWFaakt4MGROU0JSdV9hMXJUNFBqNGpteGZEaWR0TXh3?oc=5",
+          "publisher": "education21.in",
+          "published_at": "2026-03-06T08:00:00Z"
+        }
+      ],
+      "collected_at": "2026-12-15T16:00:17.737016Z",
+      "stale": false
+    },
+    "seo": {
+      "url": "https://cwsindia.org/",
+      "http_status": 200,
+      "redirect_count": 0,
+      "https_available": true,
+      "ssl_valid": true,
+      "ssl_expiry_days": 37,
+      "page_title": "Centre for Wildlife Studies – CWS India - Centre for Wildlife Studies",
+      "page_title_length": 69,
+      "meta_description": "Be a part of our donor community! Donate About Centre for Wildlife Studies The Centre for Wildlife Studies (CWS) is an internationally recognized centre-of-excellence in the areas of wildlife research, conservation, policy, and education. Our mission is to safeguard and conserve India’s rich and diverse wildlife heritage through cutting-edge research, effective conservation strategies, and community",
+      "meta_description_length": 402,
+      "h1_count": 0,
+      "h2_count": 8,
+      "h3_count": 1,
+      "missing_h1": true,
+      "canonical_url": "https://cwsindia.org/",
+      "robots_txt_available": true,
+      "sitemap_available": true,
+      "sitemap_url_count": 948,
+      "crawlable_page_count": 948,
+      "indexable": true,
+      "internal_link_count": 140,
+      "external_link_count": 8,
+      "broken_link_count": 1,
+      "broken_links": [
+        {
+          "url": "https://avada.theme-fusion.com/pet-supplies/",
+          "status": 404
+        }
+      ],
+      "broken_image_count": 0,
+      "image_count": 24,
+      "image_alt_coverage": 33.3,
+      "images_missing_alt_urls": [
+        "https://cwsindia.org/wp-content/uploads/2026/05/2026_CWS_Website-Banners-PhD-EOTY-2-scaled.jpg"
+      ],
+      "schema_org_present": true,
+      "schema_org_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebPage",
+        "WebSite"
+      ],
+      "open_graph_present": true,
+      "open_graph_tags_count": 6,
+      "twitter_card_present": true,
+      "twitter_card_type": "summary_large_image",
+      "mobile_viewport": true,
+      "crawled_pages_count": 50,
+      "duplicate_page_titles": 0,
+      "duplicate_meta_descriptions": 0,
+      "missing_meta_descriptions": 0,
+      "clean_url_percentage": 100.0,
+      "collected_at": "2026-12-15T16:00:17.737016Z",
+      "stale": false
+    }
+  }
+}
