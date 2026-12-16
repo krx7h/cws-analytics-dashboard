@@ -525,5 +525,21 @@ def test_topic_classification_media_mentions_and_alerts():
     assert codes["low_mobile_perf"] == "warning"
 
 
+def test_redact_keys_masks_url_api_keys(caplog):
+    with caplog.at_level("WARNING", logger="cws_collector"):
+        collect.logger.warning(
+            "Request error for %s: failed with %s",
+            "https://www.googleapis.com/youtube/v3/channels?part=snippet&key=AIzaFakeSecret123",
+            "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?key=AIzaAnother456&strategy=mobile",
+        )
+
+    assert len(caplog.records) == 1
+    msg = caplog.records[0].getMessage()
+    assert "AIzaFakeSecret123" not in msg
+    assert "AIzaAnother456" not in msg
+    assert "&key=REDACTED" in msg
+    assert "?key=REDACTED&strategy=mobile" in msg
+
+
 
 
