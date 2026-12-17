@@ -2380,12 +2380,16 @@
   function renderSchemaWarning(tabKey) {
     const w = csvUploadWarning[tabKey];
     if (!w) return "";
+    const issuesHtml = Array.isArray(w.issues) && w.issues.length
+      ? `<ul class="schema-issue-list">${w.issues.slice(0, 8).map((msg) => `<li>${escHtml(msg)}</li>`).join("")}${w.issues.length > 8 ? `<li><em>...and ${w.issues.length - 8} more issue(s).</em></li>` : ""}</ul>`
+      : "";
     return `
       <div class="schema-warn-card" role="alert">
-        <strong>Column Mismatch / Schema Change Detected (${escHtml(w.fileName)}):</strong>
+        <strong>Import Rejected — ${escHtml(w.fileName)}:</strong>
         ${escHtml(w.reason)}
-        ${w.foundHeaders.length ? `<div style="margin-top:4px;">Found headers: <code>${escHtml(w.foundHeaders.join(", "))}</code></div>` : ""}
-        <div style="margin-top:4px;">Expected one of: <code>${escHtml(w.expected.join(", "))}</code>. See <code>HANDOVER.md</code> for how to add a column alias.</div>
+        ${issuesHtml}
+        ${w.foundHeaders && w.foundHeaders.length ? `<div style="margin-top:4px;">Found headers: <code>${escHtml(w.foundHeaders.join(", "))}</code></div>` : ""}
+        <div style="margin-top:4px;">Expected columns: <code>${escHtml(w.expected.join(", "))}</code>. See <code>HANDOVER.md</code> for import rules.</div>
       </div>
     `;
   }
@@ -2417,6 +2421,128 @@
 
   function fmtInr(amount) {
     return `₹${Number(amount).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
+  }
+
+  const RAZORPAY_SCHEMA = {
+    amount: ["amount", "amount_inr", "payment_amount", "total_amount"],
+    status: ["status", "payment_status"],
+    method: ["method", "payment_method"],
+    created_at: ["created_at", "payment_date", "date", "captured_at"],
+    fee: ["fee", "fees", "gateway_fee"],
+    tax: ["tax", "gst"],
+    id: ["id", "payment_id", "transaction_id", "order_id"],
+    currency: ["currency"],
+    // Known PII / descriptive fields accepted in raw exports only so Privacy Guard can strip them
+    piiStripped: ["email", "customer_email", "contact", "phone", "name", "donor_name", "description", "notes"],
+  };
+  const RAZORPAY_ALLOWED_HEADERS = new Set(Object.values(RAZORPAY_SCHEMA).flat());
+  const RAZORPAY_SUCCESS_STATUSES = ["captured", "authorized", "paid", "success", "settled"];
+  const RAZORPAY_FAIL_STATUSES = ["failed", "refunded", "cancelled", "canceled", "expired"];
+  const RAZORPAY_ALLOWED_METHODS = new Set([
+    "upi", "card", "netbanking", "wallet", "emandate", "emi", "paylater", "bank_transfer", "nach",
+  ]);
+
+  function validateRazorpayCsv(parsed) {
+    const headers = (parsed && parsed.headers) || [];
+    const rows = (parsed && parsed.rows) || [];
+    const issues = [];
+
+    if (!headers.length || !rows.length) {
+      return {
+        valid: false,
+        reason: "CSV is empty or missing data rows.",
+        issues: ["Include a header row and at least one payment row."],
+      };
+    }
+
+    const hasAmountCol = RAZORPAY_SCHEMA.amount.some((h) => headers.includes(h));
+    const hasStatusCol = RAZORPAY_SCHEMA.status.some((h) => headers.includes(h));
+    const hasMethodCol = RAZORPAY_SCHEMA.method.some((h) => headers.includes(h));
+    const hasDateCol = RAZORPAY_SCHEMA.created_at.some((h) => headers.includes(h));
+    const hasFeeCol = RAZORPAY_SCHEMA.fee.some((h) => headers.includes(h));
+    const hasTaxCol = RAZORPAY_SCHEMA.tax.some((h) => headers.includes(h));
+
+    if (!hasAmountCol) {
+      issues.push(`Missing required column "amount" (accepted headers: ${RAZORPAY_SCHEMA.amount.join(", ")}).`);
+    }
+    if (!hasStatusCol) {
+      issues.push(`Missing required column "status" (accepted headers: ${RAZORPAY_SCHEMA.status.join(", ")}).`);
+    }
+
+    const unexpectedCols = headers.filter((h) => !RAZORPAY_ALLOWED_HEADERS.has(h));
+    if (unexpectedCols.length > 0) {
+      issues.push(`Unexpected column(s): ${unexpectedCols.join(", ")}. Remove unsupported columns or register an alias if the export schema changed.`);
+    }
+
+    rows.forEach((r, idx) => {
+      const rowNum = idx + 2; // 1-based line number including header
+      if (hasAmountCol) {
+        const amtRaw = pickCol(r, RAZORPAY_SCHEMA.amount);
+        const amtNum = parseNumVal(amtRaw);
+        if (amtRaw === null) {
+          issues.push(`Row ${rowNum} ("amount"): value is blank; expected a non-negative number.`);
+        } else if (amtNum === null || amtNum < 0) {
+          issues.push(`Row ${rowNum} ("amount"): "${amtRaw}" is invalid; expected a non-negative number (e.g. 2500).`);
+        }
+      }
+
+      if (hasStatusCol) {
+        const stRaw = pickCol(r, RAZORPAY_SCHEMA.status);
+        if (stRaw === null) {
+          issues.push(`Row ${rowNum} ("status"): value is blank; expected captured, settled, paid, authorized, failed, refunded, cancelled, or expired.`);
+        } else {
+          const stLow = stRaw.toLowerCase();
+          const okStatus = RAZORPAY_SUCCESS_STATUSES.some((s) => stLow.includes(s))
+            || RAZORPAY_FAIL_STATUSES.some((s) => stLow.includes(s));
+          if (!okStatus) {
+            issues.push(`Row ${rowNum} ("status"): "${stRaw}" is unrecognized; expected captured, settled, paid, authorized, failed, refunded, cancelled, or expired.`);
+          }
+        }
+      }
+
+      if (hasFeeCol) {
+        const feeRaw = pickCol(r, RAZORPAY_SCHEMA.fee);
+        if (feeRaw !== null) {
+          const feeNum = parseNumVal(feeRaw);
+          if (feeNum === null || feeNum < 0) {
+            issues.push(`Row ${rowNum} ("fee"): "${feeRaw}" is invalid; expected a non-negative number.`);
+          }
+        }
+      }
+
+      if (hasTaxCol) {
+        const taxRaw = pickCol(r, RAZORPAY_SCHEMA.tax);
+        if (taxRaw !== null) {
+          const taxNum = parseNumVal(taxRaw);
+          if (taxNum === null || taxNum < 0) {
+            issues.push(`Row ${rowNum} ("tax"): "${taxRaw}" is invalid; expected a non-negative number.`);
+          }
+        }
+      }
+
+      if (hasDateCol) {
+        const dateRaw = pickCol(r, RAZORPAY_SCHEMA.created_at);
+        if (dateRaw !== null && !parseCsvDateBucket(dateRaw)) {
+          issues.push(`Row ${rowNum} ("created_at"): "${dateRaw}" is not a valid date (use YYYY-MM-DD or ISO timestamp like 2026-12-02T10:15:00Z).`);
+        }
+      }
+
+      if (hasMethodCol) {
+        const mRaw = pickCol(r, RAZORPAY_SCHEMA.method);
+        if (mRaw !== null && !RAZORPAY_ALLOWED_METHODS.has(mRaw.trim().toLowerCase())) {
+          issues.push(`Row ${rowNum} ("method"): "${mRaw}" is unrecognized (expected upi, card, netbanking, wallet, or emandate).`);
+        }
+      }
+    });
+
+    if (issues.length > 0) {
+      return {
+        valid: false,
+        reason: `${issues.length} column or value problem(s) detected. Fix the CSV and re-upload.`,
+        issues,
+      };
+    }
+    return { valid: true, issues: [] };
   }
 
   function analyzeRazorpayRows(rows, inPaise = false) {
@@ -2677,6 +2803,11 @@
 
     const hasDateChart = summary && Array.isArray(summary.date_series) && summary.date_series.length > 0;
     const hasMethodChart = summary && summary.methods && Object.keys(summary.methods).length > 0;
+    const periodText = hasDateChart
+      ? (summary.date_series.length === 1
+        ? summary.date_series[0].date
+        : `${summary.date_series[0].date} to ${summary.date_series[summary.date_series.length - 1].date}`)
+      : null;
 
     let tableHtml = "";
     if (summary && summary.recent_rows && summary.recent_rows.length > 0) {
@@ -2741,7 +2872,12 @@
 
       <div class="upload-zone" id="rp-upload-zone">
         <h3>${stored ? `Loaded: ${escHtml(stored.fileName)} (${fmtInt(stored.rowCount)} rows)` : "Upload Razorpay Payments CSV"}</h3>
-        <p>Drag &amp; drop your Razorpay Transactions/Payments <code>.csv</code> export here, or select a file. Supports columns like <code>amount</code>, <code>status</code>, <code>method</code>, <code>created_at</code>, <code>fee</code>, <code>tax</code>.</p>
+        ${
+          stored
+            ? `<p class="upload-meta"><strong>Source:</strong> Razorpay Payments CSV (Manual Upload)${periodText ? ` &bull; <strong>Reporting period:</strong> ${escHtml(periodText)}` : ""}</p>`
+            : ""
+        }
+        <p>Drag &amp; drop your Razorpay Transactions/Payments <code>.csv</code> export here, or select a file. Required columns: <code>amount</code>, <code>status</code> (optional: <code>id</code>, <code>method</code>, <code>created_at</code>, <code>fee</code>, <code>tax</code>).</p>
         <div class="upload-actions">
           <label class="btn btn-primary" for="rp-csv-input">Choose CSV File</label>
           <input type="file" id="rp-csv-input" accept=".csv,text/csv" hidden />
@@ -2778,12 +2914,25 @@
       document.getElementById("rp-upload-zone"),
       document.getElementById("rp-csv-input"),
       ({ headers, rows }, fileName) => {
+        const validation = validateRazorpayCsv({ headers, rows });
+        if (!validation.valid) {
+          csvUploadWarning.razorpay = {
+            fileName,
+            reason: validation.reason,
+            issues: validation.issues,
+            foundHeaders: headers,
+            expected: ["amount", "status", "method (opt)", "created_at (opt)", "fee (opt)", "tax (opt)", "id (opt)"],
+          };
+          renderActiveTab();
+          return;
+        }
         const summaryRupees = analyzeRazorpayRows(rows, false);
         const summaryPaise = analyzeRazorpayRows(rows, true);
         if (!summaryRupees) {
           csvUploadWarning.razorpay = {
             fileName,
-            reason: "No expected Razorpay payment columns matched.",
+            reason: "No valid Razorpay payment rows could be summarized.",
+            issues: ["Ensure at least one row contains valid amount and status values."],
             foundHeaders: headers,
             expected: ["amount", "status", "method", "created_at", "fee", "tax"],
           };

@@ -1,0 +1,5 @@
+id,amount,status,method,created_at,fee,tax
+pay_sim_001,2500,captured,upi,2026-12-02T10:15:00Z,50,9
+pay_sim_002,5000,captured,card,2026-12-05T14:30:00Z,100,18
+pay_sim_003,1500,failed,netbanking,2026-12-08T09:05:00Z,0,0
+pay_sim_004,10000,settled,upi,2026-12-12T16:45:00Z,200,36

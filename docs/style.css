@@ -680,6 +680,18 @@ html[data-theme="dark"] .btn-primary {
   margin-bottom: 18px;
 }
 
+.schema-issue-list {
+  margin: 6px 0 6px 18px;
+  padding: 0;
+  line-height: 1.45;
+}
+
+.upload-meta {
+  font-size: 13px;
+  color: var(--forest);
+  margin: 4px 0 8px;
+}
+
 /* Main Content */
 .main-content {
   max-width: 1240px;

@@ -1,0 +1,3 @@
+id,status,method,created_at
+pay_sim_001,captured,upi,2026-12-02T10:15:00Z
+pay_sim_002,settled,card,2026-12-05T14:30:00Z
