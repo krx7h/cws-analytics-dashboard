@@ -58,20 +58,29 @@
         "avg_interactions": 62.2,
         "engagement_rate": 0.11
       }
+    },
+    {
+      "date": "2026-12-19",
+      "collected_at": "2026-12-19T05:37:59.493236Z",
+      "linkedin": {
+        "followers": 55196,
+        "avg_interactions": 51.6,
+        "engagement_rate": 0.09
+      }
     }
   ],
   "monthly_archives": {
     "2026-12": {
       "month": "2026-12",
       "label": "December 2026",
-      "updated_at": "2026-12-18T05:47:12.313206Z",
+      "updated_at": "2026-12-19T05:37:59.493236Z",
       "overall": {
         "active_platforms": [
           "youtube",
           "instagram",
           "linkedin"
         ],
-        "combined_followers": 97008,
+        "combined_followers": 97018,
         "platform_audience_distribution": [
           {
             "platform": "youtube",
@@ -88,16 +97,16 @@
           {
             "platform": "linkedin",
             "label": "LinkedIn",
-            "followers": 55186,
+            "followers": 55196,
             "share_pct": 56.9
           }
         ],
         "total_published_posts": 170,
-        "total_likes": 2579,
-        "total_comments": 72,
-        "total_interactions": 2651,
+        "total_likes": 2660,
+        "total_comments": 76,
+        "total_interactions": 2736,
         "avg_engagement_rate": 0.21,
-        "avg_interactions_per_post": 90.15,
+        "avg_interactions_per_post": 89.01,
         "platform_engagement_comparison": [
           {
             "platform": "youtube",
@@ -115,10 +124,10 @@
           {
             "platform": "linkedin",
             "label": "LinkedIn",
-            "followers": 55186,
-            "engagement_rate": 0.11,
-            "avg_interactions": 58.42,
-            "total_interactions": 701
+            "followers": 55196,
+            "engagement_rate": 0.1,
+            "avg_interactions": 56.14,
+            "total_interactions": 786
           }
         ]
       },
@@ -450,9 +459,9 @@
           "handle": "cwsindia",
           "month": "2026-12",
           "month_label": "December 2026",
-          "follower_growth": 23,
-          "follower_growth_rate": 0.04,
-          "engagement_growth_rate": 3.15,
+          "follower_growth": 10,
+          "follower_growth_rate": 0.02,
+          "engagement_growth_rate": -17.04,
           "history_series": [
             {
               "date": "2026-12-15",
@@ -477,11 +486,40 @@
               "followers": 55186,
               "avg_interactions": 62.2,
               "engagement_rate": 0.11
+            },
+            {
+              "date": "2026-12-19",
+              "followers": 55196,
+              "avg_interactions": 51.6,
+              "engagement_rate": 0.09
             }
           ],
-          "followers": 55186,
-          "recent_posts_count": 12,
+          "followers": 55196,
+          "recent_posts_count": 14,
           "recent_posts": [
+            {
+              "id": "7539648211733479424",
+              "title": "Conservation is most powerful when it puts communities at its heart. CWS’ conservation pro…",
+              "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539648211733479424/",
+              "published_at": "2026-12-18T11:10:13.567000Z",
+              "content_type": "text",
+              "likes": 6,
+              "comments": 0,
+              "interactions": 6,
+              "topic": "General Conservation"
+            },
+            {
+              "id": "7539567346508800000",
+              "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
+              "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539567346508800000/",
+              "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQGWKsO9ZZv7DQ/image-shrink_1280/B4DaJ.MFmtJ8AY-/0/1797413428313?e=2147483647&v=beta&t=jIgbmd-waVqZRs_kHP_dGzCFJJpPUgQtDtvIgg_klbE",
+              "published_at": "2026-12-18T05:48:53.795000Z",
+              "content_type": "image",
+              "likes": 64,
+              "comments": 4,
+              "interactions": 68,
+              "topic": "Community & Careers"
+            },
             {
               "id": "7539187291722825728",
               "title": "The Centre for Wildlife Studies is looking for a creative Media & Outreach Fellow to suppo…",
@@ -500,9 +538,9 @@
               "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQGWKsO9ZZv7DQ/image-shrink_1280/B4DaJ.MFmtJ8AY-/0/1797413428313?e=2147483647&v=beta&t=jIgbmd-waVqZRs_kHP_dGzCFJJpPUgQtDtvIgg_klbE",
               "published_at": "2026-12-16T09:30:44.963000Z",
               "content_type": "image",
-              "likes": 56,
+              "likes": 64,
               "comments": 4,
-              "interactions": 60,
+              "interactions": 68,
               "topic": "Community & Careers"
             },
             {
@@ -523,9 +561,9 @@
               "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFzOoDIEjBzww/image-shrink_1280/B4EaJouwN3GkAc-/0/1797053416583?e=2147483647&v=beta&t=6spOTe0e3Vt2HZLJtD-eU78l7CNvYOX9x_Mny2izKOg",
               "published_at": "2026-12-12T05:30:35.429000Z",
               "content_type": "image",
-              "likes": 18,
+              "likes": 19,
               "comments": 1,
-              "interactions": 19,
+              "interactions": 20,
               "topic": "Research & Policy"
             },
             {
@@ -558,9 +596,9 @@
               "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFD-k48T1EkHA/image-shrink_1280/B4EaJfxW6hIAAg-/0/1796903104614?e=2147483647&v=beta&t=zWvmtURXLcQs9bDEiRF4vNb7TQ3V0MMTegxH1V0t6EQ",
               "published_at": "2026-12-10T11:45:21.399000Z",
               "content_type": "image",
-              "likes": 71,
+              "likes": 73,
               "comments": 0,
-              "interactions": 71,
+              "interactions": 73,
               "topic": "Research & Policy"
             },
             {
@@ -623,14 +661,14 @@
               "topic": "Research & Policy"
             }
           ],
-          "total_likes": 671,
-          "avg_likes": 55.92,
-          "total_comments": 30,
-          "avg_comments": 2.5,
-          "total_interactions": 701,
-          "avg_interactions": 58.42,
-          "engagement_rate": 0.11,
-          "posting_frequency": 9.54,
+          "total_likes": 752,
+          "avg_likes": 53.71,
+          "total_comments": 34,
+          "avg_comments": 2.43,
+          "total_interactions": 786,
+          "avg_interactions": 56.14,
+          "engagement_rate": 0.1,
+          "posting_frequency": 9.73,
           "best_post": {
             "id": "7537031228424822784",
             "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
@@ -644,32 +682,32 @@
             "topic": "Community & Careers"
           },
           "lowest_post": {
-            "id": "7537120593192587264",
-            "title": "This International Mountain Day, the theme ‘Mountain Pastoralists: Sustaining Rangelands, …",
-            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537120593192587264/",
-            "published_at": "2026-12-11T11:46:22.346000Z",
+            "id": "7539648211733479424",
+            "title": "Conservation is most powerful when it puts communities at its heart. CWS’ conservation pro…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539648211733479424/",
+            "published_at": "2026-12-18T11:10:13.567000Z",
             "content_type": "text",
             "likes": 6,
             "comments": 0,
             "interactions": 6,
-            "topic": "Species & Habitats"
+            "topic": "General Conservation"
           },
           "content_type_distribution": {
-            "text": 4,
-            "image": 8
+            "text": 5,
+            "image": 9
           },
           "topic_distribution": [
             {
               "topic": "Community & Careers",
-              "posts_count": 3,
-              "total_interactions": 408,
-              "avg_interactions": 136.0
+              "posts_count": 4,
+              "total_interactions": 484,
+              "avg_interactions": 121.0
             },
             {
               "topic": "Research & Policy",
               "posts_count": 6,
-              "total_interactions": 257,
-              "avg_interactions": 42.8
+              "total_interactions": 260,
+              "avg_interactions": 43.3
             },
             {
               "topic": "Wild Shaale & Education",
@@ -682,6 +720,12 @@
               "posts_count": 1,
               "total_interactions": 13,
               "avg_interactions": 13.0
+            },
+            {
+              "topic": "General Conservation",
+              "posts_count": 1,
+              "total_interactions": 6,
+              "avg_interactions": 6.0
             },
             {
               "topic": "Species & Habitats",
