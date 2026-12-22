@@ -1,12 +1,12 @@
 {
   "organization": "Centre for Wildlife Studies (CWS)",
   "location": "Bengaluru, India",
-  "last_refreshed": "2026-12-21T06:05:10.797775Z",
-  "collection_date_ist": "2026-12-21",
+  "last_refreshed": "2026-12-22T06:57:12.408494Z",
+  "collection_date_ist": "2026-12-22",
   "current_month": "2026-12",
   "current_month_label": "December 2026",
   "collection_status": {
-    "youtube": "ok",
+    "youtube": "cached_previous",
     "instagram": "cached_previous",
     "linkedin": "ok",
     "google_reviews": "unavailable",
@@ -18,7 +18,7 @@
     {
       "severity": "warning",
       "code": "ssl_expiry",
-      "message": "SSL certificate expires in 31 days — schedule renewal."
+      "message": "SSL certificate expires in 30 days — schedule renewal."
     },
     {
       "severity": "warning",
@@ -42,7 +42,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97030,
+    "combined_followers": 97048,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -54,22 +54,22 @@
         "platform": "instagram",
         "label": "Instagram",
         "followers": 39252,
-        "share_pct": 40.5
+        "share_pct": 40.4
       },
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55208,
+        "followers": 55226,
         "share_pct": 56.9
       }
     ],
     "total_published_posts": 170,
-    "total_likes": 1759,
+    "total_likes": 1762,
     "total_comments": 54,
     "total_views": 3591,
-    "total_interactions": 1813,
+    "total_interactions": 1816,
     "avg_engagement_rate": 0.25,
-    "avg_interactions_per_post": 60.43,
+    "avg_interactions_per_post": 60.53,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -90,10 +90,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55208,
+        "followers": 55226,
         "engagement_rate": 0.1,
-        "avg_interactions": 53.5,
-        "total_interactions": 535
+        "avg_interactions": 53.8,
+        "total_interactions": 538
       }
     ]
   },
@@ -103,7 +103,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97030,
+    "combined_followers": 97048,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -115,21 +115,21 @@
         "platform": "instagram",
         "label": "Instagram",
         "followers": 39252,
-        "share_pct": 40.5
+        "share_pct": 40.4
       },
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55208,
+        "followers": 55226,
         "share_pct": 56.9
       }
     ],
     "total_published_posts": 170,
-    "total_likes": 2679,
-    "total_comments": 76,
-    "total_interactions": 2755,
+    "total_likes": 2708,
+    "total_comments": 77,
+    "total_interactions": 2785,
     "avg_engagement_rate": 0.21,
-    "avg_interactions_per_post": 89.69,
+    "avg_interactions_per_post": 88.78,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -147,10 +147,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55208,
+        "followers": 55226,
         "engagement_rate": 0.1,
-        "avg_interactions": 57.5,
-        "total_interactions": 805
+        "avg_interactions": 55.67,
+        "total_interactions": 835
       }
     ]
   },
@@ -355,7 +355,7 @@
         }
       ],
       "collected_at": "2026-12-21T06:05:10.797775Z",
-      "stale": false,
+      "stale": true,
       "follower_growth": 0,
       "follower_growth_rate": 0.0,
       "view_growth_rate": 0.06,
@@ -938,18 +938,30 @@
       "label": "LinkedIn",
       "profile_url": "https://www.linkedin.com/company/cwsindia/",
       "handle": "cwsindia",
-      "followers": 55208,
+      "followers": 55226,
       "recent_posts_count": 10,
       "recent_posts": [
+        {
+          "id": "7540734051456917504",
+          "title": "The Centre for Wildlife Studies is opening up its media list to journalists and reporters …",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540734051456917504/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQGc7NTDDk6MAw/image-shrink_1280/B4EZ_W1pTgJEAc-/0/1786015815131?e=2147483647&v=beta&t=rsg2KIRXPd3g_mi5Ui_yOUTzwOs-x1jKpDkS_UA8M0s",
+          "published_at": "2026-12-21T11:04:57.931000Z",
+          "content_type": "image",
+          "likes": 26,
+          "comments": 1,
+          "interactions": 27,
+          "topic": "Research & Policy"
+        },
         {
           "id": "7539648211733479424",
           "title": "Conservation is most powerful when it puts communities at its heart. CWS’ conservation pro…",
           "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539648211733479424/",
           "published_at": "2026-12-18T11:10:13.567000Z",
           "content_type": "text",
-          "likes": 9,
+          "likes": 11,
           "comments": 0,
-          "interactions": 9,
+          "interactions": 11,
           "topic": "General Conservation"
         },
         {
@@ -1040,32 +1052,20 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFD-k48T1EkHA/image-shrink_1280/B4EaJfxW6hIAAg-/0/1796903104614?e=2147483647&v=beta&t=zWvmtURXLcQs9bDEiRF4vNb7TQ3V0MMTegxH1V0t6EQ",
           "published_at": "2026-12-10T11:45:21.399000Z",
           "content_type": "image",
-          "likes": 79,
+          "likes": 80,
           "comments": 0,
-          "interactions": 79,
-          "topic": "Research & Policy"
-        },
-        {
-          "id": "7536680305349500928",
-          "title": "The Centre for Wildlife Studies is opening up its media list to journalists and reporters …",
-          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536680305349500928/",
-          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQGc7NTDDk6MAw/image-shrink_1280/B4EZ_W1pTgJEAc-/0/1786015815131?e=2147483647&v=beta&t=rsg2KIRXPd3g_mi5Ui_yOUTzwOs-x1jKpDkS_UA8M0s",
-          "published_at": "2026-12-10T06:36:49.544000Z",
-          "content_type": "image",
-          "likes": 26,
-          "comments": 1,
-          "interactions": 27,
+          "interactions": 80,
           "topic": "Research & Policy"
         }
       ],
-      "total_likes": 513,
-      "avg_likes": 51.3,
+      "total_likes": 516,
+      "avg_likes": 51.6,
       "total_comments": 22,
       "avg_comments": 2.2,
-      "total_interactions": 535,
-      "avg_interactions": 53.5,
+      "total_interactions": 538,
+      "avg_interactions": 53.8,
       "engagement_rate": 0.1,
-      "posting_frequency": 8.55,
+      "posting_frequency": 6.38,
       "best_post": {
         "id": "7537031228424822784",
         "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
@@ -1090,8 +1090,8 @@
         "topic": "Species & Habitats"
       },
       "content_type_distribution": {
-        "text": 4,
-        "image": 6
+        "image": 6,
+        "text": 4
       },
       "topic_distribution": [
         {
@@ -1103,8 +1103,8 @@
         {
           "topic": "Research & Policy",
           "posts_count": 4,
-          "total_interactions": 187,
-          "avg_interactions": 46.8
+          "total_interactions": 188,
+          "avg_interactions": 47.0
         },
         {
           "topic": "Wildlife Trade & Crime",
@@ -1115,8 +1115,8 @@
         {
           "topic": "General Conservation",
           "posts_count": 1,
-          "total_interactions": 9,
-          "avg_interactions": 9.0
+          "total_interactions": 11,
+          "avg_interactions": 11.0
         },
         {
           "topic": "Species & Habitats",
@@ -1125,11 +1125,11 @@
           "avg_interactions": 6.0
         }
       ],
-      "collected_at": "2026-12-21T06:05:10.797775Z",
+      "collected_at": "2026-12-22T06:57:12.408494Z",
       "stale": false,
-      "follower_growth": 12,
-      "follower_growth_rate": 0.02,
-      "engagement_growth_rate": 1.13,
+      "follower_growth": 18,
+      "follower_growth_rate": 0.03,
+      "engagement_growth_rate": 0.56,
       "history_series": [
         {
           "date": "2026-12-15",
@@ -1172,6 +1172,12 @@
           "followers": 55208,
           "avg_interactions": 53.5,
           "engagement_rate": 0.1
+        },
+        {
+          "date": "2026-12-22",
+          "followers": 55226,
+          "avg_interactions": 53.8,
+          "engagement_rate": 0.1
         }
       ],
       "monthly": {
@@ -1181,9 +1187,9 @@
         "handle": "cwsindia",
         "month": "2026-12",
         "month_label": "December 2026",
-        "follower_growth": 12,
-        "follower_growth_rate": 0.02,
-        "engagement_growth_rate": 1.13,
+        "follower_growth": 18,
+        "follower_growth_rate": 0.03,
+        "engagement_growth_rate": 0.56,
         "history_series": [
           {
             "date": "2026-12-15",
@@ -1226,20 +1232,38 @@
             "followers": 55208,
             "avg_interactions": 53.5,
             "engagement_rate": 0.1
+          },
+          {
+            "date": "2026-12-22",
+            "followers": 55226,
+            "avg_interactions": 53.8,
+            "engagement_rate": 0.1
           }
         ],
-        "followers": 55208,
-        "recent_posts_count": 14,
+        "followers": 55226,
+        "recent_posts_count": 15,
         "recent_posts": [
+          {
+            "id": "7540734051456917504",
+            "title": "The Centre for Wildlife Studies is opening up its media list to journalists and reporters …",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540734051456917504/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQGc7NTDDk6MAw/image-shrink_1280/B4EZ_W1pTgJEAc-/0/1786015815131?e=2147483647&v=beta&t=rsg2KIRXPd3g_mi5Ui_yOUTzwOs-x1jKpDkS_UA8M0s",
+            "published_at": "2026-12-21T11:04:57.931000Z",
+            "content_type": "image",
+            "likes": 26,
+            "comments": 1,
+            "interactions": 27,
+            "topic": "Research & Policy"
+          },
           {
             "id": "7539648211733479424",
             "title": "Conservation is most powerful when it puts communities at its heart. CWS’ conservation pro…",
             "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539648211733479424/",
             "published_at": "2026-12-18T11:10:13.567000Z",
             "content_type": "text",
-            "likes": 9,
+            "likes": 11,
             "comments": 0,
-            "interactions": 9,
+            "interactions": 11,
             "topic": "General Conservation"
           },
           {
@@ -1330,9 +1354,9 @@
             "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQFD-k48T1EkHA/image-shrink_1280/B4EaJfxW6hIAAg-/0/1796903104614?e=2147483647&v=beta&t=zWvmtURXLcQs9bDEiRF4vNb7TQ3V0MMTegxH1V0t6EQ",
             "published_at": "2026-12-10T11:45:21.399000Z",
             "content_type": "image",
-            "likes": 79,
+            "likes": 80,
             "comments": 0,
-            "interactions": 79,
+            "interactions": 80,
             "topic": "Research & Policy"
           },
           {
@@ -1395,14 +1419,14 @@
             "topic": "Research & Policy"
           }
         ],
-        "total_likes": 771,
-        "avg_likes": 55.07,
-        "total_comments": 34,
-        "avg_comments": 2.43,
-        "total_interactions": 805,
-        "avg_interactions": 57.5,
+        "total_likes": 800,
+        "avg_likes": 53.33,
+        "total_comments": 35,
+        "avg_comments": 2.33,
+        "total_interactions": 835,
+        "avg_interactions": 55.67,
         "engagement_rate": 0.1,
-        "posting_frequency": 9.73,
+        "posting_frequency": 8.03,
         "best_post": {
           "id": "7537031228424822784",
           "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
@@ -1427,8 +1451,8 @@
           "topic": "Species & Habitats"
         },
         "content_type_distribution": {
-          "text": 5,
-          "image": 9
+          "image": 10,
+          "text": 5
         },
         "topic_distribution": [
           {
@@ -1439,9 +1463,9 @@
           },
           {
             "topic": "Research & Policy",
-            "posts_count": 6,
-            "total_interactions": 266,
-            "avg_interactions": 44.3
+            "posts_count": 7,
+            "total_interactions": 294,
+            "avg_interactions": 42.0
           },
           {
             "topic": "Wild Shaale & Education",
@@ -1458,8 +1482,8 @@
           {
             "topic": "General Conservation",
             "posts_count": 1,
-            "total_interactions": 9,
-            "avg_interactions": 9.0
+            "total_interactions": 11,
+            "avg_interactions": 11.0
           },
           {
             "topic": "Species & Habitats",
@@ -1472,7 +1496,7 @@
     },
     "media_mentions": {
       "query": "\"Centre for Wildlife Studies\"",
-      "total_mentions_found": 87,
+      "total_mentions_found": 86,
       "current_month_mentions": 1,
       "unique_publishers_count": 17,
       "top_publishers": [
@@ -1639,7 +1663,7 @@
           "published_at": "2026-04-30T07:00:00Z"
         }
       ],
-      "collected_at": "2026-12-21T06:05:10.797775Z",
+      "collected_at": "2026-12-22T06:57:12.408494Z",
       "stale": false
     },
     "seo": {
@@ -1648,7 +1672,7 @@
       "redirect_count": 0,
       "https_available": true,
       "ssl_valid": true,
-      "ssl_expiry_days": 31,
+      "ssl_expiry_days": 30,
       "page_title": "Centre for Wildlife Studies – CWS India - Centre for Wildlife Studies",
       "page_title_length": 69,
       "meta_description": "Be a part of our donor community! Donate About Centre for Wildlife Studies The Centre for Wildlife Studies (CWS) is an internationally recognized centre-of-excellence in the areas of wildlife research, conservation, policy, and education. Our mission is to safeguard and conserve India’s rich and diverse wildlife heritage through cutting-edge research, effective conservation strategies, and community",
@@ -1695,7 +1719,7 @@
       "duplicate_meta_descriptions": 0,
       "missing_meta_descriptions": 0,
       "clean_url_percentage": 100.0,
-      "collected_at": "2026-12-21T06:05:10.797775Z",
+      "collected_at": "2026-12-22T06:57:12.408494Z",
       "stale": false
     }
   }
