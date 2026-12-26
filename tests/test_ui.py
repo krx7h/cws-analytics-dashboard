@@ -211,3 +211,71 @@ def test_printable_report_parity(page):
     assert not local_failures
     assert not pg_errors
     assert not console_errors
+
+
+def test_no_donor_or_subscriber_pii_in_charts_dom_or_storage(page, tmp_path):
+    pg, pg_errors, console_errors, local_failures = page
+
+    # Upload Razorpay CSV with sensitive donor PII fields (stripped in-memory; never stored/charted)
+    rp_csv = tmp_path / "synthetic_razorpay_pii.csv"
+    rp_csv.write_text(
+        "id,created_at,amount,status,method,fee,tax,email,name,phone,notes\n"
+        "pay_Priv01,2026-12-02T10:00:00Z,2500,captured,upi,50,9,jane.donor@example.org,Jane SecretDonor,+919876543210,Home address note\n"
+        "pay_Priv02,2026-12-05T12:00:00Z,5000,captured,card,100,18,john.donor@example.org,John SecretDonor,+919123456789,Private phone note\n",
+        encoding="utf-8",
+    )
+    pg.locator("#tab-bar [role='tab']", has_text="Razorpay").click()
+    pg.locator("#rp-csv-input").set_input_files(str(rp_csv))
+    pg.wait_for_selector(".kpi-card .manual-badge", timeout=5000)
+
+    # Upload Flodesk Subscribers CSV with subscriber PII fields
+    fd_csv = tmp_path / "synthetic_flodesk_pii.csv"
+    fd_csv.write_text(
+        "email,name,status,segments,created_at\n"
+        "alice.sub@example.org,Alice SecretSub,active,Donors,2026-12-01\n"
+        "bob.sub@example.org,Bob SecretSub,unsubscribed,Dispatch,2026-12-04\n",
+        encoding="utf-8",
+    )
+    pg.locator("#tab-bar [role='tab']", has_text="Flodesk").click()
+    pg.locator("#fd-sub-input").set_input_files(str(fd_csv))
+    pg.wait_for_selector(".kpi-card .manual-badge", timeout=5000)
+
+    sensitive_tokens = [
+        "jane.donor@example.org",
+        "john.donor@example.org",
+        "Jane SecretDonor",
+        "John SecretDonor",
+        "+919876543210",
+        "+919123456789",
+        "Home address note",
+        "Private phone note",
+        "alice.sub@example.org",
+        "bob.sub@example.org",
+        "Alice SecretSub",
+        "Bob SecretSub",
+    ]
+
+    # Check Razorpay DOM, Flodesk DOM, Overall DOM, Printable Report DOM, and all localStorage
+    for tab_label in ("Razorpay", "Flodesk", "Overall"):
+        pg.locator("#tab-bar [role='tab']", has_text=tab_label).click()
+        body_text = pg.locator("body").inner_text()
+        for tok in sensitive_tokens:
+            assert tok not in body_text, f"PII leaked in {tab_label} DOM: {tok}"
+
+    pg.locator("#generate-report-btn").click()
+    report_text = pg.locator("#report-document").inner_text()
+    for tok in sensitive_tokens:
+        assert tok not in report_text, f"PII leaked in printable report: {tok}"
+    pg.locator("#close-report-btn").click()
+
+    storage_dump = pg.evaluate("JSON.stringify(localStorage)")
+    for tok in sensitive_tokens:
+        assert tok not in storage_dump, f"PII leaked in localStorage: {tok}"
+
+    # Confirm aggregate Unique Donors KPI is present without PII
+    pg.locator("#tab-bar [role='tab']", has_text="Razorpay").click()
+    assert "Unique Donors" in pg.locator("#tab-panels").inner_text()
+
+    assert not local_failures
+    assert not pg_errors
+    assert not console_errors
