@@ -126,3 +126,15 @@ The automated refresh uses optional/required service keys (`YOUTUBE_API_KEY`, `P
 2. **Export & Upload Manuals:** Upload **GA4**, **Search Console**, **Flodesk**, and **Razorpay** CSVs (`Manual`). Check for any orange banners (§4).
 3. **Generate Leadership Pack:** Click **Generate Report → Print / Save PDF** to save the monthly A4 communication report.
 4. **Review Health:** Open the **SEO** tab and share any red/amber alerts with the Web Developer using **Copy Fix Checklist**.
+
+---
+
+## 8. Handover Guide Trial & Revision Log
+
+- **Trial Participant (Non-Author):** Project User (`krx7h`, who did not write `HANDOVER.md`) on **26 December 2026 (21:42 IST)** against the running dashboard (`http://localhost:8000/`).
+- **Trial Outcome & Blockers:** Reviewer confirmed `"tested"` across ownership lookup, Route A (Manual CSV / Sample), Route B (Automated Refresh), column-change steps, failure reporting, and credential safety, with **no reported blockers**. *(External CWS NGO staff sign-off with institutional production exports remains pending live handover.)*
+- **Revisions Applied After Trial & Code Cross-Check:**
+  1. Added the **Quick-Find Index** below the Purpose line so first-time readers jump straight to Owners, Both Routes, Column Fixes, Failure Reporting, or Credential Rules.
+  2. Aligned button labels in Section 3 with `docs/app.js` (`Clear Sample Previews`, `Clear Sample Data`, `Clear Uploaded CSV`, `Load Sample Data`) so wording never misleads users.
+  3. Clarified repository-root Terminal context and expected `21 passed` verification output in Section 3 (Route B).
+  4. Added Section 8 (this log) documenting trial evidence and revisions inside both `HANDOVER.md` and the consolidated PDF report.
