@@ -4388,8 +4388,18 @@
     return dataUrl;
   }
 
-  function reportKpi(label, val) {
-    return `<div class="report-kpi"><div class="report-kpi-label">${escHtml(label)}</div><div class="report-kpi-val">${escHtml(val)}</div></div>`;
+  function reportKpi(label, val, opts = {}) {
+    const hasMeta = Boolean(opts.sourceLabel || opts.isManual || opts.isSample || opts.updatedAt);
+    const metaHtml = hasMeta
+      ? `<div class="kpi-provenance" style="margin-top:4px;">${sourceBadge(opts)}${updatedLine(opts.updatedAt || "", Boolean(opts.isManual), Boolean(opts.isSample))}</div>`
+      : "";
+    return `<div class="report-kpi"><div class="report-kpi-label">${escHtml(label)}</div><div class="report-kpi-val">${escHtml(val)}</div>${metaHtml}</div>`;
+  }
+
+  function reportSectionMeta(opts = {}) {
+    const timeLabel = opts.isSample ? "Sample loaded" : opts.isManual ? "Last uploaded" : "Last refreshed";
+    const timeText = opts.updatedAt ? `<span>${timeLabel}: <strong>${escHtml(fmtDate(opts.updatedAt))}</strong></span>` : "";
+    return `<div class="report-section-meta">${sourceBadge(opts)}${timeText}</div>`;
   }
 
   function openReportView() {
@@ -4403,9 +4413,20 @@
     if (sources.google_reviews) scopeParts.push("Google Reviews");
     if (sources.seo) scopeParts.push("website SEO health");
     if (sources.performance) scopeParts.push("web performance");
+    const ga4Store = loadStoredCsv(LS_GA4);
+    const gscStore = loadStoredCsv(LS_GSC);
+    const rpStored = loadStoredCsv(LS_RAZORPAY);
+    const fdCamp = loadStoredCsv(LS_FD_CAMPAIGNS);
+    const fdSub = loadStoredCsv(LS_FD_SUBSCRIBERS);
+    const anySampleInReport =
+      isStoreSample(ga4Store) ||
+      isStoreSample(gscStore) ||
+      Boolean(rpStored && rpStored.isSample) ||
+      Boolean(fdCamp && fdCamp.isSample) ||
+      Boolean(fdSub && fdSub.isSample);
     const scopeSummary = scopeParts.length
-      ? `Automated summary of public outreach across ${scopeParts.join(", ")}.`
-      : "Automated summary of publicly available analytics.";
+      ? `Communication analytics report across ${scopeParts.join(", ")}, plus any uploaded manual or sample CSV exports.`
+      : "Summary of publicly available and uploaded analytics.";
 
     let html = `
       <section class="report-cover page-break">
@@ -4419,8 +4440,8 @@
         </p>
         <div class="report-meta">
           <div><strong>Report generated:</strong> ${escHtml(nowStr)}</div>
-          <div><strong>Data last refreshed:</strong> ${escHtml(fmtDate(dashboardData.last_refreshed))}</div>
-          <div><strong>Data scope:</strong> Publicly available metrics only (no private logins)</div>
+          <div><strong>Automated data last refreshed:</strong> ${escHtml(fmtDate(dashboardData.last_refreshed))}</div>
+          <div><strong>Data scope:</strong> Automated public APIs/crawls + in-browser CSV uploads${anySampleInReport ? " (includes clearly labelled Sample previews)" : ""}</div>
         </div>
       </section>
     `;
@@ -4428,15 +4449,20 @@
     // Overall section
     if (overall) {
       const ovMonthly = dashboardData.overall_monthly;
+      const ovMeta = { sourceLabel: "Social Platforms", updatedAt: dashboardData.last_refreshed };
+      const grMeta = {
+        sourceLabel: "Google Places",
+        updatedAt: (sources.google_reviews && sources.google_reviews.collected_at) || dashboardData.last_refreshed,
+      };
       const kpis = [];
-      if (hasVal(overall.combined_followers)) kpis.push(reportKpi("Combined Followers (not unique audience)", fmtInt(overall.combined_followers)));
-      if (hasVal(overall.total_published_posts)) kpis.push(reportKpi("Total Published Posts", fmtInt(overall.total_published_posts)));
-      if (hasVal(overall.total_interactions)) kpis.push(reportKpi("Recent Interactions (Last 10/plat)", fmtInt(overall.total_interactions)));
-      if (ovMonthly && hasVal(ovMonthly.total_interactions)) kpis.push(reportKpi(`Monthly Interactions (${dashboardData.current_month_label || "Current Month"})`, fmtInt(ovMonthly.total_interactions)));
-      if (hasVal(overall.total_views)) kpis.push(reportKpi("Recent Video Views", fmtInt(overall.total_views)));
-      if (hasVal(overall.avg_engagement_rate)) kpis.push(reportKpi("Avg Engagement Rate", `${fmtNum(overall.avg_engagement_rate, 2)}%`));
+      if (hasVal(overall.combined_followers)) kpis.push(reportKpi("Combined Followers (not unique audience)", fmtInt(overall.combined_followers), ovMeta));
+      if (hasVal(overall.total_published_posts)) kpis.push(reportKpi("Total Published Posts", fmtInt(overall.total_published_posts), ovMeta));
+      if (hasVal(overall.total_interactions)) kpis.push(reportKpi("Recent Interactions (Last 10/plat)", fmtInt(overall.total_interactions), ovMeta));
+      if (ovMonthly && hasVal(ovMonthly.total_interactions)) kpis.push(reportKpi(`Monthly Interactions (${dashboardData.current_month_label || "Current Month"})`, fmtInt(ovMonthly.total_interactions), ovMeta));
+      if (hasVal(overall.total_views)) kpis.push(reportKpi("Recent Video Views", fmtInt(overall.total_views), ovMeta));
+      if (hasVal(overall.avg_engagement_rate)) kpis.push(reportKpi("Avg Engagement Rate", `${fmtNum(overall.avg_engagement_rate, 2)}%`, ovMeta));
       if (overall.google_reviews_summary && hasVal(overall.google_reviews_summary.rating)) {
-        kpis.push(reportKpi("Google Rating", `${fmtNum(overall.google_reviews_summary.rating, 1)} / 5 (${fmtInt(overall.google_reviews_summary.total_reviews || 0)} reviews)`));
+        kpis.push(reportKpi("Google Rating", `${fmtNum(overall.google_reviews_summary.rating, 1)} / 5 (${fmtInt(overall.google_reviews_summary.total_reviews || 0)} reviews)`, grMeta));
       }
 
       const overallCharts = buildOverallChartConfigs(overall, true)
@@ -4449,6 +4475,7 @@
       html += `
         <section class="report-section page-break">
           <h2>Executive Summary (Overall)</h2>
+          ${reportSectionMeta(ovMeta)}
           <div class="report-kpi-grid">${kpis.join("")}</div>
           ${overallCharts.length ? `<div class="report-charts-row">${overallCharts.join("")}</div>` : ""}
         </section>
@@ -4459,17 +4486,26 @@
     for (const key of ["youtube", "instagram", "linkedin"]) {
       const p = sources[key];
       if (!p) continue;
+      const pSource =
+        key === "youtube"
+          ? p.source_mode === "public_rss"
+            ? "YouTube RSS"
+            : "YouTube API"
+          : key === "instagram"
+          ? "Instagram Public"
+          : "LinkedIn Public";
+      const pMeta = { sourceLabel: pSource, updatedAt: p.collected_at || dashboardData.last_refreshed };
       const kpis = [];
-      if (hasVal(p.followers)) kpis.push(reportKpi(key === "youtube" ? "Subscribers" : "Followers", fmtInt(p.followers)));
-      if (hasVal(p.following)) kpis.push(reportKpi("Following", fmtInt(p.following)));
-      if (hasVal(p.total_posts)) kpis.push(reportKpi("Published Posts", fmtInt(p.total_posts)));
-      if (hasVal(p.engagement_rate)) kpis.push(reportKpi("Engagement Rate", `${fmtNum(p.engagement_rate, 2)}%`));
-      if (hasVal(p.posting_frequency)) kpis.push(reportKpi("Posting Frequency", `${fmtNum(p.posting_frequency, 1)} / wk`));
-      if (hasVal(p.total_interactions)) kpis.push(reportKpi("Recent Interactions (Last 10)", fmtInt(p.total_interactions)));
-      if (p.monthly && hasVal(p.monthly.recent_posts_count)) kpis.push(reportKpi(`Posts in ${p.monthly.month_label || "Month"}`, fmtInt(p.monthly.recent_posts_count)));
-      if (p.monthly && hasVal(p.monthly.total_interactions)) kpis.push(reportKpi(`Interactions (${p.monthly.month_label || "Month"})`, fmtInt(p.monthly.total_interactions)));
-      if (hasVal(p.total_views)) kpis.push(reportKpi("Recent Video Views", fmtInt(p.total_views)));
-      if (hasVal(p.follower_growth)) kpis.push(reportKpi("Follower Growth", `${p.follower_growth > 0 ? "+" : ""}${fmtInt(p.follower_growth)}`));
+      if (hasVal(p.followers)) kpis.push(reportKpi(key === "youtube" ? "Subscribers" : "Followers", fmtInt(p.followers), pMeta));
+      if (hasVal(p.following)) kpis.push(reportKpi("Following", fmtInt(p.following), pMeta));
+      if (hasVal(p.total_posts)) kpis.push(reportKpi("Published Posts", fmtInt(p.total_posts), pMeta));
+      if (hasVal(p.engagement_rate)) kpis.push(reportKpi("Engagement Rate", `${fmtNum(p.engagement_rate, 2)}%`, pMeta));
+      if (hasVal(p.posting_frequency)) kpis.push(reportKpi("Posting Frequency", `${fmtNum(p.posting_frequency, 1)} / wk`, pMeta));
+      if (hasVal(p.total_interactions)) kpis.push(reportKpi("Recent Interactions (Last 10)", fmtInt(p.total_interactions), pMeta));
+      if (p.monthly && hasVal(p.monthly.recent_posts_count)) kpis.push(reportKpi(`Posts in ${p.monthly.month_label || "Month"}`, fmtInt(p.monthly.recent_posts_count), pMeta));
+      if (p.monthly && hasVal(p.monthly.total_interactions)) kpis.push(reportKpi(`Interactions (${p.monthly.month_label || "Month"})`, fmtInt(p.monthly.total_interactions), pMeta));
+      if (hasVal(p.total_views)) kpis.push(reportKpi("Recent Video Views", fmtInt(p.total_views), pMeta));
+      if (hasVal(p.follower_growth)) kpis.push(reportKpi("Follower Growth", `${p.follower_growth > 0 ? "+" : ""}${fmtInt(p.follower_growth)}`, pMeta));
 
       const charts = buildPlatformChartsConfigs(key, p, true)
         .map((c) => {
@@ -4481,6 +4517,7 @@
       html += `
         <section class="report-section page-break">
           <h2>${escHtml(p.label || key)}</h2>
+          ${reportSectionMeta(pMeta)}
           <div class="report-kpi-grid">${kpis.join("")}</div>
           ${charts.length ? `<div class="report-charts-row">${charts.join("")}</div>` : ""}
           ${p.best_post ? `<p style="font-size:13px;"><strong>Best-performing post:</strong> ${escHtml(p.best_post.title)} (${hasVal(p.best_post.interactions) ? `${fmtInt(p.best_post.interactions)} interactions` : `${fmtInt(p.best_post.views)} views`})</p>` : ""}
@@ -4492,11 +4529,12 @@
     // Google Reviews Section
     if (sources.google_reviews) {
       const gr = sources.google_reviews;
+      const grMeta = { sourceLabel: "Google Places", updatedAt: gr.collected_at || dashboardData.last_refreshed };
       const gk = [];
-      if (hasVal(gr.rating)) gk.push(reportKpi("Overall Rating", `${fmtNum(gr.rating, 1)} / 5.0`));
-      if (hasVal(gr.total_reviews)) gk.push(reportKpi("Total Reviews", fmtInt(gr.total_reviews)));
-      if (hasVal(gr.review_count_growth)) gk.push(reportKpi("Review Count Growth", `${gr.review_count_growth > 0 ? "+" : ""}${fmtInt(gr.review_count_growth)}`));
-      if (hasVal(gr.rating_trend)) gk.push(reportKpi("Rating Trend", `${gr.rating_trend > 0 ? "+" : ""}${fmtNum(gr.rating_trend, 2)}`));
+      if (hasVal(gr.rating)) gk.push(reportKpi("Overall Rating", `${fmtNum(gr.rating, 1)} / 5.0`, grMeta));
+      if (hasVal(gr.total_reviews)) gk.push(reportKpi("Total Reviews", fmtInt(gr.total_reviews), grMeta));
+      if (hasVal(gr.review_count_growth)) gk.push(reportKpi("Review Count Growth", `${gr.review_count_growth > 0 ? "+" : ""}${fmtInt(gr.review_count_growth)}`, grMeta));
+      if (hasVal(gr.rating_trend)) gk.push(reportKpi("Rating Trend", `${gr.rating_trend > 0 ? "+" : ""}${fmtNum(gr.rating_trend, 2)}`, grMeta));
 
       let grChartImg = "";
       if (Array.isArray(gr.history_series) && gr.history_series.length >= 2) {
@@ -4523,6 +4561,7 @@
       html += `
         <section class="report-section page-break">
           <h2>Google Reviews</h2>
+          ${reportSectionMeta(grMeta)}
           <div class="report-kpi-grid">${gk.join("")}</div>
           ${grChartImg}
         </section>
@@ -4532,20 +4571,23 @@
     // Media Mentions Section
     if (sources.media_mentions) {
       const mm = sources.media_mentions;
+      const mmMeta = { sourceLabel: "Google News RSS", updatedAt: mm.collected_at || dashboardData.last_refreshed };
       const mk = [];
-      if (hasVal(mm.total_mentions_found)) mk.push(reportKpi("Total Mentions Found", fmtInt(mm.total_mentions_found)));
-      if (hasVal(mm.current_month_mentions)) mk.push(reportKpi("Mentions This Month", fmtInt(mm.current_month_mentions)));
-      if (hasVal(mm.unique_publishers_count)) mk.push(reportKpi("Unique Publications", fmtInt(mm.unique_publishers_count)));
-      html += `<section class="report-section page-break"><h2>Press &amp; Media Mentions</h2><div class="report-kpi-grid">${mk.join("")}</div></section>`;
+      if (hasVal(mm.total_mentions_found)) mk.push(reportKpi("Total Mentions Found", fmtInt(mm.total_mentions_found), mmMeta));
+      if (hasVal(mm.current_month_mentions)) mk.push(reportKpi("Mentions This Month", fmtInt(mm.current_month_mentions), mmMeta));
+      if (hasVal(mm.unique_publishers_count)) mk.push(reportKpi("Unique Publications", fmtInt(mm.unique_publishers_count), mmMeta));
+      html += `<section class="report-section page-break"><h2>Press &amp; Media Mentions</h2>${reportSectionMeta(mmMeta)}<div class="report-kpi-grid">${mk.join("")}</div></section>`;
     }
 
     // SEO Section
     if (sources.seo) {
+      const seoMeta = { sourceLabel: "Website SEO", updatedAt: sources.seo.collected_at || dashboardData.last_refreshed };
       const checks = buildSeoChecksList(sources.seo);
       html += `
         <section class="report-section page-break">
           <h2>Website SEO Audit (cwsindia.org)</h2>
-          ${hasVal(sources.seo.lighthouse_seo_score) ? `<p><strong>Lighthouse SEO Score:</strong> ${Math.round(sources.seo.lighthouse_seo_score)} / 100</p>` : ""}
+          ${reportSectionMeta(seoMeta)}
+          ${hasVal(sources.seo.lighthouse_seo_score) ? `<p><strong>Lighthouse SEO Score:</strong> ${Math.round(sources.seo.lighthouse_seo_score)} / 100 ${sourceBadge({ sourceLabel: "PageSpeed Insights", updatedAt: (sources.performance && sources.performance.collected_at) || seoMeta.updatedAt })}</p>` : ""}
           <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
             <thead><tr><th style="text-align:left;padding:6px;border-bottom:1px solid #dfd6c5;">Check</th><th style="text-align:left;padding:6px;border-bottom:1px solid #dfd6c5;">Result</th><th style="text-align:left;padding:6px;border-bottom:1px solid #dfd6c5;">Status</th></tr></thead>
             <tbody>
@@ -4567,84 +4609,95 @@
     // Performance Section
     if (sources.performance) {
       const perf = sources.performance;
+      const perfMeta = { sourceLabel: "PageSpeed Insights", updatedAt: perf.collected_at || dashboardData.last_refreshed };
       const pk = [];
-      if (hasVal(perf.mobile_performance_score)) pk.push(reportKpi("Mobile Performance", `${Math.round(perf.mobile_performance_score)} / 100`));
-      if (hasVal(perf.desktop_performance_score)) pk.push(reportKpi("Desktop Performance", `${Math.round(perf.desktop_performance_score)} / 100`));
-      if (hasVal(perf.lighthouse_accessibility_score)) pk.push(reportKpi("Accessibility", `${Math.round(perf.lighthouse_accessibility_score)} / 100`));
-      if (hasVal(perf.lighthouse_best_practices_score)) pk.push(reportKpi("Best Practices", `${Math.round(perf.lighthouse_best_practices_score)} / 100`));
-      if (hasVal(perf.fcp_ms)) pk.push(reportKpi("FCP", fmtMs(perf.fcp_ms)));
-      if (hasVal(perf.lcp_ms)) pk.push(reportKpi("LCP", fmtMs(perf.lcp_ms)));
-      if (hasVal(perf.cls)) pk.push(reportKpi("CLS", fmtNum(perf.cls, 3)));
-      if (hasVal(perf.inp_ms)) pk.push(reportKpi("INP", fmtMs(perf.inp_ms)));
-      if (hasVal(perf.tbt_ms)) pk.push(reportKpi("TBT", fmtMs(perf.tbt_ms)));
-      if (hasVal(perf.ttfb_ms)) pk.push(reportKpi("TTFB", fmtMs(perf.ttfb_ms)));
-      if (hasVal(perf.total_page_size_bytes)) pk.push(reportKpi("Total Page Size", fmtBytes(perf.total_page_size_bytes)));
-      if (hasVal(perf.total_http_requests)) pk.push(reportKpi("HTTP Requests", fmtInt(perf.total_http_requests)));
+      if (hasVal(perf.mobile_performance_score)) pk.push(reportKpi("Mobile Performance", `${Math.round(perf.mobile_performance_score)} / 100`, perfMeta));
+      if (hasVal(perf.desktop_performance_score)) pk.push(reportKpi("Desktop Performance", `${Math.round(perf.desktop_performance_score)} / 100`, perfMeta));
+      if (hasVal(perf.lighthouse_accessibility_score)) pk.push(reportKpi("Accessibility", `${Math.round(perf.lighthouse_accessibility_score)} / 100`, perfMeta));
+      if (hasVal(perf.lighthouse_best_practices_score)) pk.push(reportKpi("Best Practices", `${Math.round(perf.lighthouse_best_practices_score)} / 100`, perfMeta));
+      if (hasVal(perf.fcp_ms)) pk.push(reportKpi("FCP", fmtMs(perf.fcp_ms), perfMeta));
+      if (hasVal(perf.lcp_ms)) pk.push(reportKpi("LCP", fmtMs(perf.lcp_ms), perfMeta));
+      if (hasVal(perf.cls)) pk.push(reportKpi("CLS", fmtNum(perf.cls, 3), perfMeta));
+      if (hasVal(perf.inp_ms)) pk.push(reportKpi("INP", fmtMs(perf.inp_ms), perfMeta));
+      if (hasVal(perf.tbt_ms)) pk.push(reportKpi("TBT", fmtMs(perf.tbt_ms), perfMeta));
+      if (hasVal(perf.ttfb_ms)) pk.push(reportKpi("TTFB", fmtMs(perf.ttfb_ms), perfMeta));
+      if (hasVal(perf.total_page_size_bytes)) pk.push(reportKpi("Total Page Size", fmtBytes(perf.total_page_size_bytes), perfMeta));
+      if (hasVal(perf.total_http_requests)) pk.push(reportKpi("HTTP Requests", fmtInt(perf.total_http_requests), perfMeta));
 
       html += `
         <section class="report-section">
           <h2>Website Performance (cwsindia.org)</h2>
+          ${reportSectionMeta(perfMeta)}
           <div class="report-kpi-grid">${pk.join("")}</div>
         </section>
       `;
     }
 
-    // Optional Google Analytics (GA4) Manual CSV Section
-    const ga4Sum = analyzeGa4Store(loadStoredCsv(LS_GA4));
+    // Optional Google Analytics (GA4) Manual / Sample CSV Section
+    const ga4Sum = analyzeGa4Store(ga4Store);
     if (ga4Sum && ga4Sum.headline) {
+      const ga4Sample = isStoreSample(ga4Store);
+      const ga4Meta = { sourceLabel: "GA4 CSV", isManual: true, isSample: ga4Sample, updatedAt: latestUploadedAt(ga4Store) };
       const ak = [];
       const h = ga4Sum.headline;
-      if (hasVal(h.total_users)) ak.push(reportKpi("Website Users (Manual)", fmtInt(h.total_users)));
-      if (hasVal(h.total_sessions)) ak.push(reportKpi("Sessions (Manual)", fmtInt(h.total_sessions)));
-      if (hasVal(h.engagement_rate)) ak.push(reportKpi("Engagement Rate (Manual)", `${fmtNum(h.engagement_rate, 1)}%`));
-      if (hasVal(h.total_views)) ak.push(reportKpi("Pageviews (Manual)", fmtInt(h.total_views)));
-      html += `<section class="report-section page-break"><h2>Google Analytics — Manual Upload</h2><div class="report-kpi-grid">${ak.join("")}</div></section>`;
+      if (hasVal(h.total_users)) ak.push(reportKpi("Website Users", fmtInt(h.total_users), ga4Meta));
+      if (hasVal(h.total_sessions)) ak.push(reportKpi("Sessions", fmtInt(h.total_sessions), ga4Meta));
+      if (hasVal(h.engagement_rate)) ak.push(reportKpi("Engagement Rate", `${fmtNum(h.engagement_rate, 1)}%`, ga4Meta));
+      if (hasVal(h.total_views)) ak.push(reportKpi("Pageviews", fmtInt(h.total_views), ga4Meta));
+      html += `<section class="report-section page-break"><h2>Google Analytics (GA4) — ${ga4Sample ? "Sample Preview" : "Manual Upload"}</h2>${reportSectionMeta(ga4Meta)}${ga4Sample ? renderSampleBanner("Google Analytics (GA4)") : ""}<div class="report-kpi-grid">${ak.join("")}</div></section>`;
     }
 
-    // Optional Google Search Console CSV Section
-    const gscSum = analyzeGscStore(loadStoredCsv(LS_GSC));
+    // Optional Google Search Console Manual / Sample CSV Section
+    const gscSum = analyzeGscStore(gscStore);
     if (gscSum && gscSum.headline) {
+      const gscSample = isStoreSample(gscStore);
+      const gscMeta = { sourceLabel: "Search Console CSV", isManual: true, isSample: gscSample, updatedAt: latestUploadedAt(gscStore) };
       const gk = [];
       const h = gscSum.headline;
-      if (hasVal(h.total_clicks)) gk.push(reportKpi("Search Clicks (Manual)", fmtInt(h.total_clicks)));
-      if (hasVal(h.total_impressions)) gk.push(reportKpi("Impressions (Manual)", fmtInt(h.total_impressions)));
-      if (hasVal(h.avg_ctr)) gk.push(reportKpi("Avg CTR (Manual)", `${fmtNum(h.avg_ctr, 2)}%`));
-      if (hasVal(h.avg_position)) gk.push(reportKpi("Avg Position (Manual)", fmtNum(h.avg_position, 1)));
-      html += `<section class="report-section page-break"><h2>Google Search Console — Manual Upload</h2><div class="report-kpi-grid">${gk.join("")}</div></section>`;
+      if (hasVal(h.total_clicks)) gk.push(reportKpi("Search Clicks", fmtInt(h.total_clicks), gscMeta));
+      if (hasVal(h.total_impressions)) gk.push(reportKpi("Impressions", fmtInt(h.total_impressions), gscMeta));
+      if (hasVal(h.avg_ctr)) gk.push(reportKpi("Avg CTR", `${fmtNum(h.avg_ctr, 2)}%`, gscMeta));
+      if (hasVal(h.avg_position)) gk.push(reportKpi("Avg Position", fmtNum(h.avg_position, 1), gscMeta));
+      html += `<section class="report-section page-break"><h2>Google Search Console — ${gscSample ? "Sample Preview" : "Manual Upload"}</h2>${reportSectionMeta(gscMeta)}${gscSample ? renderSampleBanner("Search Console") : ""}<div class="report-kpi-grid">${gk.join("")}</div></section>`;
     }
 
-    // Optional Razorpay CSV Section
-    const rpStored = loadStoredCsv(LS_RAZORPAY);
+    // Optional Razorpay Manual / Sample CSV Section
     const rpSum = rpStored ? (rpStored.inPaise ? rpStored.summaryPaise : rpStored.summaryRupees) : null;
     if (rpSum) {
+      const rpSample = Boolean(rpStored && rpStored.isSample);
+      const rpMeta = { sourceLabel: "Razorpay CSV", isManual: true, isSample: rpSample, updatedAt: (rpStored && rpStored.uploadedAt) || "" };
       const rk = [];
-      if (hasVal(rpSum.gross_amount)) rk.push(reportKpi("Gross Donations (Manual)", fmtInr(rpSum.gross_amount)));
-      if (hasVal(rpSum.net_amount)) rk.push(reportKpi("Net Amount (Manual)", fmtInr(rpSum.net_amount)));
-      if (hasVal(rpSum.success_count)) rk.push(reportKpi("Successful Payments (Manual)", fmtInt(rpSum.success_count)));
-      if (hasVal(rpSum.avg_donation)) rk.push(reportKpi("Average Donation (Manual)", fmtInr(rpSum.avg_donation)));
-      if (hasVal(rpSum.success_rate)) rk.push(reportKpi("Success Rate (Manual)", `${fmtNum(rpSum.success_rate, 1)}%`));
-      if (hasVal(rpSum.unique_donors)) rk.push(reportKpi("Unique Donors (Manual)", fmtInt(rpSum.unique_donors)));
-      html += `<section class="report-section page-break"><h2>Razorpay Donations — Manual Upload (No PII)</h2><div class="report-kpi-grid">${rk.join("")}</div></section>`;
+      if (hasVal(rpSum.gross_amount)) rk.push(reportKpi("Gross Donations", fmtInr(rpSum.gross_amount), rpMeta));
+      if (hasVal(rpSum.net_amount)) rk.push(reportKpi("Net Amount", fmtInr(rpSum.net_amount), rpMeta));
+      if (hasVal(rpSum.success_count)) rk.push(reportKpi("Successful Payments", fmtInt(rpSum.success_count), rpMeta));
+      if (hasVal(rpSum.avg_donation)) rk.push(reportKpi("Average Donation", fmtInr(rpSum.avg_donation), rpMeta));
+      if (hasVal(rpSum.success_rate)) rk.push(reportKpi("Success Rate", `${fmtNum(rpSum.success_rate, 1)}%`, rpMeta));
+      if (hasVal(rpSum.unique_donors)) rk.push(reportKpi("Unique Donors", fmtInt(rpSum.unique_donors), rpMeta));
+      html += `<section class="report-section page-break"><h2>Razorpay Donations — ${rpSample ? "Sample Preview (No PII)" : "Manual Upload (No PII)"}</h2>${reportSectionMeta(rpMeta)}${rpSample ? renderSampleBanner("Razorpay") : ""}<div class="report-kpi-grid">${rk.join("")}</div></section>`;
     }
 
-    // Optional Flodesk CSV Section
-    const fdCamp = loadStoredCsv(LS_FD_CAMPAIGNS);
-    const fdSub = loadStoredCsv(LS_FD_SUBSCRIBERS);
+    // Optional Flodesk Manual / Sample CSV Section
     const fdCampSum = fdCamp ? fdCamp.summary : null;
     const fdSubSum = fdSub ? fdSub.summary : null;
     if (fdCampSum || fdSubSum) {
+      const fdCampSample = Boolean(fdCamp && fdCamp.isSample);
+      const fdSubSample = Boolean(fdSub && fdSub.isSample);
+      const fdAnySample = fdCampSample || fdSubSample;
+      const fdCampMeta = { sourceLabel: "Flodesk Campaigns CSV", isManual: true, isSample: fdCampSample, updatedAt: (fdCamp && fdCamp.uploadedAt) || "" };
+      const fdSubMeta = { sourceLabel: "Flodesk Subscribers CSV", isManual: true, isSample: fdSubSample, updatedAt: (fdSub && fdSub.uploadedAt) || "" };
+      const fdLatest = [(fdCamp && fdCamp.uploadedAt) || "", (fdSub && fdSub.uploadedAt) || ""].filter(Boolean).sort().pop() || "";
       const fk = [];
       if (fdCampSum) {
-        fk.push(reportKpi("Email Campaigns (Manual)", fmtInt(fdCampSum.campaigns_count)));
-        if (hasVal(fdCampSum.total_sent)) fk.push(reportKpi("Emails Sent (Manual)", fmtInt(fdCampSum.total_sent)));
-        if (hasVal(fdCampSum.avg_open_rate)) fk.push(reportKpi("Avg Open Rate (Manual)", `${fmtNum(fdCampSum.avg_open_rate, 1)}%`));
-        if (hasVal(fdCampSum.avg_click_rate)) fk.push(reportKpi("Avg Click Rate (Manual)", `${fmtNum(fdCampSum.avg_click_rate, 1)}%`));
+        fk.push(reportKpi("Email Campaigns", fmtInt(fdCampSum.campaigns_count), fdCampMeta));
+        if (hasVal(fdCampSum.total_sent)) fk.push(reportKpi("Emails Sent", fmtInt(fdCampSum.total_sent), fdCampMeta));
+        if (hasVal(fdCampSum.avg_open_rate)) fk.push(reportKpi("Avg Open Rate", `${fmtNum(fdCampSum.avg_open_rate, 1)}%`, fdCampMeta));
+        if (hasVal(fdCampSum.avg_click_rate)) fk.push(reportKpi("Avg Click Rate", `${fmtNum(fdCampSum.avg_click_rate, 1)}%`, fdCampMeta));
       }
       if (fdSubSum) {
-        fk.push(reportKpi("Total Subscribers (Manual)", fmtInt(fdSubSum.total_subscribers)));
-        if (hasVal(fdSubSum.active_subscribers)) fk.push(reportKpi("Active Subscribers (Manual)", fmtInt(fdSubSum.active_subscribers)));
+        fk.push(reportKpi("Total Subscribers", fmtInt(fdSubSum.total_subscribers), fdSubMeta));
+        if (hasVal(fdSubSum.active_subscribers)) fk.push(reportKpi("Active Subscribers", fmtInt(fdSubSum.active_subscribers), fdSubMeta));
       }
-      html += `<section class="report-section"><h2>Flodesk Email &amp; Audience — Manual Upload (No PII)</h2><div class="report-kpi-grid">${fk.join("")}</div></section>`;
+      html += `<section class="report-section"><h2>Flodesk Email &amp; Audience — ${fdAnySample ? "Sample Preview (No PII)" : "Manual Upload (No PII)"}</h2>${reportSectionMeta({ sourceLabel: "Flodesk CSV", isManual: true, isSample: fdAnySample, updatedAt: fdLatest })}${fdAnySample ? renderSampleBanner("Flodesk") : ""}<div class="report-kpi-grid">${fk.join("")}</div></section>`;
     }
 
     doc.innerHTML = html;

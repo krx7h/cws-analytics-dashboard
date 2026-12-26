@@ -29,6 +29,7 @@ from typing import Any
 from urllib.parse import urljoin, urlparse
 from urllib.robotparser import RobotFileParser
 
+import certifi
 import instaloader
 import requests
 from bs4 import BeautifulSoup
@@ -1196,9 +1197,10 @@ def collect_performance(
 
 
 def _check_ssl_certificate(hostname: str) -> tuple[bool | None, int | None]:
-    """Verify SSL certificate validity and days until expiry."""
+    """Verify SSL certificate validity and days until expiry using certifi CA bundle."""
     try:
-        ctx = ssl.create_default_context()
+        cafile = certifi.where() if certifi else None
+        ctx = ssl.create_default_context(cafile=cafile)
         with socket.create_connection((hostname, 443), timeout=10) as sock:
             with ctx.wrap_socket(sock, server_hostname=hostname) as ssock:
                 cert = ssock.getpeercert()

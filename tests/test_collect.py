@@ -541,5 +541,23 @@ def test_redact_keys_masks_url_api_keys(caplog):
     assert "?key=REDACTED&strategy=mobile" in msg
 
 
+def test_check_ssl_certificate_uses_certifi_bundle():
+    mock_ssock = MagicMock()
+    mock_ssock.getpeercert.return_value = {"notAfter": "Dec 31 23:59:59 2030 GMT"}
+    mock_ctx = MagicMock()
+    mock_ctx.wrap_socket.return_value.__enter__.return_value = mock_ssock
+
+    with (
+        patch.object(collect.ssl, "create_default_context", return_value=mock_ctx) as ctx_fn,
+        patch.object(collect.socket, "create_connection") as conn_fn,
+    ):
+        conn_fn.return_value.__enter__.return_value = MagicMock()
+        valid, days = collect._check_ssl_certificate("cwsindia.org")
+
+    assert valid is True
+    assert isinstance(days, int) and days > 0
+    ctx_fn.assert_called_once_with(cafile=collect.certifi.where())
+
+
 
 
