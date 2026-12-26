@@ -2,7 +2,8 @@
 
 A minimalist, wildlife-themed public communication dashboard for the **Centre for Wildlife Studies (CWS), Bengaluru**. It tracks outreach across all **8 platforms**: Website (SEO & Performance), Google Analytics (GA4), Google Search Console, Instagram, LinkedIn, YouTube, Flodesk, and Razorpay—combining automated daily public collection with privacy-safe manual CSV uploads.
 
-> **Non-programmer handover guide:** See **[HANDOVER.md](HANDOVER.md)** for the ownership & export cadence table, why this replaces the monthly spreadsheet, column-rename recovery, and privacy rules.
+> **Non-programmer handover guide:** See **[HANDOVER.md](HANDOVER.md)** for the ownership & export cadence table, why this replaces the monthly spreadsheet, column-rename recovery, and privacy rules.  
+> **Selected measures & display map:** See **[DASHBOARD_MEASURES.md](DASHBOARD_MEASURES.md)** for the full list of chosen measures, chart/display types, target users, and decisions each view supports.
 
 ---
 
