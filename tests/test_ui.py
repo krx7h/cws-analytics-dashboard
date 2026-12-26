@@ -279,3 +279,97 @@ def test_no_donor_or_subscriber_pii_in_charts_dom_or_storage(page, tmp_path):
     assert not local_failures
     assert not pg_errors
     assert not console_errors
+
+
+def test_all_manual_upload_routes_valid_and_changed_columns(page, tmp_path):
+    pg, pg_errors, console_errors, local_failures = page
+
+    # 1. Razorpay: partial valid CSV (missing optional fee/tax) + changed-column rejection
+    rp_partial = tmp_path / "rp_partial.csv"
+    rp_partial.write_text(
+        "id,created_at,amount,status\n"
+        "pay_Part01,2026-12-10T09:00:00Z,3000,captured\n",
+        encoding="utf-8",
+    )
+    pg.locator("#tab-bar [role='tab']", has_text="Razorpay").click()
+    pg.locator("#rp-csv-input").set_input_files(str(rp_partial))
+    pg.wait_for_selector(".kpi-card .manual-badge", timeout=5000)
+    rp_text = pg.locator("#tab-panels").inner_text()
+    assert "Gross Donations" in rp_text
+    assert "₹3,000" in rp_text
+    assert "Net Settled Amount" not in rp_text  # safely omitted when fee/tax missing
+
+    rp_changed = tmp_path / "rp_changed.csv"
+    rp_changed.write_text("payment_total,note\n3000,test\n", encoding="utf-8")
+    pg.locator("#rp-csv-input").set_input_files(str(rp_changed))
+    pg.wait_for_selector(".schema-warn-card", timeout=5000)
+    rp_warn = pg.locator(".schema-warn-card").inner_text()
+    assert "Found headers: payment_total, note" in rp_warn
+    assert "Expected one of: amount, status, method, created_at, fee, tax" in rp_warn
+    assert "HANDOVER.md" in rp_warn
+
+    # 2. Flodesk: valid campaigns CSV + changed-column rejection
+    fd_valid = tmp_path / "fd_campaigns.csv"
+    fd_valid.write_text(
+        "name,sent_at,recipients,open_rate,click_rate\n"
+        "Winter Appeal,2026-12-12,1000,48.5,9.2\n",
+        encoding="utf-8",
+    )
+    pg.locator("#tab-bar [role='tab']", has_text="Flodesk").click()
+    pg.locator("#fd-camp-input").set_input_files(str(fd_valid))
+    pg.wait_for_selector(".kpi-card .manual-badge", timeout=5000)
+    assert "Flodesk Campaigns CSV · Manual" in pg.locator("#tab-panels").inner_text()
+
+    fd_changed = tmp_path / "fd_changed.csv"
+    fd_changed.write_text("campaign_title,opened_pct\nWinter,48.5\n", encoding="utf-8")
+    pg.locator("#fd-camp-input").set_input_files(str(fd_changed))
+    pg.wait_for_selector(".schema-warn-card", timeout=5000)
+    fd_warn = pg.locator(".schema-warn-card").inner_text()
+    assert "Found headers: campaign_title, opened_pct" in fd_warn
+    assert "Expected one of: name, subject, recipients, open_rate, click_rate" in fd_warn
+
+    # 3. Search Console: valid Queries CSV + changed-column rejection
+    gsc_valid = tmp_path / "Queries.csv"
+    gsc_valid.write_text(
+        "Top queries,Clicks,Impressions,CTR,Position\n"
+        "cws india,120,900,13.33%,1.5\n",
+        encoding="utf-8",
+    )
+    pg.locator("#tab-bar [role='tab']", has_text="Search Console").click()
+    pg.locator("#gsc-csv-input").set_input_files(str(gsc_valid))
+    pg.wait_for_selector(".kpi-card .manual-badge", timeout=5000)
+    assert "Search Console CSV · Manual" in pg.locator("#tab-panels").inner_text()
+
+    gsc_changed = tmp_path / "gsc_changed.csv"
+    gsc_changed.write_text("search_term,visits\ncws,120\n", encoding="utf-8")
+    pg.locator("#gsc-csv-input").set_input_files(str(gsc_changed))
+    pg.wait_for_selector(".schema-warn-card", timeout=5000)
+    gsc_warn = pg.locator(".schema-warn-card").inner_text()
+    assert "Found headers: search_term, visits" in gsc_warn
+    assert "Expected one of: top_queries, top_pages, date, device, country" in gsc_warn
+
+    # 4. GA4: valid CSV with '#' metadata comments + changed-column rejection
+    ga4_valid = tmp_path / "ga4_channels.csv"
+    ga4_valid.write_text(
+        "# ----------------------------------------\n"
+        "# Traffic acquisition\n"
+        "Session default channel group,Active users,Sessions,Engaged sessions,Engagement rate\n"
+        "Organic Search,800,1000,650,65.0%\n",
+        encoding="utf-8",
+    )
+    pg.locator("#tab-bar [role='tab']", has_text="Google Analytics").click()
+    pg.locator("#ga4-csv-input").set_input_files(str(ga4_valid))
+    pg.wait_for_selector(".kpi-card .manual-badge", timeout=5000)
+    assert "GA4 CSV · Manual" in pg.locator("#tab-panels").inner_text()
+
+    ga4_changed = tmp_path / "ga4_changed.csv"
+    ga4_changed.write_text("traffic_bucket,visitors\nSearch,800\n", encoding="utf-8")
+    pg.locator("#ga4-csv-input").set_input_files(str(ga4_changed))
+    pg.wait_for_selector(".schema-warn-card", timeout=5000)
+    ga4_warn = pg.locator(".schema-warn-card").inner_text()
+    assert "Found headers: traffic_bucket, visitors" in ga4_warn
+    assert "Expected one of: sessions, active_users, total_users, views, engaged_sessions" in ga4_warn
+
+    assert not local_failures
+    assert not pg_errors
+    assert not console_errors
