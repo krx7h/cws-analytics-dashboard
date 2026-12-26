@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import functools
 import http.server
+import json
 import socketserver
 import threading
 from pathlib import Path
@@ -82,13 +83,19 @@ def page(browser, dashboard_url):
 
 def test_overall_metrics_provenance_and_tooltips(page):
     pg, pg_errors, console_errors, local_failures = page
+    data = json.loads((DOCS_DIR / "data.json").read_text(encoding="utf-8"))
+    ov = data["overall"]
 
-    # Verify KPI cards exist and have source + Auto badges + Refreshed timestamps
+    # Verify KPI cards exist, match current data.json, and have source + Auto badges + Refreshed timestamps
     cards = pg.locator(".kpi-card")
     assert cards.count() >= 6
     text_all = pg.locator("#tab-panels").inner_text()
-    for expected in ("97,011", "170", "1,963", "3,587", "65.4", "0.28%"):
-        assert expected in text_all
+    assert f"{ov['combined_followers']:,}" in text_all
+    assert f"{ov['total_published_posts']:,}" in text_all
+    assert f"{ov['total_interactions']:,}" in text_all
+    assert f"{ov['total_views']:,}" in text_all
+    assert f"{ov['avg_interactions_per_post']:.1f}" in text_all
+    assert f"{ov['avg_engagement_rate']:.2f}%" in text_all
 
     for i in range(cards.count()):
         card = cards.nth(i)
