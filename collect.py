@@ -83,6 +83,18 @@ logging.basicConfig(
 logger = logging.getLogger("cws_collector")
 
 
+class RedactKeys(logging.Filter):
+    """Mask API keys that appear in URLs before a log line is written."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        record.msg = re.sub(r"([?&]key=)[^&\s'\"]+", r"\1REDACTED", record.getMessage())
+        record.args = ()
+        return True
+
+
+logger.addFilter(RedactKeys())
+
+
 # ---------------------------------------------------------------------------
 # Generic Helpers
 # ---------------------------------------------------------------------------
