@@ -1,8 +1,8 @@
 {
   "organization": "Centre for Wildlife Studies (CWS)",
   "location": "Bengaluru, India",
-  "last_refreshed": "2026-12-25T06:48:34.048541Z",
-  "collection_date_ist": "2026-12-25",
+  "last_refreshed": "2026-12-26T06:29:56.923446Z",
+  "collection_date_ist": "2026-12-26",
   "current_month": "2026-12",
   "current_month_label": "December 2026",
   "collection_status": {
@@ -11,7 +11,7 @@
     "linkedin": "ok",
     "google_reviews": "unavailable",
     "media_mentions": "ok",
-    "seo": "cached_previous",
+    "seo": "ok",
     "performance": "unavailable"
   },
   "alerts": [
@@ -37,7 +37,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97094,
+    "combined_followers": 97110,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -54,17 +54,17 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55272,
+        "followers": 55288,
         "share_pct": 56.9
       }
     ],
     "total_published_posts": 170,
-    "total_likes": 1543,
+    "total_likes": 1552,
     "total_comments": 42,
     "total_views": 3591,
-    "total_interactions": 1585,
+    "total_interactions": 1594,
     "avg_engagement_rate": 0.23,
-    "avg_interactions_per_post": 52.83,
+    "avg_interactions_per_post": 53.13,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -85,10 +85,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55272,
+        "followers": 55288,
         "engagement_rate": 0.06,
-        "avg_interactions": 30.7,
-        "total_interactions": 307
+        "avg_interactions": 31.6,
+        "total_interactions": 316
       }
     ]
   },
@@ -98,7 +98,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97094,
+    "combined_followers": 97110,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -115,16 +115,16 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55272,
+        "followers": 55288,
         "share_pct": 56.9
       }
     ],
     "total_published_posts": 170,
-    "total_likes": 2845,
+    "total_likes": 2854,
     "total_comments": 78,
-    "total_interactions": 2923,
+    "total_interactions": 2932,
     "avg_engagement_rate": 0.2,
-    "avg_interactions_per_post": 84.1,
+    "avg_interactions_per_post": 84.32,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -142,10 +142,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55272,
+        "followers": 55288,
         "engagement_rate": 0.08,
-        "avg_interactions": 46.33,
-        "total_interactions": 973
+        "avg_interactions": 46.76,
+        "total_interactions": 982
       }
     ]
   },
@@ -933,7 +933,7 @@
       "label": "LinkedIn",
       "profile_url": "https://www.linkedin.com/company/cwsindia/",
       "handle": "cwsindia",
-      "followers": 55272,
+      "followers": 55288,
       "recent_posts_count": 10,
       "recent_posts": [
         {
@@ -942,9 +942,9 @@
           "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541828984628596736/",
           "published_at": "2026-12-24T11:35:50.342000Z",
           "content_type": "text",
-          "likes": 4,
+          "likes": 5,
           "comments": 0,
-          "interactions": 4,
+          "interactions": 5,
           "topic": "General Conservation"
         },
         {
@@ -954,9 +954,9 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQHIDffNiLwJqg/image-shrink_800/B4DaKiqre6JEAo-/0/1798025427303?e=2147483647&v=beta&t=HMkMKfFdUPQGbzGxixqeoNYrP2IGGQBCZaY3_ic43Dg",
           "published_at": "2026-12-23T11:30:43.952000Z",
           "content_type": "image",
-          "likes": 56,
+          "likes": 62,
           "comments": 1,
-          "interactions": 57,
+          "interactions": 63,
           "topic": "Tigers & Large Mammals"
         },
         {
@@ -978,9 +978,9 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFIpQLyRS4rGg/image-shrink_1280/B4DaKiIv8LK0AY-/0/1798016532561?e=2147483647&v=beta&t=LMwNMIYrxjyo4P4SCjV-KZq5pc4crgLQzfjIfxKDjvg",
           "published_at": "2026-12-23T09:02:28.182000Z",
           "content_type": "image",
-          "likes": 10,
+          "likes": 11,
           "comments": 0,
-          "interactions": 10,
+          "interactions": 11,
           "topic": "General Conservation"
         },
         {
@@ -1001,9 +1001,9 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFFxdZjelqjLQ/image-shrink_1280/B4DaKdO4GlIUAY-/0/1797934252757?e=2147483647&v=beta&t=upIwy0JEkIyeZvbO5Ywk8ZMNseqLG-_fdT1C0aVfW6o",
           "published_at": "2026-12-22T10:11:09.207000Z",
           "content_type": "image",
-          "likes": 36,
+          "likes": 37,
           "comments": 0,
-          "interactions": 36,
+          "interactions": 37,
           "topic": "General Conservation"
         },
         {
@@ -1053,12 +1053,12 @@
           "topic": "Research & Policy"
         }
       ],
-      "total_likes": 297,
-      "avg_likes": 29.7,
+      "total_likes": 306,
+      "avg_likes": 30.6,
       "total_comments": 10,
       "avg_comments": 1.0,
-      "total_interactions": 307,
-      "avg_interactions": 30.7,
+      "total_interactions": 316,
+      "avg_interactions": 31.6,
       "engagement_rate": 0.06,
       "posting_frequency": 9.6,
       "best_post": {
@@ -1079,9 +1079,9 @@
         "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541828984628596736/",
         "published_at": "2026-12-24T11:35:50.342000Z",
         "content_type": "text",
-        "likes": 4,
+        "likes": 5,
         "comments": 0,
-        "interactions": 4,
+        "interactions": 5,
         "topic": "General Conservation"
       },
       "content_type_distribution": {
@@ -1098,8 +1098,8 @@
         {
           "topic": "Tigers & Large Mammals",
           "posts_count": 1,
-          "total_interactions": 57,
-          "avg_interactions": 57.0
+          "total_interactions": 63,
+          "avg_interactions": 63.0
         },
         {
           "topic": "Research & Policy",
@@ -1110,15 +1110,15 @@
         {
           "topic": "General Conservation",
           "posts_count": 6,
-          "total_interactions": 87,
-          "avg_interactions": 14.5
+          "total_interactions": 90,
+          "avg_interactions": 15.0
         }
       ],
-      "collected_at": "2026-12-25T06:48:34.048541Z",
+      "collected_at": "2026-12-26T06:29:56.923446Z",
       "stale": false,
-      "follower_growth": 4,
-      "follower_growth_rate": 0.01,
-      "engagement_growth_rate": -12.54,
+      "follower_growth": 16,
+      "follower_growth_rate": 0.03,
+      "engagement_growth_rate": 2.93,
       "history_series": [
         {
           "date": "2026-12-15",
@@ -1185,6 +1185,12 @@
           "followers": 55272,
           "avg_interactions": 30.7,
           "engagement_rate": 0.06
+        },
+        {
+          "date": "2026-12-26",
+          "followers": 55288,
+          "avg_interactions": 31.6,
+          "engagement_rate": 0.06
         }
       ],
       "monthly": {
@@ -1194,9 +1200,9 @@
         "handle": "cwsindia",
         "month": "2026-12",
         "month_label": "December 2026",
-        "follower_growth": 4,
-        "follower_growth_rate": 0.01,
-        "engagement_growth_rate": -12.54,
+        "follower_growth": 16,
+        "follower_growth_rate": 0.03,
+        "engagement_growth_rate": 2.93,
         "history_series": [
           {
             "date": "2026-12-15",
@@ -1263,9 +1269,15 @@
             "followers": 55272,
             "avg_interactions": 30.7,
             "engagement_rate": 0.06
+          },
+          {
+            "date": "2026-12-26",
+            "followers": 55288,
+            "avg_interactions": 31.6,
+            "engagement_rate": 0.06
           }
         ],
-        "followers": 55272,
+        "followers": 55288,
         "recent_posts_count": 21,
         "recent_posts": [
           {
@@ -1274,9 +1286,9 @@
             "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541828984628596736/",
             "published_at": "2026-12-24T11:35:50.342000Z",
             "content_type": "text",
-            "likes": 4,
+            "likes": 5,
             "comments": 0,
-            "interactions": 4,
+            "interactions": 5,
             "topic": "General Conservation"
           },
           {
@@ -1286,9 +1298,9 @@
             "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQHIDffNiLwJqg/image-shrink_800/B4DaKiqre6JEAo-/0/1798025427303?e=2147483647&v=beta&t=HMkMKfFdUPQGbzGxixqeoNYrP2IGGQBCZaY3_ic43Dg",
             "published_at": "2026-12-23T11:30:43.952000Z",
             "content_type": "image",
-            "likes": 56,
+            "likes": 62,
             "comments": 1,
-            "interactions": 57,
+            "interactions": 63,
             "topic": "Tigers & Large Mammals"
           },
           {
@@ -1310,9 +1322,9 @@
             "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFIpQLyRS4rGg/image-shrink_1280/B4DaKiIv8LK0AY-/0/1798016532561?e=2147483647&v=beta&t=LMwNMIYrxjyo4P4SCjV-KZq5pc4crgLQzfjIfxKDjvg",
             "published_at": "2026-12-23T09:02:28.182000Z",
             "content_type": "image",
-            "likes": 10,
+            "likes": 11,
             "comments": 0,
-            "interactions": 10,
+            "interactions": 11,
             "topic": "General Conservation"
           },
           {
@@ -1333,9 +1345,9 @@
             "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFFxdZjelqjLQ/image-shrink_1280/B4DaKdO4GlIUAY-/0/1797934252757?e=2147483647&v=beta&t=upIwy0JEkIyeZvbO5Ywk8ZMNseqLG-_fdT1C0aVfW6o",
             "published_at": "2026-12-22T10:11:09.207000Z",
             "content_type": "image",
-            "likes": 36,
+            "likes": 37,
             "comments": 0,
-            "interactions": 36,
+            "interactions": 37,
             "topic": "General Conservation"
           },
           {
@@ -1514,12 +1526,12 @@
             "topic": "Research & Policy"
           }
         ],
-        "total_likes": 937,
-        "avg_likes": 44.62,
+        "total_likes": 946,
+        "avg_likes": 45.05,
         "total_comments": 36,
         "avg_comments": 1.71,
-        "total_interactions": 973,
-        "avg_interactions": 46.33,
+        "total_interactions": 982,
+        "avg_interactions": 46.76,
         "engagement_rate": 0.08,
         "posting_frequency": 9.13,
         "best_post": {
@@ -1540,9 +1552,9 @@
           "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541828984628596736/",
           "published_at": "2026-12-24T11:35:50.342000Z",
           "content_type": "text",
-          "likes": 4,
+          "likes": 5,
           "comments": 0,
-          "interactions": 4,
+          "interactions": 5,
           "topic": "General Conservation"
         },
         "content_type_distribution": {
@@ -1559,8 +1571,8 @@
           {
             "topic": "Tigers & Large Mammals",
             "posts_count": 1,
-            "total_interactions": 57,
-            "avg_interactions": 57.0
+            "total_interactions": 63,
+            "avg_interactions": 63.0
           },
           {
             "topic": "Research & Policy",
@@ -1583,8 +1595,8 @@
           {
             "topic": "General Conservation",
             "posts_count": 6,
-            "total_interactions": 87,
-            "avg_interactions": 14.5
+            "total_interactions": 90,
+            "avg_interactions": 15.0
           },
           {
             "topic": "Species & Habitats",
@@ -1597,17 +1609,17 @@
     },
     "media_mentions": {
       "query": "\"Centre for Wildlife Studies\"",
-      "total_mentions_found": 86,
-      "current_month_mentions": 1,
-      "unique_publishers_count": 16,
+      "total_mentions_found": 89,
+      "current_month_mentions": 0,
+      "unique_publishers_count": 17,
       "top_publishers": [
-        {
-          "publisher": "The New Indian Express",
-          "count": 3
-        },
         {
           "publisher": "The Hindu",
           "count": 3
+        },
+        {
+          "publisher": "The New Indian Express",
+          "count": 2
         },
         {
           "publisher": "The Times of India",
@@ -1634,21 +1646,15 @@
           "count": 1
         },
         {
-          "publisher": "IndiaWest",
+          "publisher": "Udayavani",
           "count": 1
         },
         {
-          "publisher": "Homegrown",
+          "publisher": "IndiaWest",
           "count": 1
         }
       ],
       "mentions": [
-        {
-          "title": "Tiger, Tiger, Burning Bright - The New Indian Express",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOUEwZkVYYUJqV2NqaHB3WEtXU2lqT2lhYTYyNTJRallWcTBvbG5KakI2Qzh3V05vS0pZOVV3NlBtOGZqQ2RjZUpsNWw0YWxSYlRPbVFwVllmVzJHcWNZNzNQaWZTLUpBdUVrZTVLaU9IQ21ucXhLNHZHd25VMkw4ZVJBZUprLUnSAZQBQVVfeXFMT0paS3VGbUlPa1dTeUgweGV1aWtIdHVZQi1tWHMwUXlvMi1CVUhZSWVpX0RFVFFJVVVTMzJNWktxTXdSUU9OT3I0eWZseUdKbWMwTndSSkJacndZWFpPRWNIcGtVdkhWa1d1ZVJWMjIta2JvcnZFQ3RNVHpROEtZWUZDdGNsWUtNX3owLUg1TzhLaEhCOA?oc=5",
-          "publisher": "The New Indian Express",
-          "published_at": "2026-12-20T00:32:00Z"
-        },
         {
           "title": "Emotions not just information can drive biodiversity conservation - The Times of India",
           "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPMkh4TzJUNDZuNU9CUWtfbnZZQ2ROTTFrcGpVUUh4QmlNd0FLdXpsWm9UbjN2bGR5S2V0WjBTY0ZjcXN1Ymp4Q0pybGJIazNjaGZ5RXhfVVdEYzlvNlZrY0Y4WWVWWXY2ZVR2bVhPbnZsWWNtSHJWUWlKTXZhMWEzZy1DSS1SSkRiR0NnakJkRENDaF9iU3Y4WXgyYW1fS2xkOXlLdFE0MzNCYU9ReWJqMW5PRlEtSkNEc21jcnFiNndVdzRQYmVicFoxRVBrZ3RETmYyUERXc3RDQdIB3wFBVV95cUxPa3pNcXVIWXgzV2d5M3BibUM5Z2JvSExKbnNneGk1RTVESjhWajViWC1iblQ2SVA2WTU4SG1qTE5hMEZtWUItR3lPN0ZLS3p5cHVGTEtmUEoteHFFYkptcTR5dm50d3JnZVFiM1p6cllPN09WQ2s3WVRaVktCdGg2TXhucUpvTzBFSG9Ma3lBeFdrZnNCbUlQS2Z3MjJBaGN6dG4zd1ljUU1VOF9faVZQYW0wbE4tYUN0RWp6alYxVnEtZUtENHUyeklRNEtickNmTUQ5XzZLMFBuWldMT0VN?oc=5",
@@ -1696,6 +1702,12 @@
           "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPdGlyaFJlbGNoSlBlaDlRWWFBQTVqQWYwZDh6VkRlQ2p4SkJnZ1IwejJEZUZNajc1TkV2b0hrRHRCWTlzVlplYUNmQTk3XzRBbmxxX1hJc2p5VUNaZXc0UGhua2VfWUozdkNDc3B3NUs3eldYOVZrVXdnQV94U0hSdU52bGZOYm5ncjN6Wk9vZTZyWmRodGxNUm5PMUdVYTBobnMtNkJETVJBVm9FVU9hNTlfVlpsWXcycy04Vy1YajJ6aGFZN0ZoY2dZQWdyakRZTTFjQXZB0gHcAUFVX3lxTFBjU3hYcFYxeERtalhUNmhfSmpvUXNDX1VJV3ZGZzJwbFVldC0zMDhjWERLVjFYVHdFYWdPVUk1NE9VWi1TZWJNQ3F5eGl0NjRnS0RMdnFuYk5WZG5HMC0yRkxKano3blY2THV2WEFEUkV3Y0pKQl9MaGtsZkkxaGlncHlFVU54cHlWMVRFdzFPTXV0MERzcjdoZU13d1lsc0w2Qkt5LUd2QkE0TWp0Vmd5S3BoWHRUSVI2UjZmdjVreE9mdHc1SVAzS2hWZnlTTUF1LXk5ckJpcjBFQWw?oc=5",
           "publisher": "The Hindu",
           "published_at": "2026-07-01T07:00:00Z"
+        },
+        {
+          "title": "Shivaram Karanth’s granddaughter Krithi receives international honour - Udayavani",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQY1hFSkhTSGthOHYxVjJORkVwVEhwYnpMV2ZhWmZVOHUtSVdBc1RVckJWZE9uMzdYY05xMWstZHdsbXNtTjIxVEVqWUJEZGRpTUNtRXBNMHhPYVF6LUQxZUVjN0lXUVRVbmhtVmtBOVdOVW9pSG50YzRLb1p5b1h6ZGpNcmdaRW5PODI0dGM0V3ZYOTNPNUlmWXFLYUUwRFpaWnhJajM2Q0xqNFRMdV9ZZnBxLXRGQQ?oc=5",
+          "publisher": "Udayavani",
+          "published_at": "2026-05-09T07:00:00Z"
         },
         {
           "title": "Krithi Karanth Named 2026 National Geographic Explorer Of The Year - IndiaWest",
@@ -1764,7 +1776,7 @@
           "published_at": "2026-03-06T08:00:00Z"
         }
       ],
-      "collected_at": "2026-12-25T06:48:34.048541Z",
+      "collected_at": "2026-12-26T06:29:56.923446Z",
       "stale": false
     },
     "seo": {
@@ -1773,7 +1785,7 @@
       "redirect_count": 0,
       "https_available": true,
       "ssl_valid": true,
-      "ssl_expiry_days": 88,
+      "ssl_expiry_days": 86,
       "page_title": "Centre for Wildlife Studies – CWS India - Centre for Wildlife Studies",
       "page_title_length": 69,
       "meta_description": "Be a part of our donor community! Donate About Centre for Wildlife Studies The Centre for Wildlife Studies (CWS) is an internationally recognized centre-of-excellence in the areas of wildlife research, conservation, policy, and education. Our mission is to safeguard and conserve India’s rich and diverse wildlife heritage through cutting-edge research, effective conservation strategies, and community",
@@ -1785,8 +1797,8 @@
       "canonical_url": "https://cwsindia.org/",
       "robots_txt_available": true,
       "sitemap_available": true,
-      "sitemap_url_count": 951,
-      "crawlable_page_count": 951,
+      "sitemap_url_count": 952,
+      "crawlable_page_count": 952,
       "indexable": true,
       "internal_link_count": 140,
       "external_link_count": 8,
@@ -1820,8 +1832,8 @@
       "duplicate_meta_descriptions": 0,
       "missing_meta_descriptions": 0,
       "clean_url_percentage": 100.0,
-      "collected_at": "2026-12-24T06:35:21.540270Z",
-      "stale": true
+      "collected_at": "2026-12-26T06:29:56.923446Z",
+      "stale": false
     }
   }
 }
