@@ -528,6 +528,7 @@
 
   let dashboardData = null;
   let historyData = null;
+  let currentTabs = [];
   let activeTabId = null;
   let viewMode = "recent"; // "recent" | "monthly"
   let selectedMonth = null;
@@ -596,27 +597,49 @@
     return `<button type="button" class="info-btn" data-metric-key="${escHtml(metricKey)}" aria-label="Definition: ${escHtml(METRIC_DEFINITIONS[metricKey].title)}">i</button>`;
   }
 
-  function sourceBadge({ sourceLabel = "", isManual = false, updatedAt = "" } = {}) {
-    const label = sourceLabel || (isManual ? "Manual CSV" : "Public Data");
-    const modeText = isManual ? "Manual" : "Auto";
+  function sourceBadge({ sourceLabel = "", isManual = false, isSample = false, updatedAt = "" } = {}) {
+    const label = sourceLabel || (isSample ? "Sample Data" : isManual ? "Manual CSV" : "Public Data");
+    const modeText = isSample ? "Sample" : isManual ? "Manual" : "Auto";
+    const badgeCls = isSample ? "sample-badge" : isManual ? "manual-badge" : "auto-badge";
+    const modeDesc = isSample
+      ? "Sample preview data (not live NGO data)"
+      : isManual
+      ? "Manual CSV upload"
+      : "Automatic daily refresh";
     const timeTitle = updatedAt
-      ? ` · ${isManual ? "Last uploaded" : "Last refreshed"}: ${fmtDate(updatedAt)}`
+      ? ` · ${isSample ? "Sample loaded" : isManual ? "Last uploaded" : "Last refreshed"}: ${fmtDate(updatedAt)}`
       : "";
-    const title = `Source: ${label} · ${isManual ? "Manual CSV upload" : "Automatic daily refresh"}${timeTitle}`;
-    return `<span class="source-badge ${isManual ? "manual-badge" : "auto-badge"}" title="${escHtml(title)}">${escHtml(label)} · ${modeText}</span>`;
+    const title = `Source: ${label} · ${modeDesc}${timeTitle}`;
+    return `<span class="source-badge ${badgeCls}" title="${escHtml(title)}">${escHtml(label)} · ${modeText}</span>`;
   }
 
-  function updatedLine(updatedAt, isManual = false) {
+  function updatedLine(updatedAt, isManual = false, isSample = false) {
     if (!updatedAt) return "";
-    return `<div class="kpi-sub kpi-updated">${isManual ? "Uploaded" : "Refreshed"}: ${escHtml(fmtDate(updatedAt))}</div>`;
+    const verb = isSample ? "Sample loaded" : isManual ? "Uploaded" : "Refreshed";
+    return `<div class="kpi-sub kpi-updated">${verb}: ${escHtml(fmtDate(updatedAt))}</div>`;
   }
 
-  function renderProvenanceLine({ sourceLabel, isManual = false, updatedAt = "" }) {
-    const modeDesc = isManual ? "Manual CSV upload (in-browser)" : "Automatic daily refresh (06:00 IST)";
+  function renderProvenanceLine({ sourceLabel, isManual = false, isSample = false, updatedAt = "" }) {
+    const modeDesc = isSample
+      ? "Sample CSV preview (not live NGO data)"
+      : isManual
+      ? "Manual CSV upload (in-browser)"
+      : "Automatic daily refresh (06:00 IST)";
+    const timeLabel = isSample ? "Sample loaded" : isManual ? "Last uploaded" : "Last refreshed";
     const timeStr = updatedAt
-      ? ` · <span>${isManual ? "Last uploaded" : "Last refreshed"}: <strong>${escHtml(fmtDate(updatedAt))}</strong></span>`
+      ? ` · <span>${timeLabel}: <strong>${escHtml(fmtDate(updatedAt))}</strong></span>`
       : "";
-    return `<div class="source-meta-line">${sourceBadge({ sourceLabel, isManual, updatedAt })}<span>${escHtml(modeDesc)}</span>${timeStr}</div>`;
+    return `<div class="source-meta-line">${sourceBadge({ sourceLabel, isManual, isSample, updatedAt })}<span>${escHtml(modeDesc)}</span>${timeStr}</div>`;
+  }
+
+  function renderSampleBanner(sourceName) {
+    return `<div class="sample-banner" role="status"><strong>Sample Data Preview:</strong> Displaying clearly labelled sample ${escHtml(sourceName)} data because a live/exported CSV is not loaded yet. Upload your real export anytime to replace these figures.</div>`;
+  }
+
+  function isStoreSample(store) {
+    if (!store || typeof store !== "object") return false;
+    if (store.isSample) return true;
+    return Object.values(store).some((entry) => entry && typeof entry === "object" && entry.isSample);
   }
 
   function latestUploadedAt(store) {
@@ -638,6 +661,7 @@
     delta = null,
     deltaSuffix = "",
     isManual = false,
+    isSample = false,
     sourceLabel = "",
     updatedAt = "",
   }) {
@@ -651,15 +675,15 @@
       <div class="card kpi-card">
         <div class="kpi-top">
           <span class="kpi-label">${escHtml(label)}</span>
-          <span class="kpi-badges">
-            ${sourceBadge({ sourceLabel, isManual, updatedAt })}
-            ${infoButton(metricKey)}
-          </span>
+          ${infoButton(metricKey)}
         </div>
         <div class="kpi-value">${escHtml(value)}</div>
         ${deltaBlock}
         ${subHtml ? `<div class="kpi-sub">${subHtml}</div>` : ""}
-        ${updatedLine(updatedAt, isManual)}
+        <div class="kpi-provenance">
+          ${sourceBadge({ sourceLabel, isManual, isSample, updatedAt })}
+          ${updatedLine(updatedAt, isManual, isSample)}
+        </div>
       </div>
     `;
   }
@@ -1362,9 +1386,11 @@
           : ""
       }
       ${tableHtml}
+      ${buildConnectedSourcesHtml()}
     `;
 
     bindSubtabEvents(container);
+    bindConnectedSourcesEvents(container);
     for (const c of chartConfigs) {
       createChart(c.id, c.config);
     }
@@ -2439,6 +2465,406 @@
   }
 
   // -------------------------------------------------------------------------
+  // Sample CSV Fixtures (Clearly Labelled Fallback When Exports Aren't Ready)
+  // -------------------------------------------------------------------------
+
+  const SAMPLE_CSV_FIXTURES = {
+    razorpay: {
+      fileName: "sample_razorpay.csv",
+      csv: [
+        "id,created_at,amount,status,method,fee,tax,email",
+        "pay_Sample01,2026-12-01T10:15:00Z,2500,captured,upi,50.00,9.00,donor1@example.org",
+        "pay_Sample02,2026-12-03T14:30:00Z,5000,captured,card,100.00,18.00,donor2@example.org",
+        "pay_Sample03,2026-12-05T09:05:00Z,1500,failed,upi,0.00,0.00,donor3@example.org",
+        "pay_Sample04,2026-12-08T11:20:00Z,3000,captured,netbanking,60.00,10.80,donor4@example.org",
+        "pay_Sample05,2026-12-12T16:40:00Z,7500,captured,upi,150.00,27.00,donor1@example.org",
+      ].join("\n"),
+    },
+    flodesk_campaigns: {
+      fileName: "sample_flodesk_campaigns.csv",
+      csv: [
+        "name,sent_at,recipients,opens,open_rate,clicks,click_rate,unsubscribe_rate",
+        "December Wildlife Dispatch,2026-12-04,4200,1848,44.0,336,8.0,0.2",
+        "Wild Shaale Year-End Note,2026-12-11,4350,2001,46.0,392,9.0,0.15",
+      ].join("\n"),
+    },
+    flodesk_subscribers: {
+      fileName: "sample_flodesk_subscribers.csv",
+      csv: [
+        "status,segments,created_at",
+        "active,Conservation Dispatch,2026-10-12",
+        "active,Wild Shaale;Donors,2026-11-05",
+        "active,Conservation Dispatch,2026-11-18",
+        "active,Donors,2026-12-02",
+        "unsubscribed,Conservation Dispatch,2026-12-09",
+      ].join("\n"),
+    },
+    gsc_dates: {
+      fileName: "sample_gsc_dates.csv",
+      csv: [
+        "Date,Clicks,Impressions,CTR,Position",
+        "2026-12-01,142,4100,3.46%,14.2",
+        "2026-12-08,168,4650,3.61%,13.6",
+        "2026-12-15,195,5200,3.75%,12.8",
+      ].join("\n"),
+    },
+    gsc_queries: {
+      fileName: "sample_gsc_queries.csv",
+      csv: [
+        "Top queries,Clicks,Impressions,CTR,Position",
+        "centre for wildlife studies,210,1800,11.67%,1.4",
+        "wild shaale programme,95,1200,7.92%,3.8",
+        "wildlife conservation internship india,74,2100,3.52%,6.5",
+      ].join("\n"),
+    },
+    gsc_devices: {
+      fileName: "sample_gsc_devices.csv",
+      csv: [
+        "Device,Clicks,Impressions,CTR,Position",
+        "Mobile,310,8900,3.48%,13.9",
+        "Desktop,180,4700,3.83%,12.4",
+        "Tablet,15,350,4.29%,14.1",
+      ].join("\n"),
+    },
+    ga4_channels: {
+      fileName: "sample_ga4_channels.csv",
+      csv: [
+        "Session default channel group,Active users,Sessions,Engaged sessions,Engagement rate,Views,Key events",
+        "Organic Search,1850,2310,1524,66.0%,4120,42",
+        "Direct,720,890,516,58.0%,1480,18",
+        "Organic Social,490,610,360,59.0%,980,14",
+      ].join("\n"),
+    },
+    ga4_dates: {
+      fileName: "sample_ga4_dates.csv",
+      csv: [
+        "Date,Active users,Sessions,Engaged sessions,Engagement rate,Views,Key events",
+        "20261201,980,1210,774,64.0%,2140,22",
+        "20261208,1040,1290,826,64.0%,2290,25",
+        "20261215,1040,1310,800,61.1%,2150,27",
+      ].join("\n"),
+    },
+    ga4_pages: {
+      fileName: "sample_ga4_pages.csv",
+      csv: [
+        "Page path and screen class,Views,Active users,Engagement rate",
+        "/,2450,1620,63.2%",
+        "/wild-shaale/,1120,780,71.4%",
+        "/support-us/,690,480,68.5%",
+      ].join("\n"),
+    },
+  };
+
+  function loadSampleForSource(key) {
+    const nowIso = new Date().toISOString();
+    if (key === "razorpay") {
+      const { rows } = parseCsvWithMeta(SAMPLE_CSV_FIXTURES.razorpay.csv);
+      saveStoredCsv(LS_RAZORPAY, {
+        fileName: SAMPLE_CSV_FIXTURES.razorpay.fileName,
+        rowCount: rows.length,
+        summaryRupees: analyzeRazorpayRows(rows, false),
+        summaryPaise: analyzeRazorpayRows(rows, true),
+        inPaise: false,
+        isSample: true,
+        uploadedAt: nowIso,
+      });
+    } else if (key === "flodesk") {
+      const camp = parseCsvWithMeta(SAMPLE_CSV_FIXTURES.flodesk_campaigns.csv);
+      const sub = parseCsvWithMeta(SAMPLE_CSV_FIXTURES.flodesk_subscribers.csv);
+      saveStoredCsv(LS_FD_CAMPAIGNS, {
+        fileName: SAMPLE_CSV_FIXTURES.flodesk_campaigns.fileName,
+        summary: analyzeFlodeskCampaigns(camp.rows),
+        isSample: true,
+        uploadedAt: nowIso,
+      });
+      saveStoredCsv(LS_FD_SUBSCRIBERS, {
+        fileName: SAMPLE_CSV_FIXTURES.flodesk_subscribers.fileName,
+        summary: analyzeFlodeskSubscribers(sub.rows),
+        isSample: true,
+        uploadedAt: nowIso,
+      });
+    } else if (key === "gsc") {
+      const dates = parseCsvWithMeta(SAMPLE_CSV_FIXTURES.gsc_dates.csv);
+      const queries = parseCsvWithMeta(SAMPLE_CSV_FIXTURES.gsc_queries.csv);
+      const devices = parseCsvWithMeta(SAMPLE_CSV_FIXTURES.gsc_devices.csv);
+      saveStoredCsv(LS_GSC, {
+        dates: { fileName: SAMPLE_CSV_FIXTURES.gsc_dates.fileName, rows: dates.rows, isSample: true, uploadedAt: nowIso },
+        queries: { fileName: SAMPLE_CSV_FIXTURES.gsc_queries.fileName, rows: queries.rows, isSample: true, uploadedAt: nowIso },
+        devices: { fileName: SAMPLE_CSV_FIXTURES.gsc_devices.fileName, rows: devices.rows, isSample: true, uploadedAt: nowIso },
+      });
+    } else if (key === "ga4") {
+      const dimMap = {
+        channels: ["session_default_channel_group"],
+        dates: ["date"],
+        pages: ["page_path_and_screen_class"],
+      };
+      const ch = parseCsvWithMeta(SAMPLE_CSV_FIXTURES.ga4_channels.csv);
+      const dt = parseCsvWithMeta(SAMPLE_CSV_FIXTURES.ga4_dates.csv);
+      const pg = parseCsvWithMeta(SAMPLE_CSV_FIXTURES.ga4_pages.csv);
+      saveStoredCsv(LS_GA4, {
+        channels: { fileName: SAMPLE_CSV_FIXTURES.ga4_channels.fileName, summary: summarizeGa4Rows(ch.rows, dimMap.channels), isSample: true, uploadedAt: nowIso },
+        dates: { fileName: SAMPLE_CSV_FIXTURES.ga4_dates.fileName, summary: summarizeGa4Rows(dt.rows, dimMap.dates), isSample: true, uploadedAt: nowIso },
+        pages: { fileName: SAMPLE_CSV_FIXTURES.ga4_pages.fileName, summary: summarizeGa4Rows(pg.rows, dimMap.pages), isSample: true, uploadedAt: nowIso },
+      });
+    }
+    delete csvUploadWarning[key];
+  }
+
+  function hasAnySampleLoaded() {
+    return (
+      Boolean(loadStoredCsv(LS_RAZORPAY)?.isSample) ||
+      Boolean(loadStoredCsv(LS_FD_CAMPAIGNS)?.isSample) ||
+      Boolean(loadStoredCsv(LS_FD_SUBSCRIBERS)?.isSample) ||
+      isStoreSample(loadStoredCsv(LS_GSC)) ||
+      isStoreSample(loadStoredCsv(LS_GA4))
+    );
+  }
+
+  function clearAllSampleData() {
+    if (loadStoredCsv(LS_RAZORPAY)?.isSample) saveStoredCsv(LS_RAZORPAY, null);
+    if (loadStoredCsv(LS_FD_CAMPAIGNS)?.isSample) saveStoredCsv(LS_FD_CAMPAIGNS, null);
+    if (loadStoredCsv(LS_FD_SUBSCRIBERS)?.isSample) saveStoredCsv(LS_FD_SUBSCRIBERS, null);
+    if (isStoreSample(loadStoredCsv(LS_GSC))) saveStoredCsv(LS_GSC, null);
+    if (isStoreSample(loadStoredCsv(LS_GA4))) saveStoredCsv(LS_GA4, null);
+  }
+
+  function buildConnectedSourcesHtml() {
+    const sources = (dashboardData && dashboardData.sources) || {};
+    const cards = [];
+
+    // Automatic web/news/reviews sources
+    if (sources.seo) {
+      const s = sources.seo;
+      const metrics = [];
+      if (hasVal(s.lighthouse_seo_score)) metrics.push([`${Math.round(s.lighthouse_seo_score)} / 100`, "Lighthouse SEO"]);
+      if (hasVal(s.sitemap_url_count)) metrics.push([fmtInt(s.sitemap_url_count), "Sitemap URLs"]);
+      if (hasVal(s.broken_link_count)) metrics.push([fmtInt(s.broken_link_count), "Broken Links"]);
+      cards.push({
+        tab: "seo",
+        icon: SECTION_ICONS.seo,
+        title: "Website SEO",
+        sourceLabel: "Website SEO",
+        isManual: false,
+        isSample: false,
+        updatedAt: s.collected_at || dashboardData.last_refreshed,
+        metrics,
+      });
+    }
+    if (sources.performance) {
+      const p = sources.performance;
+      const metrics = [];
+      if (hasVal(p.mobile_performance_score)) metrics.push([`${Math.round(p.mobile_performance_score)} / 100`, "Mobile"]);
+      if (hasVal(p.desktop_performance_score)) metrics.push([`${Math.round(p.desktop_performance_score)} / 100`, "Desktop"]);
+      if (hasVal(p.lcp_ms)) metrics.push([fmtMs(p.lcp_ms), "LCP"]);
+      cards.push({
+        tab: "performance",
+        icon: SECTION_ICONS.performance,
+        title: "Website Performance",
+        sourceLabel: "PageSpeed Insights",
+        isManual: false,
+        isSample: false,
+        updatedAt: p.collected_at || dashboardData.last_refreshed,
+        metrics,
+      });
+    }
+    if (sources.media_mentions) {
+      const m = sources.media_mentions;
+      const metrics = [];
+      if (hasVal(m.total_mentions_found)) metrics.push([fmtInt(m.total_mentions_found), "Mentions"]);
+      if (hasVal(m.unique_publishers_count)) metrics.push([fmtInt(m.unique_publishers_count), "Publications"]);
+      cards.push({
+        tab: "media_mentions",
+        icon: SECTION_ICONS.media_mentions,
+        title: "Press & Media Mentions",
+        sourceLabel: "Google News RSS",
+        isManual: false,
+        isSample: false,
+        updatedAt: m.collected_at || dashboardData.last_refreshed,
+        metrics,
+      });
+    }
+    if (!sources.google_reviews) {
+      cards.push({
+        tab: null,
+        icon: SECTION_ICONS.google_reviews,
+        title: "Google Reviews",
+        sourceLabel: "Google Places",
+        isManual: false,
+        isSample: false,
+        updatedAt: "",
+        emptyNote: "Not connected yet — requires PLACES_API_KEY and PLACE_ID (omitted rather than showing placeholder zeros).",
+      });
+    }
+
+    // Manual / Sample CSV sources
+    const ga4Store = loadStoredCsv(LS_GA4);
+    const ga4 = analyzeGa4Store(ga4Store);
+    const ga4Sample = isStoreSample(ga4Store);
+    cards.push({
+      tab: "ga4",
+      sampleKey: "ga4",
+      icon: SECTION_ICONS.ga4,
+      title: "Google Analytics (GA4)",
+      sourceLabel: "GA4 CSV",
+      isManual: true,
+      isSample: ga4Sample,
+      updatedAt: latestUploadedAt(ga4Store),
+      metrics: ga4 && ga4.headline
+        ? [
+            hasVal(ga4.headline.total_users) ? [fmtInt(ga4.headline.total_users), "Users"] : null,
+            hasVal(ga4.headline.total_sessions) ? [fmtInt(ga4.headline.total_sessions), "Sessions"] : null,
+            hasVal(ga4.headline.engagement_rate) ? [`${fmtNum(ga4.headline.engagement_rate, 1)}%`, "Engaged"] : null,
+          ].filter(Boolean)
+        : null,
+      emptyNote: "No GA4 CSV uploaded yet. Upload a GA4 export or load clearly labelled sample data.",
+    });
+
+    const gscStore = loadStoredCsv(LS_GSC);
+    const gsc = analyzeGscStore(gscStore);
+    const gscSample = isStoreSample(gscStore);
+    cards.push({
+      tab: "gsc",
+      sampleKey: "gsc",
+      icon: SECTION_ICONS.gsc,
+      title: "Google Search Console",
+      sourceLabel: "Search Console CSV",
+      isManual: true,
+      isSample: gscSample,
+      updatedAt: latestUploadedAt(gscStore),
+      metrics: gsc && gsc.headline
+        ? [
+            hasVal(gsc.headline.total_clicks) ? [fmtInt(gsc.headline.total_clicks), "Clicks"] : null,
+            hasVal(gsc.headline.total_impressions) ? [fmtInt(gsc.headline.total_impressions), "Impressions"] : null,
+            hasVal(gsc.headline.avg_position) ? [fmtNum(gsc.headline.avg_position, 1), "Avg Position"] : null,
+          ].filter(Boolean)
+        : null,
+      emptyNote: "No Search Console CSV uploaded yet. Upload an export or load clearly labelled sample data.",
+    });
+
+    const rpStored = loadStoredCsv(LS_RAZORPAY);
+    const rpSum = rpStored ? (rpStored.inPaise ? rpStored.summaryPaise : rpStored.summaryRupees) : null;
+    const rpSample = Boolean(rpStored && rpStored.isSample);
+    cards.push({
+      tab: "razorpay",
+      sampleKey: "razorpay",
+      icon: SECTION_ICONS.razorpay,
+      title: "Razorpay Donations",
+      sourceLabel: "Razorpay CSV",
+      isManual: true,
+      isSample: rpSample,
+      updatedAt: (rpStored && rpStored.uploadedAt) || "",
+      metrics: rpSum
+        ? [
+            hasVal(rpSum.gross_amount) ? [fmtInr(rpSum.gross_amount), "Gross"] : null,
+            hasVal(rpSum.net_amount) ? [fmtInr(rpSum.net_amount), "Net"] : null,
+            hasVal(rpSum.success_count) ? [fmtInt(rpSum.success_count), "Payments"] : null,
+          ].filter(Boolean)
+        : null,
+      emptyNote: "No Razorpay CSV uploaded yet. Upload a Payments export or load clearly labelled sample data.",
+    });
+
+    const fdCamp = loadStoredCsv(LS_FD_CAMPAIGNS);
+    const fdSub = loadStoredCsv(LS_FD_SUBSCRIBERS);
+    const fdCampSum = fdCamp ? fdCamp.summary : null;
+    const fdSubSum = fdSub ? fdSub.summary : null;
+    const fdSample = Boolean((fdCamp && fdCamp.isSample) || (fdSub && fdSub.isSample));
+    const fdUpdated = [(fdCamp && fdCamp.uploadedAt) || "", (fdSub && fdSub.uploadedAt) || ""].filter(Boolean).sort().pop() || "";
+    cards.push({
+      tab: "flodesk",
+      sampleKey: "flodesk",
+      icon: SECTION_ICONS.flodesk,
+      title: "Flodesk Email & Audience",
+      sourceLabel: "Flodesk CSV",
+      isManual: true,
+      isSample: fdSample,
+      updatedAt: fdUpdated,
+      metrics: fdCampSum || fdSubSum
+        ? [
+            fdCampSum && hasVal(fdCampSum.campaigns_count) ? [fmtInt(fdCampSum.campaigns_count), "Campaigns"] : null,
+            fdCampSum && hasVal(fdCampSum.avg_open_rate) ? [`${fmtNum(fdCampSum.avg_open_rate, 1)}%`, "Avg Open"] : null,
+            fdSubSum && hasVal(fdSubSum.total_subscribers) ? [fmtInt(fdSubSum.total_subscribers), "Subscribers"] : null,
+          ].filter(Boolean)
+        : null,
+      emptyNote: "No Flodesk CSV uploaded yet. Upload Campaigns/Subscribers exports or load clearly labelled sample data.",
+    });
+
+    const anyMissingManual = [ga4, gsc, rpSum, fdCampSum || fdSubSum].some((x) => !x);
+    const anySample = hasAnySampleLoaded();
+
+    return `
+      <section class="connected-section">
+        <div class="connected-section-head">
+          <div>
+            <h3>All Connected Platform Outputs (Automatic, Manual &amp; Sample)</h3>
+            <p class="connected-section-sub">Combines automated public collection with in-browser manual CSV imports; missing inputs stay unpopulated or clearly marked as Sample.</p>
+          </div>
+          <div class="connected-actions">
+            ${anyMissingManual ? `<button type="button" class="btn btn-secondary btn-sm" id="overall-load-all-samples">Load All Missing Samples</button>` : ""}
+            ${anySample ? `<button type="button" class="btn btn-ghost btn-sm" id="overall-clear-all-samples">Clear Sample Previews</button>` : ""}
+          </div>
+        </div>
+        <div class="connected-grid">
+          ${cards
+            .map(
+              (c) => `
+            <div class="card connected-card">
+              <div class="connected-card-top">
+                <span class="connected-card-title"><span class="tab-icon" aria-hidden="true">${c.icon || ""}</span>${escHtml(c.title)}</span>
+                ${sourceBadge({ sourceLabel: c.sourceLabel, isManual: c.isManual, isSample: c.isSample, updatedAt: c.updatedAt })}
+              </div>
+              ${
+                c.metrics && c.metrics.length
+                  ? `<div class="connected-metrics">${c.metrics.map(([val, lbl]) => `<div class="connected-metric-item"><strong>${escHtml(val)}</strong><span>${escHtml(lbl)}</span></div>`).join("")}</div>`
+                  : `<p class="connected-empty-note">${escHtml(c.emptyNote || "Not connected yet.")}</p>`
+              }
+              <div>
+                ${updatedLine(c.updatedAt, c.isManual, c.isSample)}
+                <div class="connected-actions" style="margin-top:6px;">
+                  ${c.tab ? `<button type="button" class="btn btn-secondary btn-sm connected-open-tab" data-open-tab="${escHtml(c.tab)}">${c.metrics ? "Open Tab" : "Upload CSV"}</button>` : ""}
+                  ${c.sampleKey && !c.metrics ? `<button type="button" class="btn btn-ghost btn-sm connected-load-sample" data-sample-key="${escHtml(c.sampleKey)}">Load Sample Data</button>` : ""}
+                </div>
+              </div>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function bindConnectedSourcesEvents(container) {
+    container.querySelectorAll(".connected-open-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-open-tab");
+        if (target) selectTab(target);
+      });
+    });
+    container.querySelectorAll(".connected-load-sample").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        loadSampleForSource(btn.getAttribute("data-sample-key"));
+        renderActiveTab();
+      });
+    });
+    const loadAllBtn = document.getElementById("overall-load-all-samples");
+    if (loadAllBtn) {
+      loadAllBtn.addEventListener("click", () => {
+        if (!analyzeGa4Store(loadStoredCsv(LS_GA4))) loadSampleForSource("ga4");
+        if (!analyzeGscStore(loadStoredCsv(LS_GSC))) loadSampleForSource("gsc");
+        if (!loadStoredCsv(LS_RAZORPAY)) loadSampleForSource("razorpay");
+        if (!loadStoredCsv(LS_FD_CAMPAIGNS) && !loadStoredCsv(LS_FD_SUBSCRIBERS)) loadSampleForSource("flodesk");
+        renderActiveTab();
+      });
+    }
+    const clearAllBtn = document.getElementById("overall-clear-all-samples");
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener("click", () => {
+        clearAllSampleData();
+        renderActiveTab();
+      });
+    }
+  }
+
+  // -------------------------------------------------------------------------
   // Manual CSV Uploads: GA4, GSC, Razorpay & Flodesk (100% browser-only, NO PII stored)
   // -------------------------------------------------------------------------
 
@@ -2799,18 +3225,19 @@
     const inPaise = stored ? Boolean(stored.inPaise) : false;
     const summary = stored ? (inPaise ? stored.summaryPaise : stored.summaryRupees) : null;
     const rpSource = "Razorpay CSV";
+    const rpSample = Boolean(stored && stored.isSample);
     const rpUpdatedAt = (stored && stored.uploadedAt) || "";
 
     const kpis = [];
     if (summary) {
-      if (hasVal(summary.gross_amount)) kpis.push(kpiCard({ label: "Gross Donations", value: fmtInr(summary.gross_amount), metricKey: "rp_gross_amount", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
-      if (hasVal(summary.net_amount)) kpis.push(kpiCard({ label: "Net Settled Amount", value: fmtInr(summary.net_amount), metricKey: "rp_net_amount", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
-      if (hasVal(summary.success_count)) kpis.push(kpiCard({ label: "Successful Payments", value: fmtInt(summary.success_count), metricKey: "rp_success_count", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
-      if (hasVal(summary.avg_donation)) kpis.push(kpiCard({ label: "Average Donation", value: fmtInr(summary.avg_donation), metricKey: "rp_avg_donation", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
-      if (hasVal(summary.success_rate)) kpis.push(kpiCard({ label: "Payment Success Rate", value: `${fmtNum(summary.success_rate, 1)}%`, metricKey: "rp_success_rate", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
-      if (hasVal(summary.failed_refunded)) kpis.push(kpiCard({ label: "Failed / Refunded", value: fmtInt(summary.failed_refunded), metricKey: "rp_failed_refunded", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
-      if (hasVal(summary.fees_tax)) kpis.push(kpiCard({ label: "Total Fees & Tax", value: fmtInr(summary.fees_tax), metricKey: "rp_fees_tax", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
-      if (hasVal(summary.unique_donors)) kpis.push(kpiCard({ label: "Unique Donors", value: fmtInt(summary.unique_donors), metricKey: "rp_unique_donors", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.gross_amount)) kpis.push(kpiCard({ label: "Gross Donations", value: fmtInr(summary.gross_amount), metricKey: "rp_gross_amount", isManual: true, isSample: rpSample, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.net_amount)) kpis.push(kpiCard({ label: "Net Settled Amount", value: fmtInr(summary.net_amount), metricKey: "rp_net_amount", isManual: true, isSample: rpSample, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.success_count)) kpis.push(kpiCard({ label: "Successful Payments", value: fmtInt(summary.success_count), metricKey: "rp_success_count", isManual: true, isSample: rpSample, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.avg_donation)) kpis.push(kpiCard({ label: "Average Donation", value: fmtInr(summary.avg_donation), metricKey: "rp_avg_donation", isManual: true, isSample: rpSample, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.success_rate)) kpis.push(kpiCard({ label: "Payment Success Rate", value: `${fmtNum(summary.success_rate, 1)}%`, metricKey: "rp_success_rate", isManual: true, isSample: rpSample, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.failed_refunded)) kpis.push(kpiCard({ label: "Failed / Refunded", value: fmtInt(summary.failed_refunded), metricKey: "rp_failed_refunded", isManual: true, isSample: rpSample, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.fees_tax)) kpis.push(kpiCard({ label: "Total Fees & Tax", value: fmtInr(summary.fees_tax), metricKey: "rp_fees_tax", isManual: true, isSample: rpSample, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.unique_donors)) kpis.push(kpiCard({ label: "Unique Donors", value: fmtInt(summary.unique_donors), metricKey: "rp_unique_donors", isManual: true, isSample: rpSample, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
     }
 
     const hasDateChart = summary && Array.isArray(summary.date_series) && summary.date_series.length > 0;
@@ -2828,7 +3255,7 @@
         <div class="card table-card">
           <div class="chart-header" style="margin-bottom:4px;">
             <h3>Payments Summary (${Math.min(rows.length, 25)} of ${fmtInt(summary.row_count)} rows)</h3>
-            ${sourceBadge({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}
+            ${sourceBadge({ sourceLabel: rpSource, isManual: true, isSample: rpSample, updatedAt: rpUpdatedAt })}
           </div>
           <div class="table-wrap">
             <table>
@@ -2866,13 +3293,14 @@
           <div class="section-title-row">
             <span class="section-icon" aria-hidden="true">${SECTION_ICONS.razorpay}</span>
             <h2>Razorpay Donations &amp; Payments</h2>
-            ${sourceBadge({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}
+            ${sourceBadge({ sourceLabel: rpSource, isManual: true, isSample: rpSample, updatedAt: rpUpdatedAt })}
           </div>
           <p class="section-subtitle">Manual CSV export upload (processed in-browser; never auto-refreshed).</p>
-          ${renderProvenanceLine({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}
+          ${renderProvenanceLine({ sourceLabel: rpSource, isManual: true, isSample: rpSample, updatedAt: rpUpdatedAt })}
         </div>
       </div>
 
+      ${rpSample ? renderSampleBanner("Razorpay") : ""}
       <div class="privacy-banner">
         <strong>Privacy Guard:</strong> Donor names, email addresses, phone numbers, and personal notes are stripped immediately on upload and are never stored, charted, or displayed.
       </div>
@@ -2880,14 +3308,15 @@
 
       <div class="upload-zone" id="rp-upload-zone">
         <h3>${stored ? `Loaded: ${escHtml(stored.fileName)} (${fmtInt(stored.rowCount)} rows)` : "Upload Razorpay Payments CSV"}</h3>
-        <p>${rpUpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(rpUpdatedAt))}</strong> · ` : ""}Drag &amp; drop your Razorpay Transactions/Payments <code>.csv</code> export here, or select a file. Supports columns like <code>amount</code>, <code>status</code>, <code>method</code>, <code>created_at</code>, <code>fee</code>, <code>tax</code>.</p>
+        <p>${rpUpdatedAt ? `${rpSample ? "Sample loaded" : "Last uploaded"}: <strong>${escHtml(fmtDate(rpUpdatedAt))}</strong> · ` : ""}Drag &amp; drop your Razorpay Transactions/Payments <code>.csv</code> export here, or select a file. Supports columns like <code>amount</code>, <code>status</code>, <code>method</code>, <code>created_at</code>, <code>fee</code>, <code>tax</code>.</p>
         <div class="upload-actions">
           <label class="btn btn-primary" for="rp-csv-input">Choose CSV File</label>
           <input type="file" id="rp-csv-input" accept=".csv,text/csv" hidden />
+          ${!stored ? `<button type="button" class="btn btn-secondary" id="rp-sample-btn">Load Sample Data</button>` : ""}
           ${
             stored
               ? `<button type="button" class="btn btn-secondary" id="rp-unit-toggle">${inPaise ? "Mode: Paise (÷100)" : "Mode: Rupees (₹)"}</button>
-                 <button type="button" class="btn btn-ghost" id="rp-clear-btn">Clear Uploaded CSV</button>`
+                 <button type="button" class="btn btn-ghost" id="rp-clear-btn">${rpSample ? "Clear Sample Data" : "Clear Uploaded CSV"}</button>`
               : ""
           }
         </div>
@@ -2899,12 +3328,12 @@
           ? `<div class="chart-grid">
               ${
                 hasDateChart
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Donations Over Time</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}${infoButton("rp_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="rp-trend-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Donations Over Time</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: rpSource, isManual: true, isSample: rpSample, updatedAt: rpUpdatedAt })}${infoButton("rp_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="rp-trend-chart"></canvas></div></div>`
                   : ""
               }
               ${
                 hasMethodChart
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Payment Method Mix</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}${infoButton("rp_methods")}</span></div><div class="chart-canvas-wrap"><canvas id="rp-method-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Payment Method Mix</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: rpSource, isManual: true, isSample: rpSample, updatedAt: rpUpdatedAt })}${infoButton("rp_methods")}</span></div><div class="chart-canvas-wrap"><canvas id="rp-method-chart"></canvas></div></div>`
                   : ""
               }
             </div>`
@@ -2942,6 +3371,13 @@
       }
     );
 
+    const rpSampleBtn = document.getElementById("rp-sample-btn");
+    if (rpSampleBtn) {
+      rpSampleBtn.addEventListener("click", () => {
+        loadSampleForSource("razorpay");
+        renderActiveTab();
+      });
+    }
     const toggleBtn = document.getElementById("rp-unit-toggle");
     if (toggleBtn && stored) {
       toggleBtn.addEventListener("click", () => {
@@ -2994,23 +3430,26 @@
     const subSum = subStored ? subStored.summary : null;
     const campSource = "Flodesk Campaigns CSV";
     const subSource = "Flodesk Subscribers CSV";
+    const campSample = Boolean(campStored && campStored.isSample);
+    const subSample = Boolean(subStored && subStored.isSample);
+    const fdAnySample = campSample || subSample;
     const campUpdatedAt = (campStored && campStored.uploadedAt) || "";
     const subUpdatedAt = (subStored && subStored.uploadedAt) || "";
     const fdLatestAt = [campUpdatedAt, subUpdatedAt].filter(Boolean).sort().pop() || "";
 
     const kpis = [];
     if (campSum) {
-      kpis.push(kpiCard({ label: "Email Campaigns", value: fmtInt(campSum.campaigns_count), metricKey: "fd_campaigns_count", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
-      if (hasVal(campSum.total_sent)) kpis.push(kpiCard({ label: "Total Emails Sent", value: fmtInt(campSum.total_sent), metricKey: "fd_emails_sent", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
-      if (hasVal(campSum.avg_open_rate)) kpis.push(kpiCard({ label: "Avg Open Rate", value: `${fmtNum(campSum.avg_open_rate, 1)}%`, metricKey: "fd_open_rate", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
-      if (hasVal(campSum.avg_click_rate)) kpis.push(kpiCard({ label: "Avg Click Rate", value: `${fmtNum(campSum.avg_click_rate, 1)}%`, metricKey: "fd_click_rate", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
-      if (hasVal(campSum.ctor)) kpis.push(kpiCard({ label: "Click-to-Open Rate", value: `${fmtNum(campSum.ctor, 1)}%`, metricKey: "fd_ctor", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
-      if (hasVal(campSum.avg_unsub_rate)) kpis.push(kpiCard({ label: "Avg Unsubscribe Rate", value: `${fmtNum(campSum.avg_unsub_rate, 2)}%`, metricKey: "fd_unsub_rate", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      kpis.push(kpiCard({ label: "Email Campaigns", value: fmtInt(campSum.campaigns_count), metricKey: "fd_campaigns_count", isManual: true, isSample: campSample, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.total_sent)) kpis.push(kpiCard({ label: "Total Emails Sent", value: fmtInt(campSum.total_sent), metricKey: "fd_emails_sent", isManual: true, isSample: campSample, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.avg_open_rate)) kpis.push(kpiCard({ label: "Avg Open Rate", value: `${fmtNum(campSum.avg_open_rate, 1)}%`, metricKey: "fd_open_rate", isManual: true, isSample: campSample, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.avg_click_rate)) kpis.push(kpiCard({ label: "Avg Click Rate", value: `${fmtNum(campSum.avg_click_rate, 1)}%`, metricKey: "fd_click_rate", isManual: true, isSample: campSample, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.ctor)) kpis.push(kpiCard({ label: "Click-to-Open Rate", value: `${fmtNum(campSum.ctor, 1)}%`, metricKey: "fd_ctor", isManual: true, isSample: campSample, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.avg_unsub_rate)) kpis.push(kpiCard({ label: "Avg Unsubscribe Rate", value: `${fmtNum(campSum.avg_unsub_rate, 2)}%`, metricKey: "fd_unsub_rate", isManual: true, isSample: campSample, sourceLabel: campSource, updatedAt: campUpdatedAt }));
     }
     if (subSum) {
-      kpis.push(kpiCard({ label: "Total Subscribers", value: fmtInt(subSum.total_subscribers), metricKey: "fd_sub_total", isManual: true, sourceLabel: subSource, updatedAt: subUpdatedAt }));
-      if (hasVal(subSum.active_subscribers)) kpis.push(kpiCard({ label: "Active Subscribers", value: fmtInt(subSum.active_subscribers), metricKey: "fd_sub_active", isManual: true, sourceLabel: subSource, updatedAt: subUpdatedAt }));
-      if (hasVal(subSum.inactive_subscribers)) kpis.push(kpiCard({ label: "Unsubscribed / Bounced", value: fmtInt(subSum.inactive_subscribers), metricKey: "fd_sub_inactive", isManual: true, sourceLabel: subSource, updatedAt: subUpdatedAt }));
+      kpis.push(kpiCard({ label: "Total Subscribers", value: fmtInt(subSum.total_subscribers), metricKey: "fd_sub_total", isManual: true, isSample: subSample, sourceLabel: subSource, updatedAt: subUpdatedAt }));
+      if (hasVal(subSum.active_subscribers)) kpis.push(kpiCard({ label: "Active Subscribers", value: fmtInt(subSum.active_subscribers), metricKey: "fd_sub_active", isManual: true, isSample: subSample, sourceLabel: subSource, updatedAt: subUpdatedAt }));
+      if (hasVal(subSum.inactive_subscribers)) kpis.push(kpiCard({ label: "Unsubscribed / Bounced", value: fmtInt(subSum.inactive_subscribers), metricKey: "fd_sub_inactive", isManual: true, isSample: subSample, sourceLabel: subSource, updatedAt: subUpdatedAt }));
     }
 
     const hasCampChart = campSum && campSum.campaigns.some((c) => hasVal(c.open_rate) || hasVal(c.click_rate));
@@ -3028,7 +3467,7 @@
         <div class="card table-card">
           <div class="chart-header" style="margin-bottom:4px;">
             <h3>Flodesk Campaigns (${rows.length})</h3>
-            ${sourceBadge({ sourceLabel: campSource, isManual: true, updatedAt: campUpdatedAt })}
+            ${sourceBadge({ sourceLabel: campSource, isManual: true, isSample: campSample, updatedAt: campUpdatedAt })}
           </div>
           <div class="table-wrap">
             <table>
@@ -3066,13 +3505,15 @@
           <div class="section-title-row">
             <span class="section-icon" aria-hidden="true">${SECTION_ICONS.flodesk}</span>
             <h2>Flodesk Email &amp; Audience</h2>
-            ${sourceBadge({ sourceLabel: "Flodesk CSV", isManual: true, updatedAt: fdLatestAt })}
+            ${sourceBadge({ sourceLabel: "Flodesk CSV", isManual: true, isSample: fdAnySample, updatedAt: fdLatestAt })}
           </div>
           <p class="section-subtitle">Manual CSV export upload (processed in-browser; never auto-refreshed).</p>
-          ${renderProvenanceLine({ sourceLabel: "Flodesk CSV", isManual: true, updatedAt: fdLatestAt })}
+          ${renderProvenanceLine({ sourceLabel: "Flodesk CSV", isManual: true, isSample: fdAnySample, updatedAt: fdLatestAt })}
         </div>
+        ${!campStored && !subStored ? `<button type="button" class="btn btn-secondary" id="fd-sample-btn">Load Sample Data</button>` : ""}
       </div>
 
+      ${fdAnySample ? renderSampleBanner("Flodesk") : ""}
       <div class="privacy-banner">
         <strong>Privacy Guard:</strong> Individual subscriber emails and names are never stored or displayed; only aggregate counts, segment totals, and monthly trends are kept.
       </div>
@@ -3081,7 +3522,7 @@
       <div class="upload-grid-two">
         <div class="upload-zone" id="fd-camp-zone">
           <h3>${campStored ? `Campaigns: ${escHtml(campStored.fileName)}` : "Upload Flodesk Campaigns CSV"}</h3>
-          <p>${campUpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(campUpdatedAt))}</strong> · ` : ""}Columns supported: <code>name</code>/<code>subject</code>, <code>sent_at</code>, <code>recipients</code>, <code>opens</code>, <code>open_rate</code>, <code>clicks</code>, <code>click_rate</code>.</p>
+          <p>${campUpdatedAt ? `${campSample ? "Sample loaded" : "Last uploaded"}: <strong>${escHtml(fmtDate(campUpdatedAt))}</strong> · ` : ""}Columns supported: <code>name</code>/<code>subject</code>, <code>sent_at</code>, <code>recipients</code>, <code>opens</code>, <code>open_rate</code>, <code>clicks</code>, <code>click_rate</code>.</p>
           <div class="upload-actions">
             <label class="btn btn-primary" for="fd-camp-input">Choose Campaigns CSV</label>
             <input type="file" id="fd-camp-input" accept=".csv,text/csv" hidden />
@@ -3091,7 +3532,7 @@
 
         <div class="upload-zone" id="fd-sub-zone">
           <h3>${subStored ? `Subscribers: ${escHtml(subStored.fileName)}` : "Upload Flodesk Subscribers CSV"}</h3>
-          <p>${subUpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(subUpdatedAt))}</strong> · ` : ""}Columns supported: <code>status</code>, <code>segments</code>/<code>tags</code>, <code>created_at</code>/<code>opted_in_at</code> (emails stripped on upload).</p>
+          <p>${subUpdatedAt ? `${subSample ? "Sample loaded" : "Last uploaded"}: <strong>${escHtml(fmtDate(subUpdatedAt))}</strong> · ` : ""}Columns supported: <code>status</code>, <code>segments</code>/<code>tags</code>, <code>created_at</code>/<code>opted_in_at</code> (emails stripped on upload).</p>
           <div class="upload-actions">
             <label class="btn btn-primary" for="fd-sub-input">Choose Subscribers CSV</label>
             <input type="file" id="fd-sub-input" accept=".csv,text/csv" hidden />
@@ -3106,17 +3547,17 @@
           ? `<div class="chart-grid">
               ${
                 hasCampChart
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Campaign Open &amp; Click Rates</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: campSource, isManual: true, updatedAt: campUpdatedAt })}${infoButton("fd_campaign_chart")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-camp-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Campaign Open &amp; Click Rates</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: campSource, isManual: true, isSample: campSample, updatedAt: campUpdatedAt })}${infoButton("fd_campaign_chart")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-camp-chart"></canvas></div></div>`
                   : ""
               }
               ${
                 hasSegChart
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Audience Segment Mix</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: subSource, isManual: true, updatedAt: subUpdatedAt })}${infoButton("fd_segment_chart")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-seg-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Audience Segment Mix</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: subSource, isManual: true, isSample: subSample, updatedAt: subUpdatedAt })}${infoButton("fd_segment_chart")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-seg-chart"></canvas></div></div>`
                   : ""
               }
               ${
                 hasSubGrowth
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Subscriber Sign-ups by Month</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: subSource, isManual: true, updatedAt: subUpdatedAt })}${infoButton("fd_sub_growth")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-sub-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Subscriber Sign-ups by Month</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: subSource, isManual: true, isSample: subSample, updatedAt: subUpdatedAt })}${infoButton("fd_sub_growth")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-sub-chart"></canvas></div></div>`
                   : ""
               }
             </div>`
@@ -3172,6 +3613,13 @@
       }
     );
 
+    const fdSampleBtn = document.getElementById("fd-sample-btn");
+    if (fdSampleBtn) {
+      fdSampleBtn.addEventListener("click", () => {
+        loadSampleForSource("flodesk");
+        renderActiveTab();
+      });
+    }
     const cClear = document.getElementById("fd-camp-clear");
     if (cClear) cClear.addEventListener("click", () => { delete csvUploadWarning.flodesk; saveStoredCsv(LS_FD_CAMPAIGNS, null); renderActiveTab(); });
     const sClear = document.getElementById("fd-sub-clear");
@@ -3302,7 +3750,7 @@
     return { headline, dates, queries, pages, devices, countries };
   }
 
-  function renderGscTable(title, metricKey, summary, dimLabel, updatedAt = "") {
+  function renderGscTable(title, metricKey, summary, dimLabel, updatedAt = "", isSample = false) {
     if (!summary || !summary.items || summary.items.length === 0) return "";
     const rows = summary.items.slice(0, 20);
     const showClicks = rows.some((r) => hasVal(r.clicks));
@@ -3314,7 +3762,7 @@
       <div class="card table-card">
         <div class="chart-header" style="margin-bottom:4px;">
           <h3>${escHtml(title)} (${rows.length})</h3>
-          <span class="kpi-badges">${sourceBadge({ sourceLabel: "Search Console CSV", isManual: true, updatedAt })}${infoButton(metricKey)}</span>
+          <span class="kpi-badges">${sourceBadge({ sourceLabel: "Search Console CSV", isManual: true, isSample, updatedAt })}${infoButton(metricKey)}</span>
         </div>
         <div class="table-wrap">
           <table>
@@ -3351,16 +3799,18 @@
     const gsc = analyzeGscStore(store);
     const loadedTypes = Object.entries(store).filter(([, v]) => v && Array.isArray(v.rows));
     const gscSource = "Search Console CSV";
+    const gscSample = isStoreSample(store);
     const gscUpdatedAt = latestUploadedAt(store);
     const gscTime = (k) => (store[k] && store[k].uploadedAt) || gscUpdatedAt;
+    const gscIsSample = (k) => Boolean((store[k] && store[k].isSample) || gscSample);
 
     const kpis = [];
     if (gsc && gsc.headline) {
       const h = gsc.headline;
-      if (hasVal(h.total_clicks)) kpis.push(kpiCard({ label: "Total Search Clicks", value: fmtInt(h.total_clicks), metricKey: "gsc_clicks", isManual: true, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
-      if (hasVal(h.total_impressions)) kpis.push(kpiCard({ label: "Total Impressions", value: fmtInt(h.total_impressions), metricKey: "gsc_impressions", isManual: true, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
-      if (hasVal(h.avg_ctr)) kpis.push(kpiCard({ label: "Average CTR", value: `${fmtNum(h.avg_ctr, 2)}%`, metricKey: "gsc_ctr", isManual: true, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
-      if (hasVal(h.avg_position)) kpis.push(kpiCard({ label: "Average Position", value: fmtNum(h.avg_position, 1), metricKey: "gsc_position", isManual: true, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
+      if (hasVal(h.total_clicks)) kpis.push(kpiCard({ label: "Total Search Clicks", value: fmtInt(h.total_clicks), metricKey: "gsc_clicks", isManual: true, isSample: gscSample, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
+      if (hasVal(h.total_impressions)) kpis.push(kpiCard({ label: "Total Impressions", value: fmtInt(h.total_impressions), metricKey: "gsc_impressions", isManual: true, isSample: gscSample, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
+      if (hasVal(h.avg_ctr)) kpis.push(kpiCard({ label: "Average CTR", value: `${fmtNum(h.avg_ctr, 2)}%`, metricKey: "gsc_ctr", isManual: true, isSample: gscSample, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
+      if (hasVal(h.avg_position)) kpis.push(kpiCard({ label: "Average Position", value: fmtNum(h.avg_position, 1), metricKey: "gsc_position", isManual: true, isSample: gscSample, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
     }
 
     const hasDateChart = gsc && gsc.dates && gsc.dates.items.length > 0;
@@ -3373,17 +3823,18 @@
           <div class="section-title-row">
             <span class="section-icon" aria-hidden="true">${SECTION_ICONS.gsc}</span>
             <h2>Google Search Console</h2>
-            ${sourceBadge({ sourceLabel: gscSource, isManual: true, updatedAt: gscUpdatedAt })}
+            ${sourceBadge({ sourceLabel: gscSource, isManual: true, isSample: gscSample, updatedAt: gscUpdatedAt })}
           </div>
           <p class="section-subtitle">Manual CSV export upload from Google Search Console → Performance → Export → Download CSV (never auto-refreshed).</p>
-          ${renderProvenanceLine({ sourceLabel: gscSource, isManual: true, updatedAt: gscUpdatedAt })}
+          ${renderProvenanceLine({ sourceLabel: gscSource, isManual: true, isSample: gscSample, updatedAt: gscUpdatedAt })}
         </div>
       </div>
+      ${gscSample ? renderSampleBanner("Search Console") : ""}
       ${renderSchemaWarning("gsc")}
 
       <div class="upload-zone" id="gsc-upload-zone">
         <h3>${loadedTypes.length ? `Loaded ${loadedTypes.length} GSC Dataset(s)` : "Upload Google Search Console CSV Exports"}</h3>
-        <p>${gscUpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(gscUpdatedAt))}</strong> · ` : ""}Select or drop one or more exported CSV files (<code>Queries.csv</code>, <code>Pages.csv</code>, <code>Dates.csv</code> / <code>Chart.csv</code>, <code>Devices.csv</code>, <code>Countries.csv</code>). Types are auto-detected.</p>
+        <p>${gscUpdatedAt ? `${gscSample ? "Sample loaded" : "Last uploaded"}: <strong>${escHtml(fmtDate(gscUpdatedAt))}</strong> · ` : ""}Select or drop one or more exported CSV files (<code>Queries.csv</code>, <code>Pages.csv</code>, <code>Dates.csv</code> / <code>Chart.csv</code>, <code>Devices.csv</code>, <code>Countries.csv</code>). Types are auto-detected.</p>
         ${
           loadedTypes.length
             ? `<div class="gsc-file-pills">
@@ -3399,7 +3850,8 @@
         <div class="upload-actions">
           <label class="btn btn-primary" for="gsc-csv-input">Choose GSC CSV File(s)</label>
           <input type="file" id="gsc-csv-input" accept=".csv,text/csv" multiple hidden />
-          ${loadedTypes.length ? `<button type="button" class="btn btn-ghost" id="gsc-clear-btn">Clear All GSC CSVs</button>` : ""}
+          ${!loadedTypes.length ? `<button type="button" class="btn btn-secondary" id="gsc-sample-btn">Load Sample Data</button>` : ""}
+          ${loadedTypes.length ? `<button type="button" class="btn btn-ghost" id="gsc-clear-btn">${gscSample ? "Clear Sample Data" : "Clear All GSC CSVs"}</button>` : ""}
         </div>
       </div>
 
@@ -3407,15 +3859,15 @@
       ${
         hasDateChart || hasQueryChart || hasDeviceChart
           ? `<div class="chart-grid">
-              ${hasDateChart ? `<div class="card chart-card"><div class="chart-header"><h3>Search Clicks &amp; Impressions Over Time</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: gscSource, isManual: true, updatedAt: gscTime("dates") })}${infoButton("gsc_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-trend-chart"></canvas></div></div>` : ""}
-              ${hasQueryChart ? `<div class="card chart-card"><div class="chart-header"><h3>Top Queries by Clicks</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: gscSource, isManual: true, updatedAt: gscTime("queries") })}${infoButton("gsc_queries")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-queries-chart"></canvas></div></div>` : ""}
-              ${hasDeviceChart ? `<div class="card chart-card"><div class="chart-header"><h3>Clicks by Device</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: gscSource, isManual: true, updatedAt: gscTime("devices") })}${infoButton("gsc_devices")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-devices-chart"></canvas></div></div>` : ""}
+              ${hasDateChart ? `<div class="card chart-card"><div class="chart-header"><h3>Search Clicks &amp; Impressions Over Time</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: gscSource, isManual: true, isSample: gscIsSample("dates"), updatedAt: gscTime("dates") })}${infoButton("gsc_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-trend-chart"></canvas></div></div>` : ""}
+              ${hasQueryChart ? `<div class="card chart-card"><div class="chart-header"><h3>Top Queries by Clicks</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: gscSource, isManual: true, isSample: gscIsSample("queries"), updatedAt: gscTime("queries") })}${infoButton("gsc_queries")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-queries-chart"></canvas></div></div>` : ""}
+              ${hasDeviceChart ? `<div class="card chart-card"><div class="chart-header"><h3>Clicks by Device</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: gscSource, isManual: true, isSample: gscIsSample("devices"), updatedAt: gscTime("devices") })}${infoButton("gsc_devices")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-devices-chart"></canvas></div></div>` : ""}
             </div>`
           : ""
       }
-      ${gsc ? renderGscTable("Top Search Queries", "gsc_queries", gsc.queries, "Query", gscTime("queries")) : ""}
-      ${gsc ? renderGscTable("Top Landing Pages", "gsc_pages", gsc.pages, "Page URL", gscTime("pages")) : ""}
-      ${gsc ? renderGscTable("Top Countries", "gsc_countries", gsc.countries, "Country", gscTime("countries")) : ""}
+      ${gsc ? renderGscTable("Top Search Queries", "gsc_queries", gsc.queries, "Query", gscTime("queries"), gscIsSample("queries")) : ""}
+      ${gsc ? renderGscTable("Top Landing Pages", "gsc_pages", gsc.pages, "Page URL", gscTime("pages"), gscIsSample("pages")) : ""}
+      ${gsc ? renderGscTable("Top Countries", "gsc_countries", gsc.countries, "Country", gscTime("countries"), gscIsSample("countries")) : ""}
     `;
 
     const handleFiles = async (fileList) => {
@@ -3468,6 +3920,13 @@
       });
     });
 
+    const gscSampleBtn = document.getElementById("gsc-sample-btn");
+    if (gscSampleBtn) {
+      gscSampleBtn.addEventListener("click", () => {
+        loadSampleForSource("gsc");
+        renderActiveTab();
+      });
+    }
     const clearBtn = document.getElementById("gsc-clear-btn");
     if (clearBtn) {
       clearBtn.addEventListener("click", () => {
@@ -3606,18 +4065,20 @@
     const ga4 = analyzeGa4Store(store);
     const loadedTypes = Object.entries(store).filter(([, v]) => v && v.summary);
     const ga4Source = "GA4 CSV";
+    const ga4Sample = isStoreSample(store);
     const ga4UpdatedAt = latestUploadedAt(store);
     const ga4Time = (k) => (store[k] && store[k].uploadedAt) || ga4UpdatedAt;
+    const ga4IsSample = (k) => Boolean((store[k] && store[k].isSample) || ga4Sample);
 
     const kpis = [];
     if (ga4 && ga4.headline) {
       const h = ga4.headline;
-      if (hasVal(h.total_users)) kpis.push(kpiCard({ label: "Website Users", value: fmtInt(h.total_users), metricKey: "ga4_users", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
-      if (hasVal(h.total_sessions)) kpis.push(kpiCard({ label: "Sessions", value: fmtInt(h.total_sessions), metricKey: "ga4_sessions", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
-      if (hasVal(h.total_engaged)) kpis.push(kpiCard({ label: "Engaged Sessions", value: fmtInt(h.total_engaged), metricKey: "ga4_engaged_sessions", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
-      if (hasVal(h.engagement_rate)) kpis.push(kpiCard({ label: "Engagement Rate", value: `${fmtNum(h.engagement_rate, 1)}%`, metricKey: "ga4_engagement_rate", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
-      if (hasVal(h.total_views)) kpis.push(kpiCard({ label: "Pageviews", value: fmtInt(h.total_views), metricKey: "ga4_views", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
-      if (hasVal(h.total_conversions)) kpis.push(kpiCard({ label: "Key Events / Conversions", value: fmtInt(h.total_conversions), metricKey: "ga4_conversions", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.total_users)) kpis.push(kpiCard({ label: "Website Users", value: fmtInt(h.total_users), metricKey: "ga4_users", isManual: true, isSample: ga4Sample, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.total_sessions)) kpis.push(kpiCard({ label: "Sessions", value: fmtInt(h.total_sessions), metricKey: "ga4_sessions", isManual: true, isSample: ga4Sample, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.total_engaged)) kpis.push(kpiCard({ label: "Engaged Sessions", value: fmtInt(h.total_engaged), metricKey: "ga4_engaged_sessions", isManual: true, isSample: ga4Sample, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.engagement_rate)) kpis.push(kpiCard({ label: "Engagement Rate", value: `${fmtNum(h.engagement_rate, 1)}%`, metricKey: "ga4_engagement_rate", isManual: true, isSample: ga4Sample, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.total_views)) kpis.push(kpiCard({ label: "Pageviews", value: fmtInt(h.total_views), metricKey: "ga4_views", isManual: true, isSample: ga4Sample, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.total_conversions)) kpis.push(kpiCard({ label: "Key Events / Conversions", value: fmtInt(h.total_conversions), metricKey: "ga4_conversions", isManual: true, isSample: ga4Sample, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
     }
 
     const hasChannelChart = ga4 && ga4.channels && ga4.channels.items.some((i) => hasVal(i.sessions));
@@ -3628,7 +4089,7 @@
         ? `<div class="card table-card">
             <div class="chart-header" style="margin-bottom:4px;">
               <h3>Top Pages (${Math.min(ga4.pages.items.length, 20)})</h3>
-              <span class="kpi-badges">${sourceBadge({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4Time("pages") })}${infoButton("ga4_pages")}</span>
+              <span class="kpi-badges">${sourceBadge({ sourceLabel: ga4Source, isManual: true, isSample: ga4IsSample("pages"), updatedAt: ga4Time("pages") })}${infoButton("ga4_pages")}</span>
             </div>
             <div class="table-wrap">
               <table>
@@ -3657,17 +4118,18 @@
           <div class="section-title-row">
             <span class="section-icon" aria-hidden="true">${SECTION_ICONS.ga4}</span>
             <h2>Google Analytics (GA4)</h2>
-            ${sourceBadge({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4UpdatedAt })}
+            ${sourceBadge({ sourceLabel: ga4Source, isManual: true, isSample: ga4Sample, updatedAt: ga4UpdatedAt })}
           </div>
           <p class="section-subtitle">Manual CSV export upload from GA4 → Reports → Export CSV (handles GA4 comment headers automatically; never auto-refreshed).</p>
-          ${renderProvenanceLine({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4UpdatedAt })}
+          ${renderProvenanceLine({ sourceLabel: ga4Source, isManual: true, isSample: ga4Sample, updatedAt: ga4UpdatedAt })}
         </div>
       </div>
+      ${ga4Sample ? renderSampleBanner("Google Analytics (GA4)") : ""}
       ${renderSchemaWarning("ga4")}
 
       <div class="upload-zone" id="ga4-upload-zone">
         <h3>${loadedTypes.length ? `Loaded ${loadedTypes.length} GA4 Dataset(s)` : "Upload Google Analytics (GA4) CSV Exports"}</h3>
-        <p>${ga4UpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(ga4UpdatedAt))}</strong> · ` : ""}Select or drop GA4 CSV exports (Traffic Acquisition / Channels, Pages &amp; Screens, or Daily Overview). Supports columns like <code>Session default channel group</code>, <code>Page path</code>, <code>Sessions</code>, <code>Active users</code>, <code>Engaged sessions</code>, <code>Views</code>.</p>
+        <p>${ga4UpdatedAt ? `${ga4Sample ? "Sample loaded" : "Last uploaded"}: <strong>${escHtml(fmtDate(ga4UpdatedAt))}</strong> · ` : ""}Select or drop GA4 CSV exports (Traffic Acquisition / Channels, Pages &amp; Screens, or Daily Overview). Supports columns like <code>Session default channel group</code>, <code>Page path</code>, <code>Sessions</code>, <code>Active users</code>, <code>Engaged sessions</code>, <code>Views</code>.</p>
         ${
           loadedTypes.length
             ? `<div class="gsc-file-pills">
@@ -3683,7 +4145,8 @@
         <div class="upload-actions">
           <label class="btn btn-primary" for="ga4-csv-input">Choose GA4 CSV File(s)</label>
           <input type="file" id="ga4-csv-input" accept=".csv,text/csv" multiple hidden />
-          ${loadedTypes.length ? `<button type="button" class="btn btn-ghost" id="ga4-clear-btn">Clear GA4 CSVs</button>` : ""}
+          ${!loadedTypes.length ? `<button type="button" class="btn btn-secondary" id="ga4-sample-btn">Load Sample Data</button>` : ""}
+          ${loadedTypes.length ? `<button type="button" class="btn btn-ghost" id="ga4-clear-btn">${ga4Sample ? "Clear Sample Data" : "Clear GA4 CSVs"}</button>` : ""}
         </div>
       </div>
 
@@ -3691,8 +4154,8 @@
       ${
         hasChannelChart || hasDateChart
           ? `<div class="chart-grid">
-              ${hasChannelChart ? `<div class="card chart-card"><div class="chart-header"><h3>Sessions by Acquisition Channel</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4Time("channels") })}${infoButton("ga4_channels")}</span></div><div class="chart-canvas-wrap"><canvas id="ga4-channels-chart"></canvas></div></div>` : ""}
-              ${hasDateChart ? `<div class="card chart-card"><div class="chart-header"><h3>Sessions Over Time</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4Time("dates") })}${infoButton("ga4_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="ga4-trend-chart"></canvas></div></div>` : ""}
+              ${hasChannelChart ? `<div class="card chart-card"><div class="chart-header"><h3>Sessions by Acquisition Channel</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: ga4Source, isManual: true, isSample: ga4IsSample("channels"), updatedAt: ga4Time("channels") })}${infoButton("ga4_channels")}</span></div><div class="chart-canvas-wrap"><canvas id="ga4-channels-chart"></canvas></div></div>` : ""}
+              ${hasDateChart ? `<div class="card chart-card"><div class="chart-header"><h3>Sessions Over Time</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: ga4Source, isManual: true, isSample: ga4IsSample("dates"), updatedAt: ga4Time("dates") })}${infoButton("ga4_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="ga4-trend-chart"></canvas></div></div>` : ""}
             </div>`
           : ""
       }
@@ -3755,6 +4218,13 @@
       });
     });
 
+    const ga4SampleBtn = document.getElementById("ga4-sample-btn");
+    if (ga4SampleBtn) {
+      ga4SampleBtn.addEventListener("click", () => {
+        loadSampleForSource("ga4");
+        renderActiveTab();
+      });
+    }
     const clearBtn = document.getElementById("ga4-clear-btn");
     if (clearBtn) {
       clearBtn.addEventListener("click", () => {
@@ -3863,7 +4333,16 @@
     }
   }
 
+  function selectTab(tabId) {
+    if (!tabId) return;
+    activeTabId = tabId;
+    if (currentTabs.length) renderTabs(currentTabs);
+    renderActiveTab();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function renderTabs(tabs) {
+    currentTabs = tabs;
     const bar = document.getElementById("tab-bar");
     bar.innerHTML = "";
     tabs.forEach((tab) => {
@@ -3878,9 +4357,7 @@
       btn.innerHTML = `${iconHtml}<span>${escHtml(tab.label)}</span>${tab.stale ? ` <span class="tab-stale-pill">Cached</span>` : ""}`;
       btn.addEventListener("click", () => {
         if (activeTabId === tab.id) return;
-        activeTabId = tab.id;
-        renderTabs(tabs);
-        renderActiveTab();
+        selectTab(tab.id);
       });
       bar.appendChild(btn);
     });
