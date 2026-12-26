@@ -528,17 +528,20 @@ def test_topic_classification_media_mentions_and_alerts():
 def test_redact_keys_masks_url_api_keys(caplog):
     with caplog.at_level("WARNING", logger="cws_collector"):
         collect.logger.warning(
-            "Request error for %s: failed with %s",
+            "Request error for %s: failed with %s (raw body key=%s)",
             "https://www.googleapis.com/youtube/v3/channels?part=snippet&key=AIzaFakeSecret123",
             "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?key=AIzaAnother456&strategy=mobile",
+            "AIzaSyDummyKeyForFilterTest1234567890",
         )
 
     assert len(caplog.records) == 1
     msg = caplog.records[0].getMessage()
     assert "AIzaFakeSecret123" not in msg
     assert "AIzaAnother456" not in msg
+    assert "AIzaSyDummyKeyForFilterTest1234567890" not in msg
     assert "&key=REDACTED" in msg
     assert "?key=REDACTED&strategy=mobile" in msg
+    assert "AIzaREDACTED" in msg
 
 
 def test_check_ssl_certificate_uses_certifi_bundle():

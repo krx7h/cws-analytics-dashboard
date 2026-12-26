@@ -2925,10 +2925,13 @@
       row.push(field.trim());
       if (row.some((c) => c !== "")) rows.push(row);
     }
-    if (rows.length < 2) return { headers: [], rows: [] };
+    if (rows.length === 0) return { headers: [], rows: [] };
     const headers = rows[0].map((h) =>
       h.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")
     );
+    if (rows.length < 2) {
+      return { headers: headers.filter(Boolean), rows: [] };
+    }
     const parsed = rows.slice(1).map((vals) => {
       const obj = {};
       headers.forEach((h, idx) => {
@@ -2937,6 +2940,16 @@
       return obj;
     });
     return { headers: headers.filter(Boolean), rows: parsed };
+  }
+
+  function csvFailureReason(headers, rowCount, sourceLabel, mismatchMsg) {
+    if (!headers || headers.length === 0) {
+      return "No readable CSV header row found (file is empty or invalid).";
+    }
+    if (rowCount === 0) {
+      return `File contains headers only and 0 data rows — check your ${sourceLabel} export.`;
+    }
+    return mismatchMsg;
   }
 
   function renderSchemaWarning(tabKey) {
@@ -3204,6 +3217,7 @@
     inputEl.addEventListener("change", () => {
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
+      inputEl.value = "";
       file.text().then((txt) => onParsed(parseCsvWithMeta(txt), file.name));
     });
     zoneEl.addEventListener("dragover", (e) => {
@@ -3351,7 +3365,7 @@
         if (!summaryRupees) {
           csvUploadWarning.razorpay = {
             fileName,
-            reason: "No expected Razorpay payment columns matched.",
+            reason: csvFailureReason(headers, rows.length, "Razorpay date range", "No expected Razorpay payment columns matched."),
             foundHeaders: headers,
             expected: ["amount", "status", "method", "created_at", "fee", "tax"],
           };
@@ -3577,7 +3591,7 @@
         if (!summary) {
           csvUploadWarning.flodesk = {
             fileName,
-            reason: "No expected Flodesk campaign columns matched.",
+            reason: csvFailureReason(headers, rows.length, "Flodesk", "No expected Flodesk campaign columns matched."),
             foundHeaders: headers,
             expected: ["name", "subject", "recipients", "open_rate", "click_rate"],
           };
@@ -3600,7 +3614,7 @@
         if (!summary) {
           csvUploadWarning.flodesk = {
             fileName,
-            reason: "No expected Flodesk subscriber columns matched.",
+            reason: csvFailureReason(headers, rows.length, "Flodesk", "No expected Flodesk subscriber columns matched."),
             foundHeaders: headers,
             expected: ["status", "segments", "tags", "created_at", "opted_in_at"],
           };
@@ -3870,26 +3884,41 @@
       ${gsc ? renderGscTable("Top Countries", "gsc_countries", gsc.countries, "Country", gscTime("countries"), gscIsSample("countries")) : ""}
     `;
 
+    const gscDimCols = {
+      queries: ["top_queries", "query", "queries", "keyword"],
+      pages: ["top_pages", "page", "pages", "url", "landing_page"],
+      dates: ["date", "dates"],
+      devices: ["device", "devices"],
+      countries: ["country", "countries"],
+    };
+
     const handleFiles = async (fileList) => {
       const nextStore = { ...(loadStoredCsv(LS_GSC) || {}) };
-      let anyMatched = false;
-      let lastUnmatched = null;
+      const unmatched = [];
       for (const file of Array.from(fileList || [])) {
         const text = await file.text();
         const { headers, rows } = parseCsvWithMeta(text);
         const kind = detectGscCsvType(rows);
-        if (kind) {
-          anyMatched = true;
+        const summary = kind ? summarizeGscRows(rows, gscDimCols[kind]) : null;
+        const hasMetrics = Boolean(
+          summary &&
+            (hasVal(summary.total_clicks) ||
+              hasVal(summary.total_impressions) ||
+              hasVal(summary.avg_ctr) ||
+              hasVal(summary.avg_position))
+        );
+        if (kind && hasMetrics) {
           nextStore[kind] = { fileName: file.name, rows, uploadedAt: new Date().toISOString() };
         } else {
-          lastUnmatched = { fileName: file.name, headers };
+          unmatched.push({ fileName: file.name, headers, rowCount: rows.length, kind });
         }
       }
-      if (!anyMatched && lastUnmatched) {
+      if (unmatched.length > 0) {
+        const last = unmatched[unmatched.length - 1];
         csvUploadWarning.gsc = {
-          fileName: lastUnmatched.fileName,
-          reason: "Could not detect Search Console CSV type.",
-          foundHeaders: lastUnmatched.headers,
+          fileName: unmatched.map((u) => u.fileName).join(", "),
+          reason: csvFailureReason(last.headers, last.rowCount, "Search Console", "Could not detect Search Console CSV type or required metric columns."),
+          foundHeaders: last.headers,
           expected: ["top_queries", "top_pages", "date", "device", "country"],
         };
       } else {
@@ -3901,7 +3930,12 @@
 
     const gscZone = document.getElementById("gsc-upload-zone");
     const gscInput = document.getElementById("gsc-csv-input");
-    gscInput.addEventListener("change", () => handleFiles(gscInput.files));
+    gscInput.addEventListener("change", () => {
+      const files = Array.from(gscInput.files || []);
+      if (!files.length) return;
+      gscInput.value = "";
+      handleFiles(files);
+    });
     gscZone.addEventListener("dragover", (e) => { e.preventDefault(); gscZone.classList.add("drag-over"); });
     gscZone.addEventListener("dragleave", () => gscZone.classList.remove("drag-over"));
     gscZone.addEventListener("drop", (e) => {
@@ -4164,8 +4198,7 @@
 
     const handleGa4Files = async (fileList) => {
       const nextStore = { ...(loadStoredCsv(LS_GA4) || {}) };
-      let anyMatched = false;
-      let lastUnmatched = null;
+      const unmatched = [];
       const dimMap = {
         channels: ["session_default_channel_group", "default_channel_group", "channel", "session_source_medium", "source_medium"],
         pages: ["page_path_and_screen_class", "page_path", "page_title", "page_location"],
@@ -4177,17 +4210,17 @@
         const kind = detectGa4CsvType(headers);
         const summary = kind ? summarizeGa4Rows(rows, dimMap[kind]) : null;
         if (kind && summary) {
-          anyMatched = true;
           nextStore[kind] = { fileName: file.name, summary, uploadedAt: new Date().toISOString() };
         } else {
-          lastUnmatched = { fileName: file.name, headers };
+          unmatched.push({ fileName: file.name, headers, rowCount: rows.length });
         }
       }
-      if (!anyMatched && lastUnmatched) {
+      if (unmatched.length > 0) {
+        const last = unmatched[unmatched.length - 1];
         csvUploadWarning.ga4 = {
-          fileName: lastUnmatched.fileName,
-          reason: "No expected GA4 metric columns matched.",
-          foundHeaders: lastUnmatched.headers,
+          fileName: unmatched.map((u) => u.fileName).join(", "),
+          reason: csvFailureReason(last.headers, last.rowCount, "GA4", "No expected GA4 metric columns matched."),
+          foundHeaders: last.headers,
           expected: ["sessions", "active_users", "total_users", "views", "engaged_sessions"],
         };
       } else {
@@ -4199,7 +4232,12 @@
 
     const ga4Zone = document.getElementById("ga4-upload-zone");
     const ga4Input = document.getElementById("ga4-csv-input");
-    ga4Input.addEventListener("change", () => handleGa4Files(ga4Input.files));
+    ga4Input.addEventListener("change", () => {
+      const files = Array.from(ga4Input.files || []);
+      if (!files.length) return;
+      ga4Input.value = "";
+      handleGa4Files(files);
+    });
     ga4Zone.addEventListener("dragover", (e) => { e.preventDefault(); ga4Zone.classList.add("drag-over"); });
     ga4Zone.addEventListener("dragleave", () => ga4Zone.classList.remove("drag-over"));
     ga4Zone.addEventListener("drop", (e) => {

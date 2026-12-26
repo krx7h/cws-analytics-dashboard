@@ -380,3 +380,46 @@ def test_all_manual_upload_routes_valid_and_changed_columns(page, tmp_path):
     assert not local_failures
     assert not pg_errors
     assert not console_errors
+
+
+def test_header_only_and_mixed_multifile_csv_validation(page, tmp_path):
+    pg, pg_errors, console_errors, local_failures = page
+
+    # 1. Header-only Razorpay CSV preserves found headers & explains 0 data rows
+    rp_headers_only = tmp_path / "rp_empty_rows.csv"
+    rp_headers_only.write_text("id,created_at,amount,status\n", encoding="utf-8")
+    pg.locator("#tab-bar [role='tab']", has_text="Razorpay").click()
+    pg.locator("#rp-csv-input").set_input_files(str(rp_headers_only))
+    pg.wait_for_selector(".schema-warn-card", timeout=5000)
+    warn_text = pg.locator(".schema-warn-card").inner_text()
+    assert "0 data rows" in warn_text
+    assert "Found headers: id, created_at, amount, status" in warn_text
+
+    # Re-selecting the exact same filename after fixing on disk triggers change & clears warning
+    rp_headers_only.write_text(
+        "id,created_at,amount,status\npay_Reup1,2026-12-20T10:00:00Z,1500,captured\n",
+        encoding="utf-8",
+    )
+    pg.locator("#rp-csv-input").set_input_files(str(rp_headers_only))
+    pg.wait_for_selector(".kpi-card .manual-badge", timeout=5000)
+    assert pg.locator(".schema-warn-card").count() == 0
+    assert "₹1,500" in pg.locator("#tab-panels").inner_text()
+
+    # 2. Mixed multi-file GSC upload (1 valid + 1 invalid) imports valid file AND keeps warning
+    gsc_ok = tmp_path / "Queries.csv"
+    gsc_ok.write_text(
+        "Top queries,Clicks,Impressions,CTR,Position\ncws wildlife,90,600,15%,2.0\n",
+        encoding="utf-8",
+    )
+    gsc_bad = tmp_path / "BadGsc.csv"
+    gsc_bad.write_text("Top queries,RandomCol\ncws,foo\n", encoding="utf-8")
+    pg.locator("#tab-bar [role='tab']", has_text="Search Console").click()
+    pg.locator("#gsc-csv-input").set_input_files([str(gsc_ok), str(gsc_bad)])
+    pg.wait_for_selector(".kpi-card .manual-badge", timeout=5000)
+    assert pg.locator(".schema-warn-card").is_visible()
+    assert "BadGsc.csv" in pg.locator(".schema-warn-card").inner_text()
+    assert "Search Console CSV · Manual" in pg.locator("#tab-panels").inner_text()
+
+    assert not local_failures
+    assert not pg_errors
+    assert not console_errors
