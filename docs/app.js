@@ -596,7 +596,51 @@
     return `<button type="button" class="info-btn" data-metric-key="${escHtml(metricKey)}" aria-label="Definition: ${escHtml(METRIC_DEFINITIONS[metricKey].title)}">i</button>`;
   }
 
-  function kpiCard({ label, value, metricKey, subHtml = "", delta = null, deltaSuffix = "", isManual = false }) {
+  function sourceBadge({ sourceLabel = "", isManual = false, updatedAt = "" } = {}) {
+    const label = sourceLabel || (isManual ? "Manual CSV" : "Public Data");
+    const modeText = isManual ? "Manual" : "Auto";
+    const timeTitle = updatedAt
+      ? ` · ${isManual ? "Last uploaded" : "Last refreshed"}: ${fmtDate(updatedAt)}`
+      : "";
+    const title = `Source: ${label} · ${isManual ? "Manual CSV upload" : "Automatic daily refresh"}${timeTitle}`;
+    return `<span class="source-badge ${isManual ? "manual-badge" : "auto-badge"}" title="${escHtml(title)}">${escHtml(label)} · ${modeText}</span>`;
+  }
+
+  function updatedLine(updatedAt, isManual = false) {
+    if (!updatedAt) return "";
+    return `<div class="kpi-sub kpi-updated">${isManual ? "Uploaded" : "Refreshed"}: ${escHtml(fmtDate(updatedAt))}</div>`;
+  }
+
+  function renderProvenanceLine({ sourceLabel, isManual = false, updatedAt = "" }) {
+    const modeDesc = isManual ? "Manual CSV upload (in-browser)" : "Automatic daily refresh (06:00 IST)";
+    const timeStr = updatedAt
+      ? ` · <span>${isManual ? "Last uploaded" : "Last refreshed"}: <strong>${escHtml(fmtDate(updatedAt))}</strong></span>`
+      : "";
+    return `<div class="source-meta-line">${sourceBadge({ sourceLabel, isManual, updatedAt })}<span>${escHtml(modeDesc)}</span>${timeStr}</div>`;
+  }
+
+  function latestUploadedAt(store) {
+    if (!store || typeof store !== "object") return "";
+    let best = "";
+    for (const entry of Object.values(store)) {
+      if (entry && entry.uploadedAt && (!best || entry.uploadedAt > best)) {
+        best = entry.uploadedAt;
+      }
+    }
+    return best;
+  }
+
+  function kpiCard({
+    label,
+    value,
+    metricKey,
+    subHtml = "",
+    delta = null,
+    deltaSuffix = "",
+    isManual = false,
+    sourceLabel = "",
+    updatedAt = "",
+  }) {
     let deltaBlock = "";
     if (hasVal(delta)) {
       const sign = delta > 0 ? "+" : "";
@@ -608,13 +652,14 @@
         <div class="kpi-top">
           <span class="kpi-label">${escHtml(label)}</span>
           <span class="kpi-badges">
-            ${isManual ? `<span class="manual-badge">Manual</span>` : ""}
+            ${sourceBadge({ sourceLabel, isManual, updatedAt })}
             ${infoButton(metricKey)}
           </span>
         </div>
         <div class="kpi-value">${escHtml(value)}</div>
         ${deltaBlock}
         ${subHtml ? `<div class="kpi-sub">${subHtml}</div>` : ""}
+        ${updatedLine(updatedAt, isManual)}
       </div>
     `;
   }
@@ -625,7 +670,7 @@
     return { cls: "status-fail", stroke: "var(--fail)", label: "Poor" };
   }
 
-  function renderGauge(label, score, metricKey) {
+  function renderGauge(label, score, metricKey, { sourceLabel = "PageSpeed Insights", isManual = false, updatedAt = "" } = {}) {
     if (!hasVal(score)) return "";
     const radius = 42;
     const circ = 2 * Math.PI * radius;
@@ -647,6 +692,8 @@
           ${infoButton(metricKey)}
         </div>
         <span class="status-pill ${tone.cls}">${tone.label}</span>
+        ${sourceBadge({ sourceLabel, isManual, updatedAt })}
+        ${updatedLine(updatedAt, isManual)}
       </div>
     `;
   }
@@ -1135,6 +1182,12 @@
       ? (archiveMonth && archiveMonth.label) || dashboardData.current_month_label || "Current Month"
       : "Recent 10 Posts";
 
+    const overallUpdatedAt = dashboardData.last_refreshed || "";
+    const grUpdatedAt =
+      (dashboardData.sources && dashboardData.sources.google_reviews && dashboardData.sources.google_reviews.collected_at) ||
+      overallUpdatedAt;
+    const overallSource = "Social Platforms";
+
     const kpis = [];
 
     if (hasVal(overall.combined_followers)) {
@@ -1144,6 +1197,8 @@
           value: fmtInt(overall.combined_followers),
           metricKey: "combined_followers",
           subHtml: `<span class="audience-note">Not unique audience</span>`,
+          sourceLabel: overallSource,
+          updatedAt: overallUpdatedAt,
         })
       );
     }
@@ -1153,6 +1208,8 @@
           label: "Total Published Posts",
           value: fmtInt(overall.total_published_posts),
           metricKey: "total_published_posts",
+          sourceLabel: overallSource,
+          updatedAt: overallUpdatedAt,
         })
       );
     }
@@ -1162,6 +1219,8 @@
           label: isMonthly ? `Interactions (${periodLabel})` : "Recent Interactions (All Platforms)",
           value: fmtInt(overall.total_interactions),
           metricKey: "total_interactions",
+          sourceLabel: overallSource,
+          updatedAt: overallUpdatedAt,
         })
       );
     }
@@ -1171,6 +1230,8 @@
           label: isMonthly ? `Video Views (${periodLabel})` : "Recent Video Views (All Platforms)",
           value: fmtInt(overall.total_views),
           metricKey: "total_views",
+          sourceLabel: overallSource,
+          updatedAt: overallUpdatedAt,
         })
       );
     }
@@ -1180,6 +1241,8 @@
           label: "Avg Interactions / Post (Mean)",
           value: fmtNum(overall.avg_interactions_per_post, 1),
           metricKey: "avg_interactions",
+          sourceLabel: overallSource,
+          updatedAt: overallUpdatedAt,
         })
       );
     }
@@ -1189,6 +1252,8 @@
           label: "Avg Public Engagement Rate",
           value: `${fmtNum(overall.avg_engagement_rate, 2)}%`,
           metricKey: "engagement_rate",
+          sourceLabel: overallSource,
+          updatedAt: overallUpdatedAt,
         })
       );
     }
@@ -1204,6 +1269,8 @@
           subHtml: hasVal(gr.total_reviews)
             ? `${fmtInt(gr.total_reviews)} public reviews`
             : "",
+          sourceLabel: "Google Places",
+          updatedAt: grUpdatedAt,
         })
       );
     }
@@ -1221,7 +1288,10 @@
     if (comp.length > 0) {
       tableHtml = `
         <div class="card table-card">
-          <h3>Platform Breakdown (${escHtml(periodLabel)})</h3>
+          <div class="chart-header" style="margin-bottom:4px;">
+            <h3>Platform Breakdown (${escHtml(periodLabel)})</h3>
+            <span class="kpi-badges">${sourceBadge({ sourceLabel: overallSource, updatedAt: overallUpdatedAt })}</span>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1268,6 +1338,7 @@
             <h2>Overall Public Reach</h2>
           </div>
           <p class="section-subtitle">Cross-platform summary (${escHtml(periodLabel)}) from currently available public sources.</p>
+          ${renderProvenanceLine({ sourceLabel: overallSource, updatedAt: overallUpdatedAt })}
         </div>
       </div>
       ${renderSubtabControlsHtml()}
@@ -1282,7 +1353,7 @@
             <div class="card chart-card">
               <div class="chart-header">
                 <h3>${escHtml(c.title)}</h3>
-                ${infoButton(c.metricKey)}
+                <span class="kpi-badges">${sourceBadge({ sourceLabel: overallSource, updatedAt: overallUpdatedAt })}${infoButton(c.metricKey)}</span>
               </div>
               <div class="chart-canvas-wrap"><canvas id="${escHtml(c.id)}"></canvas></div>
             </div>`
@@ -1299,7 +1370,7 @@
     }
   }
 
-  function renderPostHighlight(post, kind) {
+  function renderPostHighlight(post, kind, { sourceLabel = "", updatedAt = "" } = {}) {
     if (!post) return "";
     const isBest = kind === "best";
     const stats = [];
@@ -1313,11 +1384,14 @@
 
     return `
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span class="highlight-badge ${isBest ? "badge-best" : "badge-low"}">
             ${isBest ? "Best-Performing Post" : "Lowest-Performing Post"}
           </span>
-          ${infoButton(isBest ? "best_post" : "lowest_post")}
+          <span class="kpi-badges">
+            ${sourceBadge({ sourceLabel, updatedAt })}
+            ${infoButton(isBest ? "best_post" : "lowest_post")}
+          </span>
         </div>
         <p class="highlight-title">
           ${
@@ -1327,6 +1401,7 @@
           }
         </p>
         <div class="highlight-meta">${stats.map((s) => `<span>${escHtml(s)}</span>`).join("")}</div>
+        ${updatedLine(updatedAt, false)}
       </div>
     `;
   }
@@ -1340,9 +1415,22 @@
       ? (archiveMonth && archiveMonth.sources && archiveMonth.sources[platKey]) || basePlatform.monthly || basePlatform
       : basePlatform;
     const scopeTag = isMonthly ? p.month_label || (archiveMonth && archiveMonth.label) || "Current Month" : "Last 10";
+    const sourceLabel =
+      platKey === "youtube"
+        ? basePlatform.source_mode === "public_rss"
+          ? "YouTube RSS"
+          : "YouTube API"
+        : platKey === "instagram"
+        ? "Instagram Public"
+        : platKey === "linkedin"
+        ? "LinkedIn Public"
+        : basePlatform.label || platKey;
+    const platUpdatedAt = basePlatform.collected_at || dashboardData.last_refreshed || "";
 
     const kpis = [];
-    const add = (cond, cfg) => { if (cond) kpis.push(kpiCard(cfg)); };
+    const add = (cond, cfg) => {
+      if (cond) kpis.push(kpiCard({ sourceLabel, updatedAt: platUpdatedAt, ...cfg }));
+    };
 
     add(hasVal(p.followers), {
       label: platKey === "youtube" ? "Subscribers" : "Followers",
@@ -1428,8 +1516,9 @@
 
     const postsTilesHtml = posts.length
       ? `
-      <div class="posts-section-head">
+      <div class="posts-section-head" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <h3>${isMonthly ? `Posts in ${escHtml(scopeTag)} (${posts.length})` : `Recent Posts (${posts.length})`}</h3>
+        ${sourceBadge({ sourceLabel, updatedAt: platUpdatedAt })}
       </div>
       <div class="post-tiles-grid">
         ${posts
@@ -1485,6 +1574,7 @@
             ${p.profile_url ? `<a href="${escHtml(p.profile_url)}" target="_blank" rel="noopener noreferrer">${escHtml(p.profile_url)}</a>` : ""}
             ${p.source_mode === "public_rss" ? ` · Collected via public RSS feed (add <code>YOUTUBE_API_KEY</code> for likes, comments &amp; exact counts)` : ""}
           </p>
+          ${renderProvenanceLine({ sourceLabel, updatedAt: platUpdatedAt })}
         </div>
       </div>
       ${renderSubtabControlsHtml()}
@@ -1501,7 +1591,7 @@
       ${kpis.length ? `<div class="kpi-grid">${kpis.join("")}</div>` : ""}
       ${
         p.best_post || p.lowest_post
-          ? `<div class="highlight-grid">${renderPostHighlight(p.best_post, "best")}${renderPostHighlight(p.lowest_post, "lowest")}</div>`
+          ? `<div class="highlight-grid">${renderPostHighlight(p.best_post, "best", { sourceLabel, updatedAt: platUpdatedAt })}${renderPostHighlight(p.lowest_post, "lowest", { sourceLabel, updatedAt: platUpdatedAt })}</div>`
           : ""
       }
       ${
@@ -1512,7 +1602,7 @@
             <div class="card chart-card">
               <div class="chart-header">
                 <h3>${escHtml(c.title)}</h3>
-                ${infoButton(c.metricKey)}
+                <span class="kpi-badges">${sourceBadge({ sourceLabel, updatedAt: platUpdatedAt })}${infoButton(c.metricKey)}</span>
               </div>
               <div class="chart-canvas-wrap"><canvas id="${escHtml(c.id)}"></canvas></div>
             </div>`
@@ -1530,6 +1620,8 @@
   }
 
   function renderGoogleReviewsTab(container, gr) {
+    const grSource = "Google Places";
+    const grUpdatedAt = gr.collected_at || dashboardData.last_refreshed || "";
     const kpis = [];
     if (hasVal(gr.rating)) {
       kpis.push(
@@ -1538,6 +1630,8 @@
           value: `${fmtNum(gr.rating, 1)} / 5.0`,
           metricKey: "google_rating",
           delta: hasVal(gr.rating_trend) ? gr.rating_trend : null,
+          sourceLabel: grSource,
+          updatedAt: grUpdatedAt,
         })
       );
     }
@@ -1548,6 +1642,8 @@
           value: fmtInt(gr.total_reviews),
           metricKey: "total_reviews",
           delta: hasVal(gr.review_count_growth) ? gr.review_count_growth : null,
+          sourceLabel: grSource,
+          updatedAt: grUpdatedAt,
         })
       );
     }
@@ -1557,6 +1653,8 @@
           label: "Review Count Growth",
           value: `${gr.review_count_growth > 0 ? "+" : ""}${fmtInt(gr.review_count_growth)}`,
           metricKey: "review_count_growth",
+          sourceLabel: grSource,
+          updatedAt: grUpdatedAt,
         })
       );
     }
@@ -1566,6 +1664,8 @@
           label: "Rating Trend",
           value: `${gr.rating_trend > 0 ? "+" : ""}${fmtNum(gr.rating_trend, 2)}`,
           metricKey: "rating_trend",
+          sourceLabel: grSource,
+          updatedAt: grUpdatedAt,
         })
       );
     }
@@ -1584,6 +1684,7 @@
             ${escHtml(gr.place_name || "Centre for Wildlife Studies")}
             ${gr.maps_url ? ` · <a href="${escHtml(gr.maps_url)}" target="_blank" rel="noopener noreferrer">View on Google Maps</a>` : ""}
           </p>
+          ${renderProvenanceLine({ sourceLabel: grSource, updatedAt: grUpdatedAt })}
         </div>
       </div>
       ${
@@ -1598,7 +1699,7 @@
               <div class="card chart-card">
                 <div class="chart-header">
                   <h3>Rating &amp; Review Count Trend</h3>
-                  ${infoButton("rating_trend")}
+                  <span class="kpi-badges">${sourceBadge({ sourceLabel: grSource, updatedAt: grUpdatedAt })}${infoButton("rating_trend")}</span>
                 </div>
                 <div class="chart-canvas-wrap"><canvas id="gr-trend-chart"></canvas></div>
               </div>
@@ -1912,6 +2013,12 @@
   }
 
   function renderSeoTab(container, seo) {
+    const seoSource = "Website SEO";
+    const seoUpdatedAt = seo.collected_at || dashboardData.last_refreshed || "";
+    const perfUpdatedAt =
+      (dashboardData.sources && dashboardData.sources.performance && dashboardData.sources.performance.collected_at) ||
+      seoUpdatedAt;
+
     const kpis = [];
     if (hasVal(seo.sitemap_url_count)) {
       kpis.push(
@@ -1919,6 +2026,8 @@
           label: "Sitemap URLs",
           value: fmtInt(seo.sitemap_url_count),
           metricKey: "sitemap",
+          sourceLabel: seoSource,
+          updatedAt: seoUpdatedAt,
         })
       );
     }
@@ -1928,6 +2037,8 @@
           label: "Crawlable Pages",
           value: fmtInt(seo.crawlable_page_count),
           metricKey: "crawlable_page_count",
+          sourceLabel: seoSource,
+          updatedAt: seoUpdatedAt,
         })
       );
     }
@@ -1937,6 +2048,8 @@
           label: "Homepage Internal Links",
           value: fmtInt(seo.internal_link_count),
           metricKey: "internal_link_count",
+          sourceLabel: seoSource,
+          updatedAt: seoUpdatedAt,
         })
       );
     }
@@ -1946,6 +2059,8 @@
           label: "Homepage External Links",
           value: fmtInt(seo.external_link_count),
           metricKey: "external_link_count",
+          sourceLabel: seoSource,
+          updatedAt: seoUpdatedAt,
         })
       );
     }
@@ -1955,6 +2070,8 @@
           label: "Image Alt Coverage",
           value: `${fmtNum(seo.image_alt_coverage, 1)}%`,
           metricKey: "image_alt_coverage",
+          sourceLabel: seoSource,
+          updatedAt: seoUpdatedAt,
         })
       );
     }
@@ -1962,14 +2079,17 @@
     const checks = buildSeoChecksList(seo);
     const fixes = buildSeoFixList(seo);
     const gaugeHtml = hasVal(seo.lighthouse_seo_score)
-      ? `<div class="gauge-grid">${renderGauge("Lighthouse SEO", seo.lighthouse_seo_score, "lighthouse_seo_score")}</div>`
+      ? `<div class="gauge-grid">${renderGauge("Lighthouse SEO", seo.lighthouse_seo_score, "lighthouse_seo_score", { sourceLabel: "PageSpeed Insights", updatedAt: perfUpdatedAt })}</div>`
       : "";
 
     const fixCardHtml = fixes.length
       ? `
       <div class="card seo-fix-card">
         <div class="seo-fix-header">
-          <h3>Actionable Developer Fix List (${fixes.length})</h3>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3>Actionable Developer Fix List (${fixes.length})</h3>
+            ${sourceBadge({ sourceLabel: seoSource, updatedAt: seoUpdatedAt })}
+          </div>
           <button type="button" class="btn btn-secondary" id="copy-seo-fixes-btn">Copy Fix Checklist</button>
         </div>
         <ol class="seo-fix-list">
@@ -2001,6 +2121,7 @@
             <h2>Website SEO Audit</h2>
           </div>
           <p class="section-subtitle"><a href="${escHtml(seo.url || "https://cwsindia.org/")}" target="_blank" rel="noopener noreferrer">${escHtml(seo.url || "https://cwsindia.org/")}</a></p>
+          ${renderProvenanceLine({ sourceLabel: seoSource, updatedAt: seoUpdatedAt })}
         </div>
       </div>
       ${
@@ -2013,7 +2134,10 @@
       ${kpis.length ? `<div class="kpi-grid">${kpis.join("")}</div>` : ""}
       ${fixCardHtml}
       <div class="card table-card">
-        <h3>SEO Health Checks</h3>
+        <div class="chart-header" style="margin-bottom:4px;">
+          <h3>SEO Health Checks</h3>
+          <span class="kpi-badges">${sourceBadge({ sourceLabel: seoSource, updatedAt: seoUpdatedAt })}</span>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -2062,15 +2186,17 @@
   }
 
   function renderMediaMentionsTab(container, mm) {
+    const mmSource = "Google News RSS";
+    const mmUpdatedAt = mm.collected_at || dashboardData.last_refreshed || "";
     const kpis = [];
     if (hasVal(mm.total_mentions_found)) {
-      kpis.push(kpiCard({ label: "Total Mentions Found", value: fmtInt(mm.total_mentions_found), metricKey: "mm_total" }));
+      kpis.push(kpiCard({ label: "Total Mentions Found", value: fmtInt(mm.total_mentions_found), metricKey: "mm_total", sourceLabel: mmSource, updatedAt: mmUpdatedAt }));
     }
     if (hasVal(mm.current_month_mentions)) {
-      kpis.push(kpiCard({ label: "Mentions This Month", value: fmtInt(mm.current_month_mentions), metricKey: "mm_month" }));
+      kpis.push(kpiCard({ label: "Mentions This Month", value: fmtInt(mm.current_month_mentions), metricKey: "mm_month", sourceLabel: mmSource, updatedAt: mmUpdatedAt }));
     }
     if (hasVal(mm.unique_publishers_count)) {
-      kpis.push(kpiCard({ label: "Unique Publications (Recent)", value: fmtInt(mm.unique_publishers_count), metricKey: "mm_pubs" }));
+      kpis.push(kpiCard({ label: "Unique Publications (Recent)", value: fmtInt(mm.unique_publishers_count), metricKey: "mm_pubs", sourceLabel: mmSource, updatedAt: mmUpdatedAt }));
     }
 
     const pubs = Array.isArray(mm.top_publishers) ? mm.top_publishers : [];
@@ -2084,6 +2210,7 @@
             <h2>Press &amp; Media Mentions</h2>
           </div>
           <p class="section-subtitle">Public news coverage via Google News RSS (${escHtml(mm.query || "Centre for Wildlife Studies")}).</p>
+          ${renderProvenanceLine({ sourceLabel: mmSource, updatedAt: mmUpdatedAt })}
         </div>
       </div>
       ${
@@ -2098,7 +2225,7 @@
               <div class="card chart-card">
                 <div class="chart-header">
                   <h3>Top Publications Covering CWS</h3>
-                  ${infoButton("mm_pubs")}
+                  <span class="kpi-badges">${sourceBadge({ sourceLabel: mmSource, updatedAt: mmUpdatedAt })}${infoButton("mm_pubs")}</span>
                 </div>
                 <div class="chart-canvas-wrap"><canvas id="mm-pubs-chart"></canvas></div>
               </div>
@@ -2108,7 +2235,10 @@
       ${
         mentions.length
           ? `<div class="card table-card">
-              <h3>Recent News Articles (${mentions.length})</h3>
+              <div class="chart-header" style="margin-bottom:4px;">
+                <h3>Recent News Articles (${mentions.length})</h3>
+                <span class="kpi-badges">${sourceBadge({ sourceLabel: mmSource, updatedAt: mmUpdatedAt })}</span>
+              </div>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -2155,15 +2285,20 @@
   }
 
   function renderPerformanceTab(container, perf) {
+    const perfSource = "PageSpeed Insights";
+    const perfUpdatedAt = perf.collected_at || dashboardData.last_refreshed || "";
+    const gaugeOpts = { sourceLabel: perfSource, updatedAt: perfUpdatedAt };
     const gauges = [
-      renderGauge("Mobile Performance", perf.mobile_performance_score, "mobile_performance_score"),
-      renderGauge("Desktop Performance", perf.desktop_performance_score, "desktop_performance_score"),
-      renderGauge("Accessibility", perf.lighthouse_accessibility_score, "lighthouse_accessibility_score"),
-      renderGauge("Best Practices", perf.lighthouse_best_practices_score, "lighthouse_best_practices_score"),
+      renderGauge("Mobile Performance", perf.mobile_performance_score, "mobile_performance_score", gaugeOpts),
+      renderGauge("Desktop Performance", perf.desktop_performance_score, "desktop_performance_score", gaugeOpts),
+      renderGauge("Accessibility", perf.lighthouse_accessibility_score, "lighthouse_accessibility_score", gaugeOpts),
+      renderGauge("Best Practices", perf.lighthouse_best_practices_score, "lighthouse_best_practices_score", gaugeOpts),
     ].filter(Boolean);
 
     const kpis = [];
-    const add = (cond, cfg) => { if (cond) kpis.push(kpiCard(cfg)); };
+    const add = (cond, cfg) => {
+      if (cond) kpis.push(kpiCard({ sourceLabel: perfSource, updatedAt: perfUpdatedAt, ...cfg }));
+    };
 
     add(hasVal(perf.page_load_time_ms), {
       label: "Page Load / Interactive",
@@ -2257,6 +2392,7 @@
             <h2>Website Performance</h2>
           </div>
           <p class="section-subtitle">Google PageSpeed Insights (Lighthouse) metrics for <a href="${escHtml(perf.url || "https://cwsindia.org/")}" target="_blank" rel="noopener noreferrer">${escHtml(perf.url || "https://cwsindia.org/")}</a></p>
+          ${renderProvenanceLine({ sourceLabel: perfSource, updatedAt: perfUpdatedAt })}
         </div>
       </div>
       ${
@@ -2272,7 +2408,7 @@
               <div class="card chart-card">
                 <div class="chart-header">
                   <h3>Resource Transfer Size Breakdown</h3>
-                  ${infoButton("resource_breakdown")}
+                  <span class="kpi-badges">${sourceBadge({ sourceLabel: perfSource, updatedAt: perfUpdatedAt })}${infoButton("resource_breakdown")}</span>
                 </div>
                 <div class="chart-canvas-wrap"><canvas id="perf-resource-chart"></canvas></div>
               </div>
@@ -2662,17 +2798,19 @@
     const stored = loadStoredCsv(LS_RAZORPAY);
     const inPaise = stored ? Boolean(stored.inPaise) : false;
     const summary = stored ? (inPaise ? stored.summaryPaise : stored.summaryRupees) : null;
+    const rpSource = "Razorpay CSV";
+    const rpUpdatedAt = (stored && stored.uploadedAt) || "";
 
     const kpis = [];
     if (summary) {
-      if (hasVal(summary.gross_amount)) kpis.push(kpiCard({ label: "Gross Donations", value: fmtInr(summary.gross_amount), metricKey: "rp_gross_amount", isManual: true }));
-      if (hasVal(summary.net_amount)) kpis.push(kpiCard({ label: "Net Settled Amount", value: fmtInr(summary.net_amount), metricKey: "rp_net_amount", isManual: true }));
-      if (hasVal(summary.success_count)) kpis.push(kpiCard({ label: "Successful Payments", value: fmtInt(summary.success_count), metricKey: "rp_success_count", isManual: true }));
-      if (hasVal(summary.avg_donation)) kpis.push(kpiCard({ label: "Average Donation", value: fmtInr(summary.avg_donation), metricKey: "rp_avg_donation", isManual: true }));
-      if (hasVal(summary.success_rate)) kpis.push(kpiCard({ label: "Payment Success Rate", value: `${fmtNum(summary.success_rate, 1)}%`, metricKey: "rp_success_rate", isManual: true }));
-      if (hasVal(summary.failed_refunded)) kpis.push(kpiCard({ label: "Failed / Refunded", value: fmtInt(summary.failed_refunded), metricKey: "rp_failed_refunded", isManual: true }));
-      if (hasVal(summary.fees_tax)) kpis.push(kpiCard({ label: "Total Fees & Tax", value: fmtInr(summary.fees_tax), metricKey: "rp_fees_tax", isManual: true }));
-      if (hasVal(summary.unique_donors)) kpis.push(kpiCard({ label: "Unique Donors", value: fmtInt(summary.unique_donors), metricKey: "rp_unique_donors", isManual: true }));
+      if (hasVal(summary.gross_amount)) kpis.push(kpiCard({ label: "Gross Donations", value: fmtInr(summary.gross_amount), metricKey: "rp_gross_amount", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.net_amount)) kpis.push(kpiCard({ label: "Net Settled Amount", value: fmtInr(summary.net_amount), metricKey: "rp_net_amount", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.success_count)) kpis.push(kpiCard({ label: "Successful Payments", value: fmtInt(summary.success_count), metricKey: "rp_success_count", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.avg_donation)) kpis.push(kpiCard({ label: "Average Donation", value: fmtInr(summary.avg_donation), metricKey: "rp_avg_donation", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.success_rate)) kpis.push(kpiCard({ label: "Payment Success Rate", value: `${fmtNum(summary.success_rate, 1)}%`, metricKey: "rp_success_rate", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.failed_refunded)) kpis.push(kpiCard({ label: "Failed / Refunded", value: fmtInt(summary.failed_refunded), metricKey: "rp_failed_refunded", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.fees_tax)) kpis.push(kpiCard({ label: "Total Fees & Tax", value: fmtInr(summary.fees_tax), metricKey: "rp_fees_tax", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
+      if (hasVal(summary.unique_donors)) kpis.push(kpiCard({ label: "Unique Donors", value: fmtInt(summary.unique_donors), metricKey: "rp_unique_donors", isManual: true, sourceLabel: rpSource, updatedAt: rpUpdatedAt }));
     }
 
     const hasDateChart = summary && Array.isArray(summary.date_series) && summary.date_series.length > 0;
@@ -2690,7 +2828,7 @@
         <div class="card table-card">
           <div class="chart-header" style="margin-bottom:4px;">
             <h3>Payments Summary (${Math.min(rows.length, 25)} of ${fmtInt(summary.row_count)} rows)</h3>
-            <span class="manual-badge">Manual</span>
+            ${sourceBadge({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}
           </div>
           <div class="table-wrap">
             <table>
@@ -2728,9 +2866,10 @@
           <div class="section-title-row">
             <span class="section-icon" aria-hidden="true">${SECTION_ICONS.razorpay}</span>
             <h2>Razorpay Donations &amp; Payments</h2>
-            <span class="manual-badge">Manual CSV</span>
+            ${sourceBadge({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}
           </div>
           <p class="section-subtitle">Manual CSV export upload (processed in-browser; never auto-refreshed).</p>
+          ${renderProvenanceLine({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}
         </div>
       </div>
 
@@ -2741,7 +2880,7 @@
 
       <div class="upload-zone" id="rp-upload-zone">
         <h3>${stored ? `Loaded: ${escHtml(stored.fileName)} (${fmtInt(stored.rowCount)} rows)` : "Upload Razorpay Payments CSV"}</h3>
-        <p>Drag &amp; drop your Razorpay Transactions/Payments <code>.csv</code> export here, or select a file. Supports columns like <code>amount</code>, <code>status</code>, <code>method</code>, <code>created_at</code>, <code>fee</code>, <code>tax</code>.</p>
+        <p>${rpUpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(rpUpdatedAt))}</strong> · ` : ""}Drag &amp; drop your Razorpay Transactions/Payments <code>.csv</code> export here, or select a file. Supports columns like <code>amount</code>, <code>status</code>, <code>method</code>, <code>created_at</code>, <code>fee</code>, <code>tax</code>.</p>
         <div class="upload-actions">
           <label class="btn btn-primary" for="rp-csv-input">Choose CSV File</label>
           <input type="file" id="rp-csv-input" accept=".csv,text/csv" hidden />
@@ -2760,12 +2899,12 @@
           ? `<div class="chart-grid">
               ${
                 hasDateChart
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Donations Over Time</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("rp_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="rp-trend-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Donations Over Time</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}${infoButton("rp_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="rp-trend-chart"></canvas></div></div>`
                   : ""
               }
               ${
                 hasMethodChart
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Payment Method Mix</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("rp_methods")}</span></div><div class="chart-canvas-wrap"><canvas id="rp-method-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Payment Method Mix</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: rpSource, isManual: true, updatedAt: rpUpdatedAt })}${infoButton("rp_methods")}</span></div><div class="chart-canvas-wrap"><canvas id="rp-method-chart"></canvas></div></div>`
                   : ""
               }
             </div>`
@@ -2853,20 +2992,25 @@
     const subStored = loadStoredCsv(LS_FD_SUBSCRIBERS);
     const campSum = campStored ? campStored.summary : null;
     const subSum = subStored ? subStored.summary : null;
+    const campSource = "Flodesk Campaigns CSV";
+    const subSource = "Flodesk Subscribers CSV";
+    const campUpdatedAt = (campStored && campStored.uploadedAt) || "";
+    const subUpdatedAt = (subStored && subStored.uploadedAt) || "";
+    const fdLatestAt = [campUpdatedAt, subUpdatedAt].filter(Boolean).sort().pop() || "";
 
     const kpis = [];
     if (campSum) {
-      kpis.push(kpiCard({ label: "Email Campaigns", value: fmtInt(campSum.campaigns_count), metricKey: "fd_campaigns_count", isManual: true }));
-      if (hasVal(campSum.total_sent)) kpis.push(kpiCard({ label: "Total Emails Sent", value: fmtInt(campSum.total_sent), metricKey: "fd_emails_sent", isManual: true }));
-      if (hasVal(campSum.avg_open_rate)) kpis.push(kpiCard({ label: "Avg Open Rate", value: `${fmtNum(campSum.avg_open_rate, 1)}%`, metricKey: "fd_open_rate", isManual: true }));
-      if (hasVal(campSum.avg_click_rate)) kpis.push(kpiCard({ label: "Avg Click Rate", value: `${fmtNum(campSum.avg_click_rate, 1)}%`, metricKey: "fd_click_rate", isManual: true }));
-      if (hasVal(campSum.ctor)) kpis.push(kpiCard({ label: "Click-to-Open Rate", value: `${fmtNum(campSum.ctor, 1)}%`, metricKey: "fd_ctor", isManual: true }));
-      if (hasVal(campSum.avg_unsub_rate)) kpis.push(kpiCard({ label: "Avg Unsubscribe Rate", value: `${fmtNum(campSum.avg_unsub_rate, 2)}%`, metricKey: "fd_unsub_rate", isManual: true }));
+      kpis.push(kpiCard({ label: "Email Campaigns", value: fmtInt(campSum.campaigns_count), metricKey: "fd_campaigns_count", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.total_sent)) kpis.push(kpiCard({ label: "Total Emails Sent", value: fmtInt(campSum.total_sent), metricKey: "fd_emails_sent", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.avg_open_rate)) kpis.push(kpiCard({ label: "Avg Open Rate", value: `${fmtNum(campSum.avg_open_rate, 1)}%`, metricKey: "fd_open_rate", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.avg_click_rate)) kpis.push(kpiCard({ label: "Avg Click Rate", value: `${fmtNum(campSum.avg_click_rate, 1)}%`, metricKey: "fd_click_rate", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.ctor)) kpis.push(kpiCard({ label: "Click-to-Open Rate", value: `${fmtNum(campSum.ctor, 1)}%`, metricKey: "fd_ctor", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
+      if (hasVal(campSum.avg_unsub_rate)) kpis.push(kpiCard({ label: "Avg Unsubscribe Rate", value: `${fmtNum(campSum.avg_unsub_rate, 2)}%`, metricKey: "fd_unsub_rate", isManual: true, sourceLabel: campSource, updatedAt: campUpdatedAt }));
     }
     if (subSum) {
-      kpis.push(kpiCard({ label: "Total Subscribers", value: fmtInt(subSum.total_subscribers), metricKey: "fd_sub_total", isManual: true }));
-      if (hasVal(subSum.active_subscribers)) kpis.push(kpiCard({ label: "Active Subscribers", value: fmtInt(subSum.active_subscribers), metricKey: "fd_sub_active", isManual: true }));
-      if (hasVal(subSum.inactive_subscribers)) kpis.push(kpiCard({ label: "Unsubscribed / Bounced", value: fmtInt(subSum.inactive_subscribers), metricKey: "fd_sub_inactive", isManual: true }));
+      kpis.push(kpiCard({ label: "Total Subscribers", value: fmtInt(subSum.total_subscribers), metricKey: "fd_sub_total", isManual: true, sourceLabel: subSource, updatedAt: subUpdatedAt }));
+      if (hasVal(subSum.active_subscribers)) kpis.push(kpiCard({ label: "Active Subscribers", value: fmtInt(subSum.active_subscribers), metricKey: "fd_sub_active", isManual: true, sourceLabel: subSource, updatedAt: subUpdatedAt }));
+      if (hasVal(subSum.inactive_subscribers)) kpis.push(kpiCard({ label: "Unsubscribed / Bounced", value: fmtInt(subSum.inactive_subscribers), metricKey: "fd_sub_inactive", isManual: true, sourceLabel: subSource, updatedAt: subUpdatedAt }));
     }
 
     const hasCampChart = campSum && campSum.campaigns.some((c) => hasVal(c.open_rate) || hasVal(c.click_rate));
@@ -2884,7 +3028,7 @@
         <div class="card table-card">
           <div class="chart-header" style="margin-bottom:4px;">
             <h3>Flodesk Campaigns (${rows.length})</h3>
-            <span class="manual-badge">Manual</span>
+            ${sourceBadge({ sourceLabel: campSource, isManual: true, updatedAt: campUpdatedAt })}
           </div>
           <div class="table-wrap">
             <table>
@@ -2922,9 +3066,10 @@
           <div class="section-title-row">
             <span class="section-icon" aria-hidden="true">${SECTION_ICONS.flodesk}</span>
             <h2>Flodesk Email &amp; Audience</h2>
-            <span class="manual-badge">Manual CSV</span>
+            ${sourceBadge({ sourceLabel: "Flodesk CSV", isManual: true, updatedAt: fdLatestAt })}
           </div>
           <p class="section-subtitle">Manual CSV export upload (processed in-browser; never auto-refreshed).</p>
+          ${renderProvenanceLine({ sourceLabel: "Flodesk CSV", isManual: true, updatedAt: fdLatestAt })}
         </div>
       </div>
 
@@ -2936,7 +3081,7 @@
       <div class="upload-grid-two">
         <div class="upload-zone" id="fd-camp-zone">
           <h3>${campStored ? `Campaigns: ${escHtml(campStored.fileName)}` : "Upload Flodesk Campaigns CSV"}</h3>
-          <p>Columns supported: <code>name</code>/<code>subject</code>, <code>sent_at</code>, <code>recipients</code>, <code>opens</code>, <code>open_rate</code>, <code>clicks</code>, <code>click_rate</code>.</p>
+          <p>${campUpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(campUpdatedAt))}</strong> · ` : ""}Columns supported: <code>name</code>/<code>subject</code>, <code>sent_at</code>, <code>recipients</code>, <code>opens</code>, <code>open_rate</code>, <code>clicks</code>, <code>click_rate</code>.</p>
           <div class="upload-actions">
             <label class="btn btn-primary" for="fd-camp-input">Choose Campaigns CSV</label>
             <input type="file" id="fd-camp-input" accept=".csv,text/csv" hidden />
@@ -2946,7 +3091,7 @@
 
         <div class="upload-zone" id="fd-sub-zone">
           <h3>${subStored ? `Subscribers: ${escHtml(subStored.fileName)}` : "Upload Flodesk Subscribers CSV"}</h3>
-          <p>Columns supported: <code>status</code>, <code>segments</code>/<code>tags</code>, <code>created_at</code>/<code>opted_in_at</code> (emails stripped on upload).</p>
+          <p>${subUpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(subUpdatedAt))}</strong> · ` : ""}Columns supported: <code>status</code>, <code>segments</code>/<code>tags</code>, <code>created_at</code>/<code>opted_in_at</code> (emails stripped on upload).</p>
           <div class="upload-actions">
             <label class="btn btn-primary" for="fd-sub-input">Choose Subscribers CSV</label>
             <input type="file" id="fd-sub-input" accept=".csv,text/csv" hidden />
@@ -2961,17 +3106,17 @@
           ? `<div class="chart-grid">
               ${
                 hasCampChart
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Campaign Open &amp; Click Rates</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("fd_campaign_chart")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-camp-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Campaign Open &amp; Click Rates</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: campSource, isManual: true, updatedAt: campUpdatedAt })}${infoButton("fd_campaign_chart")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-camp-chart"></canvas></div></div>`
                   : ""
               }
               ${
                 hasSegChart
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Audience Segment Mix</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("fd_segment_chart")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-seg-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Audience Segment Mix</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: subSource, isManual: true, updatedAt: subUpdatedAt })}${infoButton("fd_segment_chart")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-seg-chart"></canvas></div></div>`
                   : ""
               }
               ${
                 hasSubGrowth
-                  ? `<div class="card chart-card"><div class="chart-header"><h3>Subscriber Sign-ups by Month</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("fd_sub_growth")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-sub-chart"></canvas></div></div>`
+                  ? `<div class="card chart-card"><div class="chart-header"><h3>Subscriber Sign-ups by Month</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: subSource, isManual: true, updatedAt: subUpdatedAt })}${infoButton("fd_sub_growth")}</span></div><div class="chart-canvas-wrap"><canvas id="fd-sub-chart"></canvas></div></div>`
                   : ""
               }
             </div>`
@@ -3157,7 +3302,7 @@
     return { headline, dates, queries, pages, devices, countries };
   }
 
-  function renderGscTable(title, metricKey, summary, dimLabel) {
+  function renderGscTable(title, metricKey, summary, dimLabel, updatedAt = "") {
     if (!summary || !summary.items || summary.items.length === 0) return "";
     const rows = summary.items.slice(0, 20);
     const showClicks = rows.some((r) => hasVal(r.clicks));
@@ -3169,7 +3314,7 @@
       <div class="card table-card">
         <div class="chart-header" style="margin-bottom:4px;">
           <h3>${escHtml(title)} (${rows.length})</h3>
-          <span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton(metricKey)}</span>
+          <span class="kpi-badges">${sourceBadge({ sourceLabel: "Search Console CSV", isManual: true, updatedAt })}${infoButton(metricKey)}</span>
         </div>
         <div class="table-wrap">
           <table>
@@ -3205,14 +3350,17 @@
     const store = loadStoredCsv(LS_GSC) || {};
     const gsc = analyzeGscStore(store);
     const loadedTypes = Object.entries(store).filter(([, v]) => v && Array.isArray(v.rows));
+    const gscSource = "Search Console CSV";
+    const gscUpdatedAt = latestUploadedAt(store);
+    const gscTime = (k) => (store[k] && store[k].uploadedAt) || gscUpdatedAt;
 
     const kpis = [];
     if (gsc && gsc.headline) {
       const h = gsc.headline;
-      if (hasVal(h.total_clicks)) kpis.push(kpiCard({ label: "Total Search Clicks", value: fmtInt(h.total_clicks), metricKey: "gsc_clicks", isManual: true }));
-      if (hasVal(h.total_impressions)) kpis.push(kpiCard({ label: "Total Impressions", value: fmtInt(h.total_impressions), metricKey: "gsc_impressions", isManual: true }));
-      if (hasVal(h.avg_ctr)) kpis.push(kpiCard({ label: "Average CTR", value: `${fmtNum(h.avg_ctr, 2)}%`, metricKey: "gsc_ctr", isManual: true }));
-      if (hasVal(h.avg_position)) kpis.push(kpiCard({ label: "Average Position", value: fmtNum(h.avg_position, 1), metricKey: "gsc_position", isManual: true }));
+      if (hasVal(h.total_clicks)) kpis.push(kpiCard({ label: "Total Search Clicks", value: fmtInt(h.total_clicks), metricKey: "gsc_clicks", isManual: true, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
+      if (hasVal(h.total_impressions)) kpis.push(kpiCard({ label: "Total Impressions", value: fmtInt(h.total_impressions), metricKey: "gsc_impressions", isManual: true, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
+      if (hasVal(h.avg_ctr)) kpis.push(kpiCard({ label: "Average CTR", value: `${fmtNum(h.avg_ctr, 2)}%`, metricKey: "gsc_ctr", isManual: true, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
+      if (hasVal(h.avg_position)) kpis.push(kpiCard({ label: "Average Position", value: fmtNum(h.avg_position, 1), metricKey: "gsc_position", isManual: true, sourceLabel: gscSource, updatedAt: gscUpdatedAt }));
     }
 
     const hasDateChart = gsc && gsc.dates && gsc.dates.items.length > 0;
@@ -3225,16 +3373,17 @@
           <div class="section-title-row">
             <span class="section-icon" aria-hidden="true">${SECTION_ICONS.gsc}</span>
             <h2>Google Search Console</h2>
-            <span class="manual-badge">Manual CSV</span>
+            ${sourceBadge({ sourceLabel: gscSource, isManual: true, updatedAt: gscUpdatedAt })}
           </div>
           <p class="section-subtitle">Manual CSV export upload from Google Search Console → Performance → Export → Download CSV (never auto-refreshed).</p>
+          ${renderProvenanceLine({ sourceLabel: gscSource, isManual: true, updatedAt: gscUpdatedAt })}
         </div>
       </div>
       ${renderSchemaWarning("gsc")}
 
       <div class="upload-zone" id="gsc-upload-zone">
         <h3>${loadedTypes.length ? `Loaded ${loadedTypes.length} GSC Dataset(s)` : "Upload Google Search Console CSV Exports"}</h3>
-        <p>Select or drop one or more exported CSV files (<code>Queries.csv</code>, <code>Pages.csv</code>, <code>Dates.csv</code> / <code>Chart.csv</code>, <code>Devices.csv</code>, <code>Countries.csv</code>). Types are auto-detected.</p>
+        <p>${gscUpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(gscUpdatedAt))}</strong> · ` : ""}Select or drop one or more exported CSV files (<code>Queries.csv</code>, <code>Pages.csv</code>, <code>Dates.csv</code> / <code>Chart.csv</code>, <code>Devices.csv</code>, <code>Countries.csv</code>). Types are auto-detected.</p>
         ${
           loadedTypes.length
             ? `<div class="gsc-file-pills">
@@ -3258,15 +3407,15 @@
       ${
         hasDateChart || hasQueryChart || hasDeviceChart
           ? `<div class="chart-grid">
-              ${hasDateChart ? `<div class="card chart-card"><div class="chart-header"><h3>Search Clicks &amp; Impressions Over Time</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("gsc_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-trend-chart"></canvas></div></div>` : ""}
-              ${hasQueryChart ? `<div class="card chart-card"><div class="chart-header"><h3>Top Queries by Clicks</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("gsc_queries")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-queries-chart"></canvas></div></div>` : ""}
-              ${hasDeviceChart ? `<div class="card chart-card"><div class="chart-header"><h3>Clicks by Device</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("gsc_devices")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-devices-chart"></canvas></div></div>` : ""}
+              ${hasDateChart ? `<div class="card chart-card"><div class="chart-header"><h3>Search Clicks &amp; Impressions Over Time</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: gscSource, isManual: true, updatedAt: gscTime("dates") })}${infoButton("gsc_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-trend-chart"></canvas></div></div>` : ""}
+              ${hasQueryChart ? `<div class="card chart-card"><div class="chart-header"><h3>Top Queries by Clicks</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: gscSource, isManual: true, updatedAt: gscTime("queries") })}${infoButton("gsc_queries")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-queries-chart"></canvas></div></div>` : ""}
+              ${hasDeviceChart ? `<div class="card chart-card"><div class="chart-header"><h3>Clicks by Device</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: gscSource, isManual: true, updatedAt: gscTime("devices") })}${infoButton("gsc_devices")}</span></div><div class="chart-canvas-wrap"><canvas id="gsc-devices-chart"></canvas></div></div>` : ""}
             </div>`
           : ""
       }
-      ${gsc ? renderGscTable("Top Search Queries", "gsc_queries", gsc.queries, "Query") : ""}
-      ${gsc ? renderGscTable("Top Landing Pages", "gsc_pages", gsc.pages, "Page URL") : ""}
-      ${gsc ? renderGscTable("Top Countries", "gsc_countries", gsc.countries, "Country") : ""}
+      ${gsc ? renderGscTable("Top Search Queries", "gsc_queries", gsc.queries, "Query", gscTime("queries")) : ""}
+      ${gsc ? renderGscTable("Top Landing Pages", "gsc_pages", gsc.pages, "Page URL", gscTime("pages")) : ""}
+      ${gsc ? renderGscTable("Top Countries", "gsc_countries", gsc.countries, "Country", gscTime("countries")) : ""}
     `;
 
     const handleFiles = async (fileList) => {
@@ -3456,16 +3605,19 @@
     const store = loadStoredCsv(LS_GA4) || {};
     const ga4 = analyzeGa4Store(store);
     const loadedTypes = Object.entries(store).filter(([, v]) => v && v.summary);
+    const ga4Source = "GA4 CSV";
+    const ga4UpdatedAt = latestUploadedAt(store);
+    const ga4Time = (k) => (store[k] && store[k].uploadedAt) || ga4UpdatedAt;
 
     const kpis = [];
     if (ga4 && ga4.headline) {
       const h = ga4.headline;
-      if (hasVal(h.total_users)) kpis.push(kpiCard({ label: "Website Users", value: fmtInt(h.total_users), metricKey: "ga4_users", isManual: true }));
-      if (hasVal(h.total_sessions)) kpis.push(kpiCard({ label: "Sessions", value: fmtInt(h.total_sessions), metricKey: "ga4_sessions", isManual: true }));
-      if (hasVal(h.total_engaged)) kpis.push(kpiCard({ label: "Engaged Sessions", value: fmtInt(h.total_engaged), metricKey: "ga4_engaged_sessions", isManual: true }));
-      if (hasVal(h.engagement_rate)) kpis.push(kpiCard({ label: "Engagement Rate", value: `${fmtNum(h.engagement_rate, 1)}%`, metricKey: "ga4_engagement_rate", isManual: true }));
-      if (hasVal(h.total_views)) kpis.push(kpiCard({ label: "Pageviews", value: fmtInt(h.total_views), metricKey: "ga4_views", isManual: true }));
-      if (hasVal(h.total_conversions)) kpis.push(kpiCard({ label: "Key Events / Conversions", value: fmtInt(h.total_conversions), metricKey: "ga4_conversions", isManual: true }));
+      if (hasVal(h.total_users)) kpis.push(kpiCard({ label: "Website Users", value: fmtInt(h.total_users), metricKey: "ga4_users", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.total_sessions)) kpis.push(kpiCard({ label: "Sessions", value: fmtInt(h.total_sessions), metricKey: "ga4_sessions", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.total_engaged)) kpis.push(kpiCard({ label: "Engaged Sessions", value: fmtInt(h.total_engaged), metricKey: "ga4_engaged_sessions", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.engagement_rate)) kpis.push(kpiCard({ label: "Engagement Rate", value: `${fmtNum(h.engagement_rate, 1)}%`, metricKey: "ga4_engagement_rate", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.total_views)) kpis.push(kpiCard({ label: "Pageviews", value: fmtInt(h.total_views), metricKey: "ga4_views", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
+      if (hasVal(h.total_conversions)) kpis.push(kpiCard({ label: "Key Events / Conversions", value: fmtInt(h.total_conversions), metricKey: "ga4_conversions", isManual: true, sourceLabel: ga4Source, updatedAt: ga4UpdatedAt }));
     }
 
     const hasChannelChart = ga4 && ga4.channels && ga4.channels.items.some((i) => hasVal(i.sessions));
@@ -3476,7 +3628,7 @@
         ? `<div class="card table-card">
             <div class="chart-header" style="margin-bottom:4px;">
               <h3>Top Pages (${Math.min(ga4.pages.items.length, 20)})</h3>
-              <span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("ga4_pages")}</span>
+              <span class="kpi-badges">${sourceBadge({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4Time("pages") })}${infoButton("ga4_pages")}</span>
             </div>
             <div class="table-wrap">
               <table>
@@ -3505,16 +3657,17 @@
           <div class="section-title-row">
             <span class="section-icon" aria-hidden="true">${SECTION_ICONS.ga4}</span>
             <h2>Google Analytics (GA4)</h2>
-            <span class="manual-badge">Manual CSV</span>
+            ${sourceBadge({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4UpdatedAt })}
           </div>
           <p class="section-subtitle">Manual CSV export upload from GA4 → Reports → Export CSV (handles GA4 comment headers automatically; never auto-refreshed).</p>
+          ${renderProvenanceLine({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4UpdatedAt })}
         </div>
       </div>
       ${renderSchemaWarning("ga4")}
 
       <div class="upload-zone" id="ga4-upload-zone">
         <h3>${loadedTypes.length ? `Loaded ${loadedTypes.length} GA4 Dataset(s)` : "Upload Google Analytics (GA4) CSV Exports"}</h3>
-        <p>Select or drop GA4 CSV exports (Traffic Acquisition / Channels, Pages &amp; Screens, or Daily Overview). Supports columns like <code>Session default channel group</code>, <code>Page path</code>, <code>Sessions</code>, <code>Active users</code>, <code>Engaged sessions</code>, <code>Views</code>.</p>
+        <p>${ga4UpdatedAt ? `Last uploaded: <strong>${escHtml(fmtDate(ga4UpdatedAt))}</strong> · ` : ""}Select or drop GA4 CSV exports (Traffic Acquisition / Channels, Pages &amp; Screens, or Daily Overview). Supports columns like <code>Session default channel group</code>, <code>Page path</code>, <code>Sessions</code>, <code>Active users</code>, <code>Engaged sessions</code>, <code>Views</code>.</p>
         ${
           loadedTypes.length
             ? `<div class="gsc-file-pills">
@@ -3538,8 +3691,8 @@
       ${
         hasChannelChart || hasDateChart
           ? `<div class="chart-grid">
-              ${hasChannelChart ? `<div class="card chart-card"><div class="chart-header"><h3>Sessions by Acquisition Channel</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("ga4_channels")}</span></div><div class="chart-canvas-wrap"><canvas id="ga4-channels-chart"></canvas></div></div>` : ""}
-              ${hasDateChart ? `<div class="card chart-card"><div class="chart-header"><h3>Sessions Over Time</h3><span class="kpi-badges"><span class="manual-badge">Manual</span>${infoButton("ga4_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="ga4-trend-chart"></canvas></div></div>` : ""}
+              ${hasChannelChart ? `<div class="card chart-card"><div class="chart-header"><h3>Sessions by Acquisition Channel</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4Time("channels") })}${infoButton("ga4_channels")}</span></div><div class="chart-canvas-wrap"><canvas id="ga4-channels-chart"></canvas></div></div>` : ""}
+              ${hasDateChart ? `<div class="card chart-card"><div class="chart-header"><h3>Sessions Over Time</h3><span class="kpi-badges">${sourceBadge({ sourceLabel: ga4Source, isManual: true, updatedAt: ga4Time("dates") })}${infoButton("ga4_trend")}</span></div><div class="chart-canvas-wrap"><canvas id="ga4-trend-chart"></canvas></div></div>` : ""}
             </div>`
           : ""
       }
