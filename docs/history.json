@@ -142,20 +142,29 @@
         "avg_interactions": 31.6,
         "engagement_rate": 0.06
       }
+    },
+    {
+      "date": "2026-12-27",
+      "collected_at": "2026-12-27T06:20:35.296297Z",
+      "linkedin": {
+        "followers": 55298,
+        "avg_interactions": 32.1,
+        "engagement_rate": 0.06
+      }
     }
   ],
   "monthly_archives": {
     "2026-12": {
       "month": "2026-12",
       "label": "December 2026",
-      "updated_at": "2026-12-26T06:29:56.923446Z",
+      "updated_at": "2026-12-27T06:20:35.296297Z",
       "overall": {
         "active_platforms": [
           "youtube",
           "instagram",
           "linkedin"
         ],
-        "combined_followers": 97110,
+        "combined_followers": 97120,
         "platform_audience_distribution": [
           {
             "platform": "youtube",
@@ -172,16 +181,16 @@
           {
             "platform": "linkedin",
             "label": "LinkedIn",
-            "followers": 55288,
+            "followers": 55298,
             "share_pct": 56.9
           }
         ],
         "total_published_posts": 170,
-        "total_likes": 2854,
+        "total_likes": 2859,
         "total_comments": 78,
-        "total_interactions": 2932,
+        "total_interactions": 2937,
         "avg_engagement_rate": 0.2,
-        "avg_interactions_per_post": 84.32,
+        "avg_interactions_per_post": 84.44,
         "platform_engagement_comparison": [
           {
             "platform": "youtube",
@@ -199,10 +208,10 @@
           {
             "platform": "linkedin",
             "label": "LinkedIn",
-            "followers": 55288,
+            "followers": 55298,
             "engagement_rate": 0.08,
-            "avg_interactions": 46.76,
-            "total_interactions": 982
+            "avg_interactions": 47.0,
+            "total_interactions": 987
           }
         ]
       },
@@ -548,9 +557,9 @@
           "handle": "cwsindia",
           "month": "2026-12",
           "month_label": "December 2026",
-          "follower_growth": 16,
-          "follower_growth_rate": 0.03,
-          "engagement_growth_rate": 2.93,
+          "follower_growth": 10,
+          "follower_growth_rate": 0.02,
+          "engagement_growth_rate": 1.58,
           "history_series": [
             {
               "date": "2026-12-15",
@@ -623,9 +632,15 @@
               "followers": 55288,
               "avg_interactions": 31.6,
               "engagement_rate": 0.06
+            },
+            {
+              "date": "2026-12-27",
+              "followers": 55298,
+              "avg_interactions": 32.1,
+              "engagement_rate": 0.06
             }
           ],
-          "followers": 55288,
+          "followers": 55298,
           "recent_posts_count": 21,
           "recent_posts": [
             {
@@ -634,9 +649,9 @@
               "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541828984628596736/",
               "published_at": "2026-12-24T11:35:50.342000Z",
               "content_type": "text",
-              "likes": 5,
+              "likes": 6,
               "comments": 0,
-              "interactions": 5,
+              "interactions": 6,
               "topic": "General Conservation"
             },
             {
@@ -670,9 +685,9 @@
               "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFIpQLyRS4rGg/image-shrink_1280/B4DaKiIv8LK0AY-/0/1798016532561?e=2147483647&v=beta&t=LMwNMIYrxjyo4P4SCjV-KZq5pc4crgLQzfjIfxKDjvg",
               "published_at": "2026-12-23T09:02:28.182000Z",
               "content_type": "image",
-              "likes": 11,
+              "likes": 12,
               "comments": 0,
-              "interactions": 11,
+              "interactions": 12,
               "topic": "General Conservation"
             },
             {
@@ -728,9 +743,9 @@
               "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQGWKsO9ZZv7DQ/image-shrink_1280/B4DaJ.MFmtJ8AY-/0/1797413428313?e=2147483647&v=beta&t=jIgbmd-waVqZRs_kHP_dGzCFJJpPUgQtDtvIgg_klbE",
               "published_at": "2026-12-18T05:48:53.795000Z",
               "content_type": "image",
-              "likes": 71,
+              "likes": 74,
               "comments": 4,
-              "interactions": 75,
+              "interactions": 78,
               "topic": "Community & Careers"
             },
             {
@@ -874,12 +889,12 @@
               "topic": "Research & Policy"
             }
           ],
-          "total_likes": 946,
-          "avg_likes": 45.05,
+          "total_likes": 951,
+          "avg_likes": 45.29,
           "total_comments": 36,
           "avg_comments": 1.71,
-          "total_interactions": 982,
-          "avg_interactions": 46.76,
+          "total_interactions": 987,
+          "avg_interactions": 47.0,
           "engagement_rate": 0.08,
           "posting_frequency": 9.13,
           "best_post": {
@@ -900,9 +915,9 @@
             "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541828984628596736/",
             "published_at": "2026-12-24T11:35:50.342000Z",
             "content_type": "text",
-            "likes": 5,
+            "likes": 6,
             "comments": 0,
-            "interactions": 5,
+            "interactions": 6,
             "topic": "General Conservation"
           },
           "content_type_distribution": {
@@ -913,8 +928,8 @@
             {
               "topic": "Community & Careers",
               "posts_count": 4,
-              "total_interactions": 496,
-              "avg_interactions": 124.0
+              "total_interactions": 499,
+              "avg_interactions": 124.8
             },
             {
               "topic": "Tigers & Large Mammals",
@@ -943,8 +958,8 @@
             {
               "topic": "General Conservation",
               "posts_count": 6,
-              "total_interactions": 90,
-              "avg_interactions": 15.0
+              "total_interactions": 92,
+              "avg_interactions": 15.3
             },
             {
               "topic": "Species & Habitats",
