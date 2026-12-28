@@ -1,8 +1,8 @@
 {
   "organization": "Centre for Wildlife Studies (CWS)",
   "location": "Bengaluru, India",
-  "last_refreshed": "2026-12-27T06:20:35.296297Z",
-  "collection_date_ist": "2026-12-27",
+  "last_refreshed": "2026-12-28T07:15:09.848881Z",
+  "collection_date_ist": "2026-12-28",
   "current_month": "2026-12",
   "current_month_label": "December 2026",
   "collection_status": {
@@ -37,7 +37,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97120,
+    "combined_followers": 97136,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -54,17 +54,17 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55298,
+        "followers": 55314,
         "share_pct": 56.9
       }
     ],
     "total_published_posts": 170,
-    "total_likes": 1557,
-    "total_comments": 42,
+    "total_likes": 1512,
+    "total_comments": 38,
     "total_views": 3591,
-    "total_interactions": 1599,
+    "total_interactions": 1550,
     "avg_engagement_rate": 0.23,
-    "avg_interactions_per_post": 53.3,
+    "avg_interactions_per_post": 51.67,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -85,10 +85,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55298,
-        "engagement_rate": 0.06,
-        "avg_interactions": 32.1,
-        "total_interactions": 321
+        "followers": 55314,
+        "engagement_rate": 0.05,
+        "avg_interactions": 27.2,
+        "total_interactions": 272
       }
     ]
   },
@@ -98,7 +98,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97120,
+    "combined_followers": 97136,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -115,16 +115,16 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55298,
+        "followers": 55314,
         "share_pct": 56.9
       }
     ],
     "total_published_posts": 170,
-    "total_likes": 2859,
+    "total_likes": 2871,
     "total_comments": 78,
-    "total_interactions": 2937,
+    "total_interactions": 2949,
     "avg_engagement_rate": 0.2,
-    "avg_interactions_per_post": 84.44,
+    "avg_interactions_per_post": 83.64,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -142,10 +142,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55298,
+        "followers": 55314,
         "engagement_rate": 0.08,
-        "avg_interactions": 47.0,
-        "total_interactions": 987
+        "avg_interactions": 45.41,
+        "total_interactions": 999
       }
     ]
   },
@@ -933,9 +933,20 @@
       "label": "LinkedIn",
       "profile_url": "https://www.linkedin.com/company/cwsindia/",
       "handle": "cwsindia",
-      "followers": 55298,
+      "followers": 55314,
       "recent_posts_count": 10,
       "recent_posts": [
+        {
+          "id": "7542874561898381312",
+          "title": "What if understanding wildlife meant listening to the people who have lived alongside it f…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542874561898381312/",
+          "published_at": "2026-12-27T08:50:35.389000Z",
+          "content_type": "text",
+          "likes": 4,
+          "comments": 0,
+          "interactions": 4,
+          "topic": "General Conservation"
+        },
         {
           "id": "7541828984628596736",
           "title": "Two apes share their worlds over generations - humans and gibbons. They are witnesses to e…",
@@ -954,9 +965,9 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQHIDffNiLwJqg/image-shrink_800/B4DaKiqre6JEAo-/0/1798025427303?e=2147483647&v=beta&t=HMkMKfFdUPQGbzGxixqeoNYrP2IGGQBCZaY3_ic43Dg",
           "published_at": "2026-12-23T11:30:43.952000Z",
           "content_type": "image",
-          "likes": 62,
+          "likes": 65,
           "comments": 1,
-          "interactions": 63,
+          "interactions": 66,
           "topic": "Tigers & Large Mammals"
         },
         {
@@ -978,9 +989,9 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFIpQLyRS4rGg/image-shrink_1280/B4DaKiIv8LK0AY-/0/1798016532561?e=2147483647&v=beta&t=LMwNMIYrxjyo4P4SCjV-KZq5pc4crgLQzfjIfxKDjvg",
           "published_at": "2026-12-23T09:02:28.182000Z",
           "content_type": "image",
-          "likes": 12,
+          "likes": 13,
           "comments": 0,
-          "interactions": 12,
+          "interactions": 13,
           "topic": "General Conservation"
         },
         {
@@ -1036,31 +1047,20 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQGWKsO9ZZv7DQ/image-shrink_1280/B4DaJ.MFmtJ8AY-/0/1797413428313?e=2147483647&v=beta&t=jIgbmd-waVqZRs_kHP_dGzCFJJpPUgQtDtvIgg_klbE",
           "published_at": "2026-12-18T05:48:53.795000Z",
           "content_type": "image",
-          "likes": 74,
+          "likes": 78,
           "comments": 4,
-          "interactions": 78,
+          "interactions": 82,
           "topic": "Community & Careers"
-        },
-        {
-          "id": "7539187291722825728",
-          "title": "The Centre for Wildlife Studies is looking for a creative Media & Outreach Fellow to suppo…",
-          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539187291722825728/",
-          "published_at": "2026-12-17T04:38:41.673000Z",
-          "content_type": "text",
-          "likes": 57,
-          "comments": 4,
-          "interactions": 61,
-          "topic": "Research & Policy"
         }
       ],
-      "total_likes": 311,
-      "avg_likes": 31.1,
-      "total_comments": 10,
-      "avg_comments": 1.0,
-      "total_interactions": 321,
-      "avg_interactions": 32.1,
-      "engagement_rate": 0.06,
-      "posting_frequency": 9.6,
+      "total_likes": 266,
+      "avg_likes": 26.6,
+      "total_comments": 6,
+      "avg_comments": 0.6,
+      "total_interactions": 272,
+      "avg_interactions": 27.2,
+      "engagement_rate": 0.05,
+      "posting_frequency": 7.67,
       "best_post": {
         "id": "7539567346508800000",
         "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
@@ -1068,20 +1068,20 @@
         "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQGWKsO9ZZv7DQ/image-shrink_1280/B4DaJ.MFmtJ8AY-/0/1797413428313?e=2147483647&v=beta&t=jIgbmd-waVqZRs_kHP_dGzCFJJpPUgQtDtvIgg_klbE",
         "published_at": "2026-12-18T05:48:53.795000Z",
         "content_type": "image",
-        "likes": 74,
+        "likes": 78,
         "comments": 4,
-        "interactions": 78,
+        "interactions": 82,
         "topic": "Community & Careers"
       },
       "lowest_post": {
-        "id": "7541828984628596736",
-        "title": "Two apes share their worlds over generations - humans and gibbons. They are witnesses to e…",
-        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541828984628596736/",
-        "published_at": "2026-12-24T11:35:50.342000Z",
+        "id": "7542874561898381312",
+        "title": "What if understanding wildlife meant listening to the people who have lived alongside it f…",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542874561898381312/",
+        "published_at": "2026-12-27T08:50:35.389000Z",
         "content_type": "text",
-        "likes": 6,
+        "likes": 4,
         "comments": 0,
-        "interactions": 6,
+        "interactions": 4,
         "topic": "General Conservation"
       },
       "content_type_distribution": {
@@ -1092,33 +1092,33 @@
         {
           "topic": "Community & Careers",
           "posts_count": 1,
-          "total_interactions": 78,
-          "avg_interactions": 78.0
+          "total_interactions": 82,
+          "avg_interactions": 82.0
         },
         {
           "topic": "Tigers & Large Mammals",
           "posts_count": 1,
-          "total_interactions": 63,
-          "avg_interactions": 63.0
+          "total_interactions": 66,
+          "avg_interactions": 66.0
         },
         {
           "topic": "Research & Policy",
-          "posts_count": 2,
-          "total_interactions": 88,
-          "avg_interactions": 44.0
+          "posts_count": 1,
+          "total_interactions": 27,
+          "avg_interactions": 27.0
         },
         {
           "topic": "General Conservation",
-          "posts_count": 6,
-          "total_interactions": 92,
-          "avg_interactions": 15.3
+          "posts_count": 7,
+          "total_interactions": 97,
+          "avg_interactions": 13.9
         }
       ],
-      "collected_at": "2026-12-27T06:20:35.296297Z",
+      "collected_at": "2026-12-28T07:15:09.848881Z",
       "stale": false,
-      "follower_growth": 10,
-      "follower_growth_rate": 0.02,
-      "engagement_growth_rate": 1.58,
+      "follower_growth": 16,
+      "follower_growth_rate": 0.03,
+      "engagement_growth_rate": -15.26,
       "history_series": [
         {
           "date": "2026-12-15",
@@ -1197,6 +1197,12 @@
           "followers": 55298,
           "avg_interactions": 32.1,
           "engagement_rate": 0.06
+        },
+        {
+          "date": "2026-12-28",
+          "followers": 55314,
+          "avg_interactions": 27.2,
+          "engagement_rate": 0.05
         }
       ],
       "monthly": {
@@ -1206,9 +1212,9 @@
         "handle": "cwsindia",
         "month": "2026-12",
         "month_label": "December 2026",
-        "follower_growth": 10,
-        "follower_growth_rate": 0.02,
-        "engagement_growth_rate": 1.58,
+        "follower_growth": 16,
+        "follower_growth_rate": 0.03,
+        "engagement_growth_rate": -15.26,
         "history_series": [
           {
             "date": "2026-12-15",
@@ -1287,11 +1293,28 @@
             "followers": 55298,
             "avg_interactions": 32.1,
             "engagement_rate": 0.06
+          },
+          {
+            "date": "2026-12-28",
+            "followers": 55314,
+            "avg_interactions": 27.2,
+            "engagement_rate": 0.05
           }
         ],
-        "followers": 55298,
-        "recent_posts_count": 21,
+        "followers": 55314,
+        "recent_posts_count": 22,
         "recent_posts": [
+          {
+            "id": "7542874561898381312",
+            "title": "What if understanding wildlife meant listening to the people who have lived alongside it f…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542874561898381312/",
+            "published_at": "2026-12-27T08:50:35.389000Z",
+            "content_type": "text",
+            "likes": 4,
+            "comments": 0,
+            "interactions": 4,
+            "topic": "General Conservation"
+          },
           {
             "id": "7541828984628596736",
             "title": "Two apes share their worlds over generations - humans and gibbons. They are witnesses to e…",
@@ -1310,9 +1333,9 @@
             "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQHIDffNiLwJqg/image-shrink_800/B4DaKiqre6JEAo-/0/1798025427303?e=2147483647&v=beta&t=HMkMKfFdUPQGbzGxixqeoNYrP2IGGQBCZaY3_ic43Dg",
             "published_at": "2026-12-23T11:30:43.952000Z",
             "content_type": "image",
-            "likes": 62,
+            "likes": 65,
             "comments": 1,
-            "interactions": 63,
+            "interactions": 66,
             "topic": "Tigers & Large Mammals"
           },
           {
@@ -1334,9 +1357,9 @@
             "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFIpQLyRS4rGg/image-shrink_1280/B4DaKiIv8LK0AY-/0/1798016532561?e=2147483647&v=beta&t=LMwNMIYrxjyo4P4SCjV-KZq5pc4crgLQzfjIfxKDjvg",
             "published_at": "2026-12-23T09:02:28.182000Z",
             "content_type": "image",
-            "likes": 12,
+            "likes": 13,
             "comments": 0,
-            "interactions": 12,
+            "interactions": 13,
             "topic": "General Conservation"
           },
           {
@@ -1392,9 +1415,9 @@
             "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQGWKsO9ZZv7DQ/image-shrink_1280/B4DaJ.MFmtJ8AY-/0/1797413428313?e=2147483647&v=beta&t=jIgbmd-waVqZRs_kHP_dGzCFJJpPUgQtDtvIgg_klbE",
             "published_at": "2026-12-18T05:48:53.795000Z",
             "content_type": "image",
-            "likes": 74,
+            "likes": 78,
             "comments": 4,
-            "interactions": 78,
+            "interactions": 82,
             "topic": "Community & Careers"
           },
           {
@@ -1538,14 +1561,14 @@
             "topic": "Research & Policy"
           }
         ],
-        "total_likes": 951,
-        "avg_likes": 45.29,
+        "total_likes": 963,
+        "avg_likes": 43.77,
         "total_comments": 36,
-        "avg_comments": 1.71,
-        "total_interactions": 987,
-        "avg_interactions": 47.0,
+        "avg_comments": 1.64,
+        "total_interactions": 999,
+        "avg_interactions": 45.41,
         "engagement_rate": 0.08,
-        "posting_frequency": 9.13,
+        "posting_frequency": 8.11,
         "best_post": {
           "id": "7537031228424822784",
           "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
@@ -1559,32 +1582,32 @@
           "topic": "Community & Careers"
         },
         "lowest_post": {
-          "id": "7541828984628596736",
-          "title": "Two apes share their worlds over generations - humans and gibbons. They are witnesses to e…",
-          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541828984628596736/",
-          "published_at": "2026-12-24T11:35:50.342000Z",
+          "id": "7542874561898381312",
+          "title": "What if understanding wildlife meant listening to the people who have lived alongside it f…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542874561898381312/",
+          "published_at": "2026-12-27T08:50:35.389000Z",
           "content_type": "text",
-          "likes": 6,
+          "likes": 4,
           "comments": 0,
-          "interactions": 6,
+          "interactions": 4,
           "topic": "General Conservation"
         },
         "content_type_distribution": {
-          "text": 7,
+          "text": 8,
           "image": 14
         },
         "topic_distribution": [
           {
             "topic": "Community & Careers",
             "posts_count": 4,
-            "total_interactions": 499,
-            "avg_interactions": 124.8
+            "total_interactions": 503,
+            "avg_interactions": 125.8
           },
           {
             "topic": "Tigers & Large Mammals",
             "posts_count": 1,
-            "total_interactions": 63,
-            "avg_interactions": 63.0
+            "total_interactions": 66,
+            "avg_interactions": 66.0
           },
           {
             "topic": "Research & Policy",
@@ -1606,9 +1629,9 @@
           },
           {
             "topic": "General Conservation",
-            "posts_count": 6,
-            "total_interactions": 92,
-            "avg_interactions": 15.3
+            "posts_count": 7,
+            "total_interactions": 97,
+            "avg_interactions": 13.9
           },
           {
             "topic": "Species & Habitats",
@@ -1788,7 +1811,7 @@
           "published_at": "2026-04-03T07:00:00Z"
         }
       ],
-      "collected_at": "2026-12-27T06:20:35.296297Z",
+      "collected_at": "2026-12-28T07:15:09.848881Z",
       "stale": false
     },
     "seo": {
@@ -1797,7 +1820,7 @@
       "redirect_count": 0,
       "https_available": true,
       "ssl_valid": true,
-      "ssl_expiry_days": 85,
+      "ssl_expiry_days": 84,
       "page_title": "Centre for Wildlife Studies – CWS India - Centre for Wildlife Studies",
       "page_title_length": 69,
       "meta_description": "Be a part of our donor community! Donate About Centre for Wildlife Studies The Centre for Wildlife Studies (CWS) is an internationally recognized centre-of-excellence in the areas of wildlife research, conservation, policy, and education. Our mission is to safeguard and conserve India’s rich and diverse wildlife heritage through cutting-edge research, effective conservation strategies, and community",
@@ -1844,7 +1867,7 @@
       "duplicate_meta_descriptions": 0,
       "missing_meta_descriptions": 0,
       "clean_url_percentage": 100.0,
-      "collected_at": "2026-12-27T06:20:35.296297Z",
+      "collected_at": "2026-12-28T07:15:09.848881Z",
       "stale": false
     }
   }
