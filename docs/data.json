@@ -1,8 +1,8 @@
 {
   "organization": "Centre for Wildlife Studies (CWS)",
   "location": "Bengaluru, India",
-  "last_refreshed": "2026-12-30T07:02:16.374948Z",
-  "collection_date_ist": "2026-12-30",
+  "last_refreshed": "2026-12-31T07:06:14.692755Z",
+  "collection_date_ist": "2026-12-31",
   "current_month": "2026-12",
   "current_month_label": "December 2026",
   "collection_status": {
@@ -37,7 +37,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97172,
+    "combined_followers": 97187,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -54,17 +54,17 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55350,
+        "followers": 55365,
         "share_pct": 57.0
       }
     ],
     "total_published_posts": 170,
-    "total_likes": 1445,
-    "total_comments": 34,
+    "total_likes": 1419,
+    "total_comments": 33,
     "total_views": 3591,
-    "total_interactions": 1479,
-    "avg_engagement_rate": 0.23,
-    "avg_interactions_per_post": 49.3,
+    "total_interactions": 1452,
+    "avg_engagement_rate": 0.22,
+    "avg_interactions_per_post": 48.4,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -85,10 +85,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55350,
-        "engagement_rate": 0.04,
-        "avg_interactions": 20.1,
-        "total_interactions": 201
+        "followers": 55365,
+        "engagement_rate": 0.03,
+        "avg_interactions": 17.4,
+        "total_interactions": 174
       }
     ]
   },
@@ -98,7 +98,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97172,
+    "combined_followers": 97187,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -115,16 +115,16 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55350,
+        "followers": 55365,
         "share_pct": 57.0
       }
     ],
     "total_published_posts": 170,
-    "total_likes": 2882,
+    "total_likes": 2895,
     "total_comments": 78,
-    "total_interactions": 2960,
-    "avg_engagement_rate": 0.2,
-    "avg_interactions_per_post": 82.89,
+    "total_interactions": 2973,
+    "avg_engagement_rate": 0.19,
+    "avg_interactions_per_post": 81.4,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -142,10 +142,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55350,
-        "engagement_rate": 0.08,
-        "avg_interactions": 43.91,
-        "total_interactions": 1010
+        "followers": 55365,
+        "engagement_rate": 0.07,
+        "avg_interactions": 40.92,
+        "total_interactions": 1023
       }
     ]
   },
@@ -933,9 +933,32 @@
       "label": "LinkedIn",
       "profile_url": "https://www.linkedin.com/company/cwsindia/",
       "handle": "cwsindia",
-      "followers": 55350,
+      "followers": 55365,
       "recent_posts_count": 10,
       "recent_posts": [
+        {
+          "id": "7544010394110070784",
+          "title": "Fewer trees, fewer gibbons. A study in eastern Assam found that smaller forest patches had…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544010394110070784/",
+          "published_at": "2026-12-30T12:03:58.891000Z",
+          "content_type": "text",
+          "likes": 7,
+          "comments": 0,
+          "interactions": 7,
+          "topic": "Species & Habitats"
+        },
+        {
+          "id": "7543989404282048512",
+          "title": "One more day to apply! Sign up for our in-person course in Bengaluru ‘From Data to Insight…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543989404282048512/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFWsLEq-vq41w/image-shrink_1280/B4DaLGiU_fHYAY-/0/1798627217703?e=2147483647&v=beta&t=pxujsGK5Zwn9chhYdjYf59QTBTPZnWwVDTQuqXReyKI",
+          "published_at": "2026-12-30T10:40:34.526000Z",
+          "content_type": "image",
+          "likes": 3,
+          "comments": 0,
+          "interactions": 3,
+          "topic": "General Conservation"
+        },
         {
           "id": "7543273867130208256",
           "title": "Apply now for our in-person course \"From Data to Insights: Advanced Analysis in R\" conduct…",
@@ -943,9 +966,9 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFqdMS-NSVm_g/image-shrink_1280/B4DaK8XjU9GsAY-/0/1798456620554?e=2147483647&v=beta&t=f5wtt2fhPFU3fEQNvrDfbsfEjLDp3EyGHWwm2mPjW4A",
           "published_at": "2026-12-28T11:17:17.175000Z",
           "content_type": "image",
-          "likes": 6,
+          "likes": 7,
           "comments": 0,
-          "interactions": 6,
+          "interactions": 7,
           "topic": "General Conservation"
         },
         {
@@ -1001,9 +1024,9 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFIpQLyRS4rGg/image-shrink_1280/B4DaKiIv8LK0AY-/0/1798016532561?e=2147483647&v=beta&t=LMwNMIYrxjyo4P4SCjV-KZq5pc4crgLQzfjIfxKDjvg",
           "published_at": "2026-12-23T09:02:28.182000Z",
           "content_type": "image",
-          "likes": 14,
+          "likes": 15,
           "comments": 0,
-          "interactions": 14,
+          "interactions": 15,
           "topic": "General Conservation"
         },
         {
@@ -1012,9 +1035,9 @@
           "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541096473292140544/",
           "published_at": "2026-12-22T11:05:06.030000Z",
           "content_type": "text",
-          "likes": 12,
+          "likes": 13,
           "comments": 0,
-          "interactions": 12,
+          "interactions": 13,
           "topic": "General Conservation"
         },
         {
@@ -1028,39 +1051,16 @@
           "comments": 0,
           "interactions": 38,
           "topic": "General Conservation"
-        },
-        {
-          "id": "7540734051456917504",
-          "title": "The Centre for Wildlife Studies is opening up its media list to journalists and reporters …",
-          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540734051456917504/",
-          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4E10AQGc7NTDDk6MAw/image-shrink_1280/B4EZ_W1pTgJEAc-/0/1786015815131?e=2147483647&v=beta&t=rsg2KIRXPd3g_mi5Ui_yOUTzwOs-x1jKpDkS_UA8M0s",
-          "published_at": "2026-12-21T11:04:57.931000Z",
-          "content_type": "image",
-          "likes": 26,
-          "comments": 1,
-          "interactions": 27,
-          "topic": "Research & Policy"
-        },
-        {
-          "id": "7539648211733479424",
-          "title": "Conservation is most powerful when it puts communities at its heart. CWS’ conservation pro…",
-          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539648211733479424/",
-          "published_at": "2026-12-18T11:10:13.567000Z",
-          "content_type": "text",
-          "likes": 13,
-          "comments": 0,
-          "interactions": 13,
-          "topic": "General Conservation"
         }
       ],
-      "total_likes": 199,
-      "avg_likes": 19.9,
-      "total_comments": 2,
-      "avg_comments": 0.2,
-      "total_interactions": 201,
-      "avg_interactions": 20.1,
-      "engagement_rate": 0.04,
-      "posting_frequency": 7.0,
+      "total_likes": 173,
+      "avg_likes": 17.3,
+      "total_comments": 1,
+      "avg_comments": 0.1,
+      "total_interactions": 174,
+      "avg_interactions": 17.4,
+      "engagement_rate": 0.03,
+      "posting_frequency": 8.67,
       "best_post": {
         "id": "7541465311670239233",
         "title": "We are so thrilled to share that our CEO, Dr. Krithi K. Karanth , is featured in ROLEX ’s …",
@@ -1074,19 +1074,20 @@
         "topic": "Tigers & Large Mammals"
       },
       "lowest_post": {
-        "id": "7542874561898381312",
-        "title": "What if understanding wildlife meant listening to the people who have lived alongside it f…",
-        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542874561898381312/",
-        "published_at": "2026-12-27T08:50:35.389000Z",
-        "content_type": "text",
-        "likes": 5,
+        "id": "7543989404282048512",
+        "title": "One more day to apply! Sign up for our in-person course in Bengaluru ‘From Data to Insight…",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543989404282048512/",
+        "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFWsLEq-vq41w/image-shrink_1280/B4DaLGiU_fHYAY-/0/1798627217703?e=2147483647&v=beta&t=pxujsGK5Zwn9chhYdjYf59QTBTPZnWwVDTQuqXReyKI",
+        "published_at": "2026-12-30T10:40:34.526000Z",
+        "content_type": "image",
+        "likes": 3,
         "comments": 0,
-        "interactions": 5,
+        "interactions": 3,
         "topic": "General Conservation"
       },
       "content_type_distribution": {
-        "image": 6,
-        "text": 4
+        "text": 4,
+        "image": 6
       },
       "topic_distribution": [
         {
@@ -1096,23 +1097,23 @@
           "avg_interactions": 67.0
         },
         {
-          "topic": "Research & Policy",
-          "posts_count": 1,
-          "total_interactions": 27,
-          "avg_interactions": 27.0
-        },
-        {
           "topic": "General Conservation",
           "posts_count": 8,
-          "total_interactions": 107,
-          "avg_interactions": 13.4
+          "total_interactions": 100,
+          "avg_interactions": 12.5
+        },
+        {
+          "topic": "Species & Habitats",
+          "posts_count": 1,
+          "total_interactions": 7,
+          "avg_interactions": 7.0
         }
       ],
-      "collected_at": "2026-12-30T07:02:16.374948Z",
+      "collected_at": "2026-12-31T07:06:14.692755Z",
       "stale": false,
-      "follower_growth": 16,
+      "follower_growth": 15,
       "follower_growth_rate": 0.03,
-      "engagement_growth_rate": 1.52,
+      "engagement_growth_rate": -13.43,
       "history_series": [
         {
           "date": "2026-12-15",
@@ -1209,6 +1210,12 @@
           "followers": 55350,
           "avg_interactions": 20.1,
           "engagement_rate": 0.04
+        },
+        {
+          "date": "2026-12-31",
+          "followers": 55365,
+          "avg_interactions": 17.4,
+          "engagement_rate": 0.03
         }
       ],
       "monthly": {
@@ -1218,9 +1225,9 @@
         "handle": "cwsindia",
         "month": "2026-12",
         "month_label": "December 2026",
-        "follower_growth": 16,
+        "follower_growth": 15,
         "follower_growth_rate": 0.03,
-        "engagement_growth_rate": 1.52,
+        "engagement_growth_rate": -13.43,
         "history_series": [
           {
             "date": "2026-12-15",
@@ -1317,11 +1324,40 @@
             "followers": 55350,
             "avg_interactions": 20.1,
             "engagement_rate": 0.04
+          },
+          {
+            "date": "2026-12-31",
+            "followers": 55365,
+            "avg_interactions": 17.4,
+            "engagement_rate": 0.03
           }
         ],
-        "followers": 55350,
-        "recent_posts_count": 23,
+        "followers": 55365,
+        "recent_posts_count": 25,
         "recent_posts": [
+          {
+            "id": "7544010394110070784",
+            "title": "Fewer trees, fewer gibbons. A study in eastern Assam found that smaller forest patches had…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544010394110070784/",
+            "published_at": "2026-12-30T12:03:58.891000Z",
+            "content_type": "text",
+            "likes": 7,
+            "comments": 0,
+            "interactions": 7,
+            "topic": "Species & Habitats"
+          },
+          {
+            "id": "7543989404282048512",
+            "title": "One more day to apply! Sign up for our in-person course in Bengaluru ‘From Data to Insight…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543989404282048512/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFWsLEq-vq41w/image-shrink_1280/B4DaLGiU_fHYAY-/0/1798627217703?e=2147483647&v=beta&t=pxujsGK5Zwn9chhYdjYf59QTBTPZnWwVDTQuqXReyKI",
+            "published_at": "2026-12-30T10:40:34.526000Z",
+            "content_type": "image",
+            "likes": 3,
+            "comments": 0,
+            "interactions": 3,
+            "topic": "General Conservation"
+          },
           {
             "id": "7543273867130208256",
             "title": "Apply now for our in-person course \"From Data to Insights: Advanced Analysis in R\" conduct…",
@@ -1329,9 +1365,9 @@
             "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFqdMS-NSVm_g/image-shrink_1280/B4DaK8XjU9GsAY-/0/1798456620554?e=2147483647&v=beta&t=f5wtt2fhPFU3fEQNvrDfbsfEjLDp3EyGHWwm2mPjW4A",
             "published_at": "2026-12-28T11:17:17.175000Z",
             "content_type": "image",
-            "likes": 6,
+            "likes": 7,
             "comments": 0,
-            "interactions": 6,
+            "interactions": 7,
             "topic": "General Conservation"
           },
           {
@@ -1387,9 +1423,9 @@
             "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFIpQLyRS4rGg/image-shrink_1280/B4DaKiIv8LK0AY-/0/1798016532561?e=2147483647&v=beta&t=LMwNMIYrxjyo4P4SCjV-KZq5pc4crgLQzfjIfxKDjvg",
             "published_at": "2026-12-23T09:02:28.182000Z",
             "content_type": "image",
-            "likes": 14,
+            "likes": 15,
             "comments": 0,
-            "interactions": 14,
+            "interactions": 15,
             "topic": "General Conservation"
           },
           {
@@ -1398,9 +1434,9 @@
             "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541096473292140544/",
             "published_at": "2026-12-22T11:05:06.030000Z",
             "content_type": "text",
-            "likes": 12,
+            "likes": 13,
             "comments": 0,
-            "interactions": 12,
+            "interactions": 13,
             "topic": "General Conservation"
           },
           {
@@ -1591,14 +1627,14 @@
             "topic": "Research & Policy"
           }
         ],
-        "total_likes": 974,
-        "avg_likes": 42.35,
+        "total_likes": 987,
+        "avg_likes": 39.48,
         "total_comments": 36,
-        "avg_comments": 1.57,
-        "total_interactions": 1010,
-        "avg_interactions": 43.91,
-        "engagement_rate": 0.08,
-        "posting_frequency": 8.02,
+        "avg_comments": 1.44,
+        "total_interactions": 1023,
+        "avg_interactions": 40.92,
+        "engagement_rate": 0.07,
+        "posting_frequency": 7.91,
         "best_post": {
           "id": "7537031228424822784",
           "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
@@ -1612,19 +1648,20 @@
           "topic": "Community & Careers"
         },
         "lowest_post": {
-          "id": "7542874561898381312",
-          "title": "What if understanding wildlife meant listening to the people who have lived alongside it f…",
-          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542874561898381312/",
-          "published_at": "2026-12-27T08:50:35.389000Z",
-          "content_type": "text",
-          "likes": 5,
+          "id": "7543989404282048512",
+          "title": "One more day to apply! Sign up for our in-person course in Bengaluru ‘From Data to Insight…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543989404282048512/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQFWsLEq-vq41w/image-shrink_1280/B4DaLGiU_fHYAY-/0/1798627217703?e=2147483647&v=beta&t=pxujsGK5Zwn9chhYdjYf59QTBTPZnWwVDTQuqXReyKI",
+          "published_at": "2026-12-30T10:40:34.526000Z",
+          "content_type": "image",
+          "likes": 3,
           "comments": 0,
-          "interactions": 5,
+          "interactions": 3,
           "topic": "General Conservation"
         },
         "content_type_distribution": {
-          "image": 15,
-          "text": 8
+          "text": 9,
+          "image": 16
         },
         "topic_distribution": [
           {
@@ -1659,22 +1696,22 @@
           },
           {
             "topic": "General Conservation",
-            "posts_count": 8,
-            "total_interactions": 107,
-            "avg_interactions": 13.4
+            "posts_count": 9,
+            "total_interactions": 113,
+            "avg_interactions": 12.6
           },
           {
             "topic": "Species & Habitats",
-            "posts_count": 1,
-            "total_interactions": 6,
-            "avg_interactions": 6.0
+            "posts_count": 2,
+            "total_interactions": 13,
+            "avg_interactions": 6.5
           }
         ]
       }
     },
     "media_mentions": {
       "query": "\"Centre for Wildlife Studies\"",
-      "total_mentions_found": 91,
+      "total_mentions_found": 90,
       "current_month_mentions": 0,
       "unique_publishers_count": 17,
       "top_publishers": [
@@ -1841,7 +1878,7 @@
           "published_at": "2026-01-14T04:59:19Z"
         }
       ],
-      "collected_at": "2026-12-30T07:02:16.374948Z",
+      "collected_at": "2026-12-31T07:06:14.692755Z",
       "stale": false
     },
     "seo": {
@@ -1850,7 +1887,7 @@
       "redirect_count": 0,
       "https_available": true,
       "ssl_valid": true,
-      "ssl_expiry_days": 82,
+      "ssl_expiry_days": 81,
       "page_title": "Centre for Wildlife Studies – CWS India - Centre for Wildlife Studies",
       "page_title_length": 69,
       "meta_description": "Be a part of our donor community! Donate About Centre for Wildlife Studies The Centre for Wildlife Studies (CWS) is an internationally recognized centre-of-excellence in the areas of wildlife research, conservation, policy, and education. Our mission is to safeguard and conserve India’s rich and diverse wildlife heritage through cutting-edge research, effective conservation strategies, and community",
@@ -1862,8 +1899,8 @@
       "canonical_url": "https://cwsindia.org/",
       "robots_txt_available": true,
       "sitemap_available": true,
-      "sitemap_url_count": 952,
-      "crawlable_page_count": 952,
+      "sitemap_url_count": 953,
+      "crawlable_page_count": 953,
       "indexable": true,
       "internal_link_count": 140,
       "external_link_count": 8,
@@ -1897,7 +1934,7 @@
       "duplicate_meta_descriptions": 0,
       "missing_meta_descriptions": 0,
       "clean_url_percentage": 100.0,
-      "collected_at": "2026-12-30T07:02:16.374948Z",
+      "collected_at": "2026-12-31T07:06:14.692755Z",
       "stale": false
     }
   }
