@@ -187,6 +187,15 @@
         "avg_interactions": 17.4,
         "engagement_rate": 0.03
       }
+    },
+    {
+      "date": "2027-01-01",
+      "collected_at": "2027-01-01T07:28:56.474691Z",
+      "linkedin": {
+        "followers": 55384,
+        "avg_interactions": 26.7,
+        "engagement_rate": 0.05
+      }
     }
   ],
   "monthly_archives": {
@@ -1075,6 +1084,250 @@
               "avg_interactions": 6.5
             }
           ]
+        }
+      }
+    },
+    "2027-01": {
+      "month": "2027-01",
+      "label": "January 2027",
+      "updated_at": "2027-01-01T07:28:56.474691Z",
+      "overall": {
+        "active_platforms": [
+          "youtube",
+          "instagram",
+          "linkedin"
+        ],
+        "combined_followers": 97206,
+        "platform_audience_distribution": [
+          {
+            "platform": "youtube",
+            "label": "YouTube",
+            "followers": 2570,
+            "share_pct": 2.6
+          },
+          {
+            "platform": "instagram",
+            "label": "Instagram",
+            "followers": 39252,
+            "share_pct": 40.4
+          },
+          {
+            "platform": "linkedin",
+            "label": "LinkedIn",
+            "followers": 55384,
+            "share_pct": 57.0
+          }
+        ],
+        "total_published_posts": 170,
+        "platform_engagement_comparison": [
+          {
+            "platform": "youtube",
+            "label": "YouTube",
+            "followers": 2570
+          },
+          {
+            "platform": "instagram",
+            "label": "Instagram",
+            "followers": 39252
+          },
+          {
+            "platform": "linkedin",
+            "label": "LinkedIn",
+            "followers": 55384
+          }
+        ]
+      },
+      "sources": {
+        "youtube": {
+          "platform": "youtube",
+          "label": "YouTube",
+          "profile_url": "https://www.youtube.com/@cwsindia",
+          "handle": "@cwsindia",
+          "channel_title": "Centre for Wildlife Studies",
+          "source_mode": "public_rss",
+          "month": "2027-01",
+          "month_label": "January 2027",
+          "follower_growth": 0,
+          "follower_growth_rate": 0.0,
+          "view_growth_rate": 0.06,
+          "engagement_growth_rate": 0.0,
+          "history_series": [
+            {
+              "date": "2026-12-15",
+              "followers": 2570,
+              "total_views": 3583,
+              "avg_interactions": 8.7,
+              "engagement_rate": 0.34
+            },
+            {
+              "date": "2026-12-16",
+              "followers": 2570,
+              "total_views": 3585,
+              "avg_interactions": 8.7,
+              "engagement_rate": 0.34
+            },
+            {
+              "date": "2026-12-18",
+              "followers": 2570,
+              "total_views": 3587,
+              "avg_interactions": 8.7,
+              "engagement_rate": 0.34
+            },
+            {
+              "date": "2026-12-20",
+              "followers": 2570,
+              "total_views": 3589,
+              "avg_interactions": 8.7,
+              "engagement_rate": 0.34
+            },
+            {
+              "date": "2026-12-21",
+              "followers": 2570,
+              "total_views": 3591,
+              "avg_interactions": 8.7,
+              "engagement_rate": 0.34
+            }
+          ],
+          "followers": 2570,
+          "total_posts": 170,
+          "recent_posts_count": 0,
+          "recent_posts": []
+        },
+        "instagram": {
+          "platform": "instagram",
+          "label": "Instagram",
+          "profile_url": "https://www.instagram.com/cwsindia/",
+          "handle": "@cwsindia",
+          "month": "2027-01",
+          "month_label": "January 2027",
+          "followers": 39252,
+          "following": 673,
+          "recent_posts_count": 0,
+          "recent_posts": []
+        },
+        "linkedin": {
+          "platform": "linkedin",
+          "label": "LinkedIn",
+          "profile_url": "https://www.linkedin.com/company/cwsindia/",
+          "handle": "cwsindia",
+          "month": "2027-01",
+          "month_label": "January 2027",
+          "follower_growth": 19,
+          "follower_growth_rate": 0.03,
+          "engagement_growth_rate": 53.45,
+          "history_series": [
+            {
+              "date": "2026-12-15",
+              "followers": 55118,
+              "avg_interactions": 56.3,
+              "engagement_rate": 0.1
+            },
+            {
+              "date": "2026-12-16",
+              "followers": 55133,
+              "avg_interactions": 56.7,
+              "engagement_rate": 0.1
+            },
+            {
+              "date": "2026-12-17",
+              "followers": 55163,
+              "avg_interactions": 60.3,
+              "engagement_rate": 0.11
+            },
+            {
+              "date": "2026-12-18",
+              "followers": 55186,
+              "avg_interactions": 62.2,
+              "engagement_rate": 0.11
+            },
+            {
+              "date": "2026-12-19",
+              "followers": 55196,
+              "avg_interactions": 51.6,
+              "engagement_rate": 0.09
+            },
+            {
+              "date": "2026-12-20",
+              "followers": 55196,
+              "avg_interactions": 52.9,
+              "engagement_rate": 0.1
+            },
+            {
+              "date": "2026-12-21",
+              "followers": 55208,
+              "avg_interactions": 53.5,
+              "engagement_rate": 0.1
+            },
+            {
+              "date": "2026-12-22",
+              "followers": 55226,
+              "avg_interactions": 53.8,
+              "engagement_rate": 0.1
+            },
+            {
+              "date": "2026-12-23",
+              "followers": 55243,
+              "avg_interactions": 32.7,
+              "engagement_rate": 0.06
+            },
+            {
+              "date": "2026-12-24",
+              "followers": 55268,
+              "avg_interactions": 35.1,
+              "engagement_rate": 0.06
+            },
+            {
+              "date": "2026-12-25",
+              "followers": 55272,
+              "avg_interactions": 30.7,
+              "engagement_rate": 0.06
+            },
+            {
+              "date": "2026-12-26",
+              "followers": 55288,
+              "avg_interactions": 31.6,
+              "engagement_rate": 0.06
+            },
+            {
+              "date": "2026-12-27",
+              "followers": 55298,
+              "avg_interactions": 32.1,
+              "engagement_rate": 0.06
+            },
+            {
+              "date": "2026-12-28",
+              "followers": 55314,
+              "avg_interactions": 27.2,
+              "engagement_rate": 0.05
+            },
+            {
+              "date": "2026-12-29",
+              "followers": 55334,
+              "avg_interactions": 19.8,
+              "engagement_rate": 0.04
+            },
+            {
+              "date": "2026-12-30",
+              "followers": 55350,
+              "avg_interactions": 20.1,
+              "engagement_rate": 0.04
+            },
+            {
+              "date": "2026-12-31",
+              "followers": 55365,
+              "avg_interactions": 17.4,
+              "engagement_rate": 0.03
+            },
+            {
+              "date": "2027-01-01",
+              "followers": 55384,
+              "avg_interactions": 26.7,
+              "engagement_rate": 0.05
+            }
+          ],
+          "followers": 55384,
+          "recent_posts_count": 0,
+          "recent_posts": []
         }
       }
     }
