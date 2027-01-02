@@ -196,6 +196,15 @@
         "avg_interactions": 26.7,
         "engagement_rate": 0.05
       }
+    },
+    {
+      "date": "2027-01-02",
+      "collected_at": "2027-01-02T06:57:21.895274Z",
+      "linkedin": {
+        "followers": 55396,
+        "avg_interactions": 29.2,
+        "engagement_rate": 0.05
+      }
     }
   ],
   "monthly_archives": {
@@ -1090,14 +1099,14 @@
     "2027-01": {
       "month": "2027-01",
       "label": "January 2027",
-      "updated_at": "2027-01-01T07:28:56.474691Z",
+      "updated_at": "2027-01-02T06:57:21.895274Z",
       "overall": {
         "active_platforms": [
           "youtube",
           "instagram",
           "linkedin"
         ],
-        "combined_followers": 97206,
+        "combined_followers": 97218,
         "platform_audience_distribution": [
           {
             "platform": "youtube",
@@ -1114,11 +1123,16 @@
           {
             "platform": "linkedin",
             "label": "LinkedIn",
-            "followers": 55384,
+            "followers": 55396,
             "share_pct": 57.0
           }
         ],
         "total_published_posts": 170,
+        "total_likes": 37,
+        "total_comments": 0,
+        "total_interactions": 37,
+        "avg_engagement_rate": 0.07,
+        "avg_interactions_per_post": 37.0,
         "platform_engagement_comparison": [
           {
             "platform": "youtube",
@@ -1133,7 +1147,10 @@
           {
             "platform": "linkedin",
             "label": "LinkedIn",
-            "followers": 55384
+            "followers": 55396,
+            "engagement_rate": 0.07,
+            "avg_interactions": 37.0,
+            "total_interactions": 37
           }
         ]
       },
@@ -1212,9 +1229,9 @@
           "handle": "cwsindia",
           "month": "2027-01",
           "month_label": "January 2027",
-          "follower_growth": 19,
-          "follower_growth_rate": 0.03,
-          "engagement_growth_rate": 53.45,
+          "follower_growth": 12,
+          "follower_growth_rate": 0.02,
+          "engagement_growth_rate": 9.36,
           "history_series": [
             {
               "date": "2026-12-15",
@@ -1323,11 +1340,60 @@
               "followers": 55384,
               "avg_interactions": 26.7,
               "engagement_rate": 0.05
+            },
+            {
+              "date": "2027-01-02",
+              "followers": 55396,
+              "avg_interactions": 29.2,
+              "engagement_rate": 0.05
             }
           ],
-          "followers": 55384,
-          "recent_posts_count": 0,
-          "recent_posts": []
+          "followers": 55396,
+          "recent_posts_count": 1,
+          "recent_posts": [
+            {
+              "id": "7544726806436769792",
+              "title": "Did you know that temperature can determine whether crocodiles hatch male or female?\n\nSeve…",
+              "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544726806436769792/",
+              "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQEkCNGIBfePEA/image-shrink_800/B4DaLRA_igJYAk-/0/1798803028609?e=2147483647&v=beta&t=4XZl5OPP4ZyvRR8t6iLVH8BY9k3zmV6k_e6dHLhg8j4",
+              "published_at": "2027-01-01T11:30:44.900000Z",
+              "content_type": "image",
+              "likes": 37,
+              "comments": 0,
+              "interactions": 37,
+              "topic": "General Conservation"
+            }
+          ],
+          "total_likes": 37,
+          "avg_likes": 37.0,
+          "total_comments": 0,
+          "avg_comments": 0.0,
+          "total_interactions": 37,
+          "avg_interactions": 37.0,
+          "engagement_rate": 0.07,
+          "best_post": {
+            "id": "7544726806436769792",
+            "title": "Did you know that temperature can determine whether crocodiles hatch male or female?\n\nSeve…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544726806436769792/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQEkCNGIBfePEA/image-shrink_800/B4DaLRA_igJYAk-/0/1798803028609?e=2147483647&v=beta&t=4XZl5OPP4ZyvRR8t6iLVH8BY9k3zmV6k_e6dHLhg8j4",
+            "published_at": "2027-01-01T11:30:44.900000Z",
+            "content_type": "image",
+            "likes": 37,
+            "comments": 0,
+            "interactions": 37,
+            "topic": "General Conservation"
+          },
+          "content_type_distribution": {
+            "image": 1
+          },
+          "topic_distribution": [
+            {
+              "topic": "General Conservation",
+              "posts_count": 1,
+              "total_interactions": 37,
+              "avg_interactions": 37.0
+            }
+          ]
         }
       }
     }

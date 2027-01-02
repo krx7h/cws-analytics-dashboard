@@ -1,8 +1,8 @@
 {
   "organization": "Centre for Wildlife Studies (CWS)",
   "location": "Bengaluru, India",
-  "last_refreshed": "2027-01-01T07:28:56.474691Z",
-  "collection_date_ist": "2027-01-01",
+  "last_refreshed": "2027-01-02T06:57:21.895274Z",
+  "collection_date_ist": "2027-01-02",
   "current_month": "2027-01",
   "current_month_label": "January 2027",
   "collection_status": {
@@ -37,7 +37,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97206,
+    "combined_followers": 97218,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -54,17 +54,17 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55384,
+        "followers": 55396,
         "share_pct": 57.0
       }
     ],
     "total_published_posts": 170,
-    "total_likes": 1503,
+    "total_likes": 1528,
     "total_comments": 42,
     "total_views": 3591,
-    "total_interactions": 1545,
+    "total_interactions": 1570,
     "avg_engagement_rate": 0.23,
-    "avg_interactions_per_post": 51.5,
+    "avg_interactions_per_post": 52.33,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -85,10 +85,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55384,
+        "followers": 55396,
         "engagement_rate": 0.05,
-        "avg_interactions": 26.7,
-        "total_interactions": 267
+        "avg_interactions": 29.2,
+        "total_interactions": 292
       }
     ]
   },
@@ -98,7 +98,7 @@
       "instagram",
       "linkedin"
     ],
-    "combined_followers": 97206,
+    "combined_followers": 97218,
     "platform_audience_distribution": [
       {
         "platform": "youtube",
@@ -115,11 +115,16 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55384,
+        "followers": 55396,
         "share_pct": 57.0
       }
     ],
     "total_published_posts": 170,
+    "total_likes": 37,
+    "total_comments": 0,
+    "total_interactions": 37,
+    "avg_engagement_rate": 0.07,
+    "avg_interactions_per_post": 37.0,
     "platform_engagement_comparison": [
       {
         "platform": "youtube",
@@ -134,7 +139,10 @@
       {
         "platform": "linkedin",
         "label": "LinkedIn",
-        "followers": 55384
+        "followers": 55396,
+        "engagement_rate": 0.07,
+        "avg_interactions": 37.0,
+        "total_interactions": 37
       }
     ]
   },
@@ -655,9 +663,21 @@
       "label": "LinkedIn",
       "profile_url": "https://www.linkedin.com/company/cwsindia/",
       "handle": "cwsindia",
-      "followers": 55384,
+      "followers": 55396,
       "recent_posts_count": 10,
       "recent_posts": [
+        {
+          "id": "7544726806436769792",
+          "title": "Did you know that temperature can determine whether crocodiles hatch male or female?\n\nSeve…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544726806436769792/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQEkCNGIBfePEA/image-shrink_800/B4DaLRA_igJYAk-/0/1798803028609?e=2147483647&v=beta&t=4XZl5OPP4ZyvRR8t6iLVH8BY9k3zmV6k_e6dHLhg8j4",
+          "published_at": "2027-01-01T11:30:44.900000Z",
+          "content_type": "image",
+          "likes": 37,
+          "comments": 0,
+          "interactions": 37,
+          "topic": "General Conservation"
+        },
         {
           "id": "7544364394395271168",
           "title": "Last Day to apply for ‘From Data to Insights: Advanced Analysis in R’ starting on the 12th…",
@@ -757,32 +777,20 @@
           "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQHIDffNiLwJqg/image-shrink_800/B4DaKiqre6JEAo-/0/1798025427303?e=2147483647&v=beta&t=HMkMKfFdUPQGbzGxixqeoNYrP2IGGQBCZaY3_ic43Dg",
           "published_at": "2026-12-23T11:30:43.952000Z",
           "content_type": "image",
-          "likes": 66,
+          "likes": 67,
           "comments": 1,
-          "interactions": 67,
+          "interactions": 68,
           "topic": "Tigers & Large Mammals"
-        },
-        {
-          "id": "7541450296246288384",
-          "title": "Applications are now open for ‘From Data to Insights: Advanced Analysis in R’ starting on …",
-          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541450296246288384/",
-          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQEbqDj23RRJcg/image-shrink_1280/B4DaKidBFzIUAY-/0/1798021845827?e=2147483647&v=beta&t=ePC7_oug4q26-aiue_PRiaJjpvYO3Vgnokt3h8ywq0k",
-          "published_at": "2026-12-23T10:31:03.996000Z",
-          "content_type": "image",
-          "likes": 13,
-          "comments": 0,
-          "interactions": 13,
-          "topic": "General Conservation"
         }
       ],
-      "total_likes": 257,
-      "avg_likes": 25.7,
+      "total_likes": 282,
+      "avg_likes": 28.2,
       "total_comments": 10,
       "avg_comments": 1.0,
-      "total_interactions": 267,
-      "avg_interactions": 26.7,
+      "total_interactions": 292,
+      "avg_interactions": 29.2,
       "engagement_rate": 0.05,
-      "posting_frequency": 8.7,
+      "posting_frequency": 7.78,
       "best_post": {
         "id": "7544299328215920642",
         "title": "CWS is hiring a Project Coordinator to support on-ground work across high-conflict wildlif…",
@@ -821,8 +829,8 @@
         {
           "topic": "Tigers & Large Mammals",
           "posts_count": 1,
-          "total_interactions": 67,
-          "avg_interactions": 67.0
+          "total_interactions": 68,
+          "avg_interactions": 68.0
         },
         {
           "topic": "Research & Policy",
@@ -831,23 +839,23 @@
           "avg_interactions": 61.0
         },
         {
+          "topic": "General Conservation",
+          "posts_count": 6,
+          "total_interactions": 66,
+          "avg_interactions": 11.0
+        },
+        {
           "topic": "Species & Habitats",
           "posts_count": 1,
           "total_interactions": 9,
           "avg_interactions": 9.0
-        },
-        {
-          "topic": "General Conservation",
-          "posts_count": 6,
-          "total_interactions": 42,
-          "avg_interactions": 7.0
         }
       ],
-      "collected_at": "2027-01-01T07:28:56.474691Z",
+      "collected_at": "2027-01-02T06:57:21.895274Z",
       "stale": false,
-      "follower_growth": 19,
-      "follower_growth_rate": 0.03,
-      "engagement_growth_rate": 53.45,
+      "follower_growth": 12,
+      "follower_growth_rate": 0.02,
+      "engagement_growth_rate": 9.36,
       "history_series": [
         {
           "date": "2026-12-15",
@@ -956,6 +964,12 @@
           "followers": 55384,
           "avg_interactions": 26.7,
           "engagement_rate": 0.05
+        },
+        {
+          "date": "2027-01-02",
+          "followers": 55396,
+          "avg_interactions": 29.2,
+          "engagement_rate": 0.05
         }
       ],
       "monthly": {
@@ -965,9 +979,9 @@
         "handle": "cwsindia",
         "month": "2027-01",
         "month_label": "January 2027",
-        "follower_growth": 19,
-        "follower_growth_rate": 0.03,
-        "engagement_growth_rate": 53.45,
+        "follower_growth": 12,
+        "follower_growth_rate": 0.02,
+        "engagement_growth_rate": 9.36,
         "history_series": [
           {
             "date": "2026-12-15",
@@ -1076,16 +1090,65 @@
             "followers": 55384,
             "avg_interactions": 26.7,
             "engagement_rate": 0.05
+          },
+          {
+            "date": "2027-01-02",
+            "followers": 55396,
+            "avg_interactions": 29.2,
+            "engagement_rate": 0.05
           }
         ],
-        "followers": 55384,
-        "recent_posts_count": 0,
-        "recent_posts": []
+        "followers": 55396,
+        "recent_posts_count": 1,
+        "recent_posts": [
+          {
+            "id": "7544726806436769792",
+            "title": "Did you know that temperature can determine whether crocodiles hatch male or female?\n\nSeve…",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544726806436769792/",
+            "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQEkCNGIBfePEA/image-shrink_800/B4DaLRA_igJYAk-/0/1798803028609?e=2147483647&v=beta&t=4XZl5OPP4ZyvRR8t6iLVH8BY9k3zmV6k_e6dHLhg8j4",
+            "published_at": "2027-01-01T11:30:44.900000Z",
+            "content_type": "image",
+            "likes": 37,
+            "comments": 0,
+            "interactions": 37,
+            "topic": "General Conservation"
+          }
+        ],
+        "total_likes": 37,
+        "avg_likes": 37.0,
+        "total_comments": 0,
+        "avg_comments": 0.0,
+        "total_interactions": 37,
+        "avg_interactions": 37.0,
+        "engagement_rate": 0.07,
+        "best_post": {
+          "id": "7544726806436769792",
+          "title": "Did you know that temperature can determine whether crocodiles hatch male or female?\n\nSeve…",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544726806436769792/",
+          "thumbnail_url": "https://media.licdn.com/dms/image/v2/D4D10AQEkCNGIBfePEA/image-shrink_800/B4DaLRA_igJYAk-/0/1798803028609?e=2147483647&v=beta&t=4XZl5OPP4ZyvRR8t6iLVH8BY9k3zmV6k_e6dHLhg8j4",
+          "published_at": "2027-01-01T11:30:44.900000Z",
+          "content_type": "image",
+          "likes": 37,
+          "comments": 0,
+          "interactions": 37,
+          "topic": "General Conservation"
+        },
+        "content_type_distribution": {
+          "image": 1
+        },
+        "topic_distribution": [
+          {
+            "topic": "General Conservation",
+            "posts_count": 1,
+            "total_interactions": 37,
+            "avg_interactions": 37.0
+          }
+        ]
       }
     },
     "media_mentions": {
       "query": "\"Centre for Wildlife Studies\"",
-      "total_mentions_found": 95,
+      "total_mentions_found": 92,
       "current_month_mentions": 0,
       "unique_publishers_count": 17,
       "top_publishers": [
@@ -1252,7 +1315,7 @@
           "published_at": "2026-03-06T08:00:00Z"
         }
       ],
-      "collected_at": "2027-01-01T07:28:56.474691Z",
+      "collected_at": "2027-01-02T06:57:21.895274Z",
       "stale": false
     },
     "seo": {
@@ -1261,7 +1324,7 @@
       "redirect_count": 0,
       "https_available": true,
       "ssl_valid": true,
-      "ssl_expiry_days": 80,
+      "ssl_expiry_days": 79,
       "page_title": "Centre for Wildlife Studies – CWS India - Centre for Wildlife Studies",
       "page_title_length": 69,
       "meta_description": "Be a part of our donor community! Donate About Centre for Wildlife Studies The Centre for Wildlife Studies (CWS) is an internationally recognized centre-of-excellence in the areas of wildlife research, conservation, policy, and education. Our mission is to safeguard and conserve India’s rich and diverse wildlife heritage through cutting-edge research, effective conservation strategies, and community",
@@ -1289,7 +1352,10 @@
       "image_count": 24,
       "image_alt_coverage": 33.3,
       "images_missing_alt_urls": [
-        "https://cwsindia.org/wp-content/uploads/2026/05/2026_CWS_Website-Banners-PhD-EOTY-2-scaled.jpg"
+        "https://cwsindia.org/wp-content/uploads/2025/07/CWS_Circular-Logo_Black-400x400px.png",
+        "https://cwsindia.org/wp-content/uploads/2026/05/2026_CWS_Website-Banners-PhD-EOTY-2-scaled.jpg",
+        "https://cwsindia.org/wp-content/uploads/2021/07/MV.png",
+        "https://cwsindia.org/wp-content/uploads/2025/07/CWS_Circular-Logo_White-400x400px.png"
       ],
       "schema_org_present": true,
       "schema_org_types": [
@@ -1308,7 +1374,7 @@
       "duplicate_meta_descriptions": 0,
       "missing_meta_descriptions": 0,
       "clean_url_percentage": 100.0,
-      "collected_at": "2027-01-01T07:28:56.474691Z",
+      "collected_at": "2027-01-02T06:57:21.895274Z",
       "stale": false
     }
   }
